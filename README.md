@@ -44,3 +44,8 @@ Bu depo şu anda arayüz/etkileşim prototipidir. Yaşam ekranındaki bakiye, me
 - Kullanıcı adı belirleme, hazır avatar seçimi ve ilgi alanı kartları.
 - Kora ana ekranına geçiş ve başlangıç deneyimi.
 - Bu akış prototip oturumunda çalışır; kullanıcı profili ve seçimler henüz sunucuya kaydedilmez. 3D avatar sahnesi görsel bir arayüz konseptidir, gerçek zamanlı 3D karakter değildir.
+
+
+## İlk giriş özellik turu
+
+Yeni kayıt ve başlangıç akışından sonra 7 bölümlü ürün turu gösterilir: Keşfet, Sohbet, Arkadaşlar, Bildirimler, Oyunlar, Yaşam ve Profil. Her adım ilgili bölümün nerede bulunduğunu ve ne işe yaradığını açıklar. Tur atlanabilir; mevcut hesapla normal girişte tekrar gösterilmez. Turdaki bazı özellikler henüz prototip açıklamasıdır ve gerçek sunucu/3D altyapısı gerektirir.
