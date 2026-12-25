@@ -92,6 +92,30 @@ body[data-theme="dark"] #app .topbar{background:#1b2230f2}body[data-theme="dark"
 .story-copy{margin:auto 30px;text-align:center;max-width:350px;align-self:center;text-shadow:0 2px 18px #10182855}.story-kicker{font-size:10px;letter-spacing:.2em;font-weight:800;color:#ffffffbd}.story-copy p{font-size:clamp(25px,6vw,36px);line-height:1.25;font-weight:750;letter-spacing:-.04em;margin:15px 0;overflow-wrap:anywhere}.story-controls{display:flex;justify-content:space-between;padding:0 14px}.story-controls button{width:43px;height:43px;border-radius:50%;border:1px solid #ffffff70;background:#ffffff20;color:white;font-size:32px;line-height:1}.story-bottom{display:flex;justify-content:space-between;padding:17px 19px 19px;font-size:11px;color:#ffffffc9}
 @media(max-width:520px){.story-viewer{padding:0}.story-stage{width:100%;height:100dvh;min-height:0;border-radius:0}.story-copy{margin: auto 25px}}
 @media(prefers-reduced-motion:reduce){.story-progress:after{animation:none;transform:scaleX(1)}.story-card{transition:none}}
+
+/* Distinctive square Kora story cards */
+.story-strip{gap:15px;padding:18px 2px 10px}
+.story-card{min-width:92px;width:92px;gap:8px;justify-items:stretch;text-align:center}
+.story-card b{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.story-card small{font-size:10px}
+.story-tile{width:92px;height:108px;border-radius:16px;display:grid;place-items:center;position:relative;overflow:hidden;background:linear-gradient(145deg,#dfe7f3,#9eafc9);color:#1b2a4a;font-size:28px;font-weight:800;box-shadow:0 5px 18px #17233b12;transition:transform .2s,box-shadow .2s}
+.story-card:hover .story-tile{transform:translateY(-3px);box-shadow:0 10px 24px #17233b20}
+.story-blue{background:linear-gradient(145deg,#dce8f7,#8da8cb)}.story-lilac{background:linear-gradient(145deg,#eee4f7,#a994c8)}.story-green{background:linear-gradient(145deg,#e0f0e5,#88b79b)}
+.story-add-tile{border:1px dashed #aab6c8;background:linear-gradient(145deg,#f8f9fb,#e9edf4);color:var(--blue)}
+.story-add-tile span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:0 2px 10px #17233b12;font-size:22px}
+.story-tile img{width:100%;height:100%;object-fit:cover}
+.story-identity-options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}
+.story-identity-option{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:15px;padding:12px;cursor:pointer;background:var(--paper);transition:.18s}
+.story-identity-option:has(input:checked){border-color:#7188b0;background:var(--soft);box-shadow:0 0 0 2px #7188b01a}
+.story-identity-option input{accent-color:var(--blue)}
+.story-identity-option>span:last-child{display:grid;gap:3px}.story-identity-option b{font-size:13px}.story-identity-option small{font-size:11px;color:var(--muted)}
+.identity-preview{width:42px;height:48px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(145deg,#e5ebf5,#b3c0d4);font-size:21px;overflow:hidden;flex:none}
+.identity-preview img{width:100%;height:100%;object-fit:cover}
+.identity-photo{background:#f0edf6;color:#67557f;font-size:20px}
+.photo-upload{display:flex;align-items:center;gap:12px;border:1px dashed var(--line);border-radius:14px;padding:12px;cursor:pointer}
+.photo-upload>span:first-child{width:34px;height:34px;border-radius:10px;background:var(--soft);display:grid;place-items:center;color:var(--blue);font-size:20px}
+.photo-upload>span:last-child{display:grid;gap:2px}.photo-upload b{font-size:13px}.photo-upload small{font-size:11px;color:var(--muted)}
+@media(max-width:520px){.story-card{min-width:84px;width:84px}.story-tile{width:84px;height:102px}.story-identity-options{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -163,10 +187,10 @@ body[data-theme="dark"] #app .topbar{background:#1b2230f2}body[data-theme="dark"
   <div class="panel">
    <div class="social-head"><div><h3>Hikâyeler</h3><div class="muted">Arkadaşlarının son paylaşımları</div></div><span class="social-count">Güncel</span></div>
    <div class="story-strip" id="storyStrip">
-    <button class="story-card story-add" type="button" id="addStoryButton"><span class="story-ring">＋</span><b>Durum ekle</b></button>
-    <button class="story-card" type="button" data-story="0"><span class="story-ring story-blue">E</span><b>Ece</b><small>Yeni durum</small></button>
-    <button class="story-card" type="button" data-story="1"><span class="story-ring story-lilac">M</span><b>Mert</b><small>2 sa önce</small></button>
-    <button class="story-card" type="button" data-story="2"><span class="story-ring story-green">D</span><b>Deniz</b><small>Bugün</small></button>
+    <button class="story-card story-add" type="button" id="addStoryButton"><span class="story-tile story-add-tile"><span>＋</span></span><b>Durum ekle</b></button>
+    <button class="story-card" type="button" data-story="0"><span class="story-tile story-blue">E</span><b>Ece</b></button>
+    <button class="story-card" type="button" data-story="1"><span class="story-tile story-lilac">M</span><b>Mert</b></button>
+    <button class="story-card" type="button" data-story="2"><span class="story-tile story-green">D</span><b>Deniz</b></button>
    </div>
    <div class="feed-feature"><div class="feed-feature-top"><span class="feed-avatar">K</span><div><b>Kora Ekibi</b><small>Topluluk · Öne çıkan</small></div><span class="feed-tag">KORA</span></div><h3>İki farklı dünya, tek bir Kora.</h3><p>Bir yandan arkadaşlarınla sohbet et, diğer yandan avatarınla yeni alanlara adım at.</p><div class="feed-actions"><button type="button" data-go="worlds">Dünyaları keşfet ↗</button><button type="button" data-go="chat">Sohbete git</button></div></div>
   </div>
@@ -248,6 +272,15 @@ body[data-theme="dark"] #app .topbar{background:#1b2230f2}body[data-theme="dark"
 </section>
 <section class="section" id="profile"><div class="welcome"><div><div class="eyebrow">KORA ID · 03</div><h1>Profilin.</h1><p>Kora'daki görünümünü kişiselleştir.</p></div></div><div class="panel" style="max-width:650px"><div style="display:flex;align-items:center;gap:16px"><span class="mini-avatar" style="width:64px;height:64px;font-size:34px" id="profileAvatar">🧑🏻‍🚀</span><div><h3 id="profileName">Misafir</h3><div class="muted" id="profileEmail">prototip@kora.app</div></div></div><hr style="border:0;border-top:1px solid var(--line);margin:22px 0"><h3>Avatarını seç</h3><div class="avatar-row" id="profileChoices"><button class="avatar-choice selected">🧑🏻‍🚀</button><button class="avatar-choice">🧑🏽‍🎨</button><button class="avatar-choice">🧑🏼‍💻</button><button class="avatar-choice">🧑🏾‍🎤</button></div><div class="muted">Bu ilk sürümde avatar seçimi görsel prototip olarak çalışır. Gelişmiş 3D karakter düzenleyici sonraki aşamada eklenecek.</div>
  <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+ <div class="profile-settings-head"><div><h3>Hikâye görünümü</h3><div class="muted">Hikâye paylaşırken adının yanında hangi görsel kullanılsın?</div></div></div>
+ <div class="story-identity-options">
+  <label class="story-identity-option selected" id="storyAvatarOption"><input type="radio" name="storyIdentity" value="avatar" checked><span class="identity-preview identity-avatar">🧑🏻‍🚀</span><span><b>Avatarım</b><small>Kora avatarın görünür.</small></span></label>
+  <label class="story-identity-option" id="storyPhotoOption"><input type="radio" name="storyIdentity" value="photo"><span class="identity-preview identity-photo" id="photoIdentityPreview">＋</span><span><b>Profil fotoğrafım</b><small>Kendi fotoğrafın görünür.</small></span></label>
+ </div>
+ <label class="photo-upload" for="profilePhotoInput"><span>＋</span><span><b>Profil fotoğrafı seç</b><small>JPG veya PNG · Bu prototipte yalnızca cihazındaki önizlemede kullanılır.</small></span></label>
+ <input id="profilePhotoInput" type="file" accept="image/*" hidden>
+ <div class="muted" id="storyIdentityFeedback">Hikâyelerinde Kora avatarın gösterilecek.</div>
+ <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
  <div class="profile-settings-head"><div><h3>Profil etkileşimleri</h3><div class="muted">Profilinin nasıl görüneceğini belirle.</div></div></div>
  <label class="privacy-row"><span><b>Profil görünürlüğü</b><small>Arkadaşların profil ayrıntılarını görebilsin.</small></span><input type="checkbox" id="profileVisible" checked></label>
  <label class="privacy-row"><span><b>Çevrim içi durumunu göster</b><small>Arkadaşların Kora'da olduğunu görebilsin.</small></span><input type="checkbox" id="onlineVisible" checked></label>
@@ -297,7 +330,7 @@ body[data-theme="dark"] #app .topbar{background:#1b2230f2}body[data-theme="dark"
 </div>
 </section>
 <script>
-const $=s=>document.querySelector(s);let signup=false,user={name:"Misafir",email:"",avatar:"🧑🏻‍🚀"};
+const $=s=>document.querySelector(s);let signup=false,user={name:"Misafir",email:"",avatar:"🧑🏻‍🚀",storyIdentity:"avatar",profilePhoto:""};
 const authForm=$("#authForm");
 $("#switchMode").onclick=()=>{signup=!signup;$("#authKicker").textContent=signup?"KORA'YA KATIL":"YENİDEN MERHABA";$("#authTitle").textContent=signup?"Hesabını oluştur.":"Hoş geldin.";$("#authSub").textContent=signup?"E-posta ve kullanıcı adınla Kora'ya katıl.":"Hesabına giriş yap ve kaldığın yerden devam et.";$("#usernameField").classList.toggle("hidden",!signup);$("#username").required=signup;$("#username").autocomplete=signup?"username":"off";$("#password").autocomplete=signup?"new-password":"current-password";$("#submitAuth").innerHTML=signup?'Hesap oluştur <span aria-hidden="true">↗</span>':'Giriş yap <span aria-hidden="true">↗</span>';$("#switchText").textContent=signup?"Zaten Kora hesabın var mı?":"Henüz Kora hesabın yok mu?";$("#switchMode").textContent=signup?"Giriş yap":"Hesap oluştur";$("#authFeedback").textContent=""};
 
@@ -334,6 +367,21 @@ function showTab(tab){document.querySelectorAll(".section").forEach(x=>x.classLi
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>showTab(b.dataset.go));
 function syncAvatar(){$("#topAvatar").textContent=user.avatar;$("#cityAvatar").textContent=user.avatar;$("#profileAvatar").textContent=user.avatar;document.querySelectorAll(".avatar-choice").forEach(b=>b.classList.toggle("selected",b.textContent===user.avatar))}
 function wireAvatars(id){document.querySelectorAll(id+" .avatar-choice").forEach(b=>b.onclick=()=>{user.avatar=b.textContent;syncAvatar()})}wireAvatars("#avatarChoices");wireAvatars("#profileChoices");
+function updateStoryIdentityUI(){
+ const photo=user.storyIdentity==="photo";
+ $("#storyAvatarOption").classList.toggle("selected",!photo);$("#storyPhotoOption").classList.toggle("selected",photo);
+ $("#storyIdentityFeedback").textContent=photo?(user.profilePhoto?"Hikâyelerinde profil fotoğrafın gösterilecek.":"Henüz profil fotoğrafı seçmedin. Fotoğraf ekleyene kadar avatarın kullanılacak."):"Hikâyelerinde Kora avatarın gösterilecek.";
+ const preview=$("#photoIdentityPreview");preview.innerHTML="";
+ if(user.profilePhoto){const img=document.createElement("img");img.src=user.profilePhoto;img.alt="Profil fotoğrafı önizlemesi";preview.append(img)}else{preview.textContent="＋"}
+}
+document.querySelectorAll('input[name="storyIdentity"]').forEach(input=>input.addEventListener("change",()=>{user.storyIdentity=input.value;updateStoryIdentityUI()}));
+$("#profilePhotoInput").addEventListener("change",e=>{
+ const file=e.target.files&&e.target.files[0];if(!file)return;
+ if(!file.type.startsWith("image/")){$("#storyIdentityFeedback").textContent="Lütfen bir görsel dosyası seç.";return}
+ if(file.size>5*1024*1024){$("#storyIdentityFeedback").textContent="Fotoğraf en fazla 5 MB olabilir.";e.target.value="";return}
+ const reader=new FileReader();reader.onload=()=>{user.profilePhoto=String(reader.result);updateStoryIdentityUI();if(user.storyIdentity==="photo")$("#storyIdentityFeedback").textContent="Fotoğrafın seçildi. Yeni hikâyelerinde bu fotoğraf görünecek."};reader.readAsDataURL(file);
+});
+updateStoryIdentityUI();
 const demoStories=[
  {name:"Ece",avatar:"E",time:"Şimdi",text:"Bugün yeni yerler keşfetmek için harika bir gün. ✨",tone:0},
  {name:"Mert",avatar:"M",time:"2 sa önce",text:"Kora City'de görüşürüz! Yeni oyun alanını denemeliyiz. 🎮",tone:1},
@@ -345,7 +393,10 @@ function renderStory(index){
  storyIndex=(index+storyItems.length)%storyItems.length;
  const item=storyItems[storyIndex],stage=$("#storyStage");
  stage.className="story-stage"+(item.tone===1?" story-tone-1":item.tone===2?" story-tone-2":item.own?" story-tone-own":"");
- $("#storyAuthorAvatar").textContent=item.avatar;$("#storyAuthor").textContent=item.name;$("#storyTime").textContent=item.time;$("#storyText").textContent=item.text;$("#storyCounter").textContent=(storyIndex+1)+" / "+storyItems.length;
+ const usePhoto=item.own&&item.storyIdentity==="photo"&&item.photo;
+ const authorAvatar=$("#storyAuthorAvatar");authorAvatar.innerHTML="";
+ if(usePhoto){const img=document.createElement("img");img.src=item.photo;img.alt=item.name+" profil fotoğrafı";authorAvatar.append(img)}else{authorAvatar.textContent=item.avatar}
+ $("#storyAuthor").textContent=item.name;$("#storyTime").textContent=item.time;$("#storyText").textContent=item.text;$("#storyCounter").textContent=(storyIndex+1)+" / "+storyItems.length;
  const progress=$("#storyProgress");progress.style.animation="none";void progress.offsetWidth;progress.style.animation="";
  $("#storyPrev").disabled=storyItems.length<2;$("#storyNext").disabled=storyItems.length<2;
 }
@@ -357,13 +408,14 @@ $("#storyClose").onclick=closeStory;$("#storyViewer").addEventListener("click",e
 $("#storyPrev").onclick=()=>renderStory(storyIndex-1);$("#storyNext").onclick=()=>renderStory(storyIndex+1);
 document.addEventListener("keydown",e=>{if($("#storyViewer").classList.contains("hidden"))return;if(e.key==="Escape")closeStory();if(e.key==="ArrowLeft")renderStory(storyIndex-1);if(e.key==="ArrowRight")renderStory(storyIndex+1)});
 function addOwnStory(text){
- const item={name:user.name,avatar:user.avatar,time:"Az önce",text,tone:0,own:true};
+ const identity=user.storyIdentity==="photo"&&user.profilePhoto?"photo":"avatar";
+ const item={name:user.name,avatar:user.avatar,time:"Az önce",text,tone:0,own:true,storyIdentity:identity,photo:identity==="photo"?user.profilePhoto:""};
  storyItems.push(item);
  const card=document.createElement("button");card.type="button";card.className="story-card";card.dataset.story=String(storyItems.length-1);
- const ring=document.createElement("span");ring.className="story-ring story-own";ring.textContent=user.avatar;
+ const tile=document.createElement("span");tile.className="story-tile story-own";
+ if(identity==="photo"){const img=document.createElement("img");img.src=user.profilePhoto;img.alt="";tile.append(img)}else{tile.textContent=user.avatar}
  const name=document.createElement("b");name.textContent=user.name;
- const time=document.createElement("small");time.textContent="Yeni durum";
- card.append(ring,name,time);$("#storyStrip").append(card);
+ card.append(tile,name);$("#storyStrip").append(card);
 }
 $("#postStatus").onclick=()=>{const v=$("#statusText").value.trim();if(!v)return;const item=document.createElement("div");item.className="status";const strong=document.createElement("strong");strong.textContent=user.name+" · şimdi";const p=document.createElement("p");p.textContent=v;item.append(strong,p);$("#statusList").prepend(item);addOwnStory(v);$("#statusText").value=""};
 const symbols=["🌙","⭐","🪐","🌿","🎧","💎","☁️","🦋"];let deck=[],first=null,lock=false,moves=0,matches=0;
