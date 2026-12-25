@@ -12,6 +12,9 @@ Kora; mesajlaşma ve sosyal paylaşımları, ortak avatar kimliğiyle kullanıla
 - Kora Rush Go Kart yarış başlatma demosu
 - Kora Memory hafıza oyunu
 - Durum paylaşımı (yalnızca açık oturumda)
+- Sohbet arayüzü prototipi: sohbet listesi, arama/filtre, birebir ve grup görünümü, yerel demo mesaj gönderimi
+- Sesli/görüntülü arama ekranı prototipi ve arama kontrolleri
+- Açık/koyu tema geçişi için temel arayüz uyarlamaları
 - Telefon ve masaüstü uyumlu arayüz
 
 ## Ürün yönü
@@ -28,4 +31,4 @@ Kora; mesajlaşma ve sosyal paylaşımları, ortak avatar kimliğiyle kullanıla
 `index.html` dosyasını tarayıcıda açın. Harici kütüphane veya derleme adımı gerekmez.
 
 ## Önemli prototip sınırı
-Bu depo şu anda arayüz/etkileşim prototipidir. Yaşam ekranındaki bakiye, meslek, ev ve araç işlemleri yalnızca tarayıcı oturumu içindeki demodur; kalıcı kayıt veya gerçek çevrim içi ekonomi değildir. Go Kart tur süresi de görsel prototip sonucudur, fizik tabanlı sürüş değildir. Gerçek 3D açık dünya, karakter hareketi, araç fiziği, ev içleri, görev sistemi, gerçek hesaplar, mesajlaşma ve çok oyunculu sunucu altyapısı henüz geliştirilmelidir. Gerçek şifre girilmemelidir.
+Bu depo şu anda arayüz/etkileşim prototipidir. Yaşam ekranındaki bakiye, meslek, ev ve araç işlemleri yalnızca tarayıcı oturumu içindeki demodur; kalıcı kayıt veya gerçek çevrim içi ekonomi değildir. Go Kart tur süresi de görsel prototip sonucudur, fizik tabanlı sürüş değildir. Gerçek 3D açık dünya, karakter hareketi, araç fiziği, ev içleri, görev sistemi, gerçek hesaplar, kalıcı ve gerçek zamanlı mesajlaşma, medya yükleme, gerçek ses/video aramaları ve çok oyunculu sunucu altyapısı henüz geliştirilmelidir. Sohbet ve arama ekranları şu aşamada yalnızca ön yüz prototipidir; örnek kişiler ve mesajlar gerçek kullanıcılara bağlı değildir. Gerçek şifre girilmemelidir.
