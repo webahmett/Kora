@@ -145,6 +145,21 @@ body[data-theme="dark"] #app .topbar{background:#1b2230f2}body[data-theme="dark"
 .viewer-row>span:nth-child(2){display:grid;gap:3px;flex:1}.viewer-row small{color:var(--muted);font-size:11px}
 .viewer-reaction{font-size:19px}
 @media(max-width:560px){.story-composer,.story-viewers-card{padding:18px;border-radius:20px}.story-viewers-modal,.story-composer-modal{padding:12px}}
+
+/* Avatar sticker creator */
+.avatar-studio{margin-top:22px;padding:20px;border-radius:20px;background:linear-gradient(145deg,#fff,#f6f8fc);border:1px solid var(--line)}
+.avatar-studio-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
+.avatar-studio-heading h3{margin:5px 0;font-size:20px;letter-spacing:-.03em}
+.avatar-studio-heading p{margin:0;max-width:420px}
+.avatar-studio-preview{position:relative;flex:none;width:84px;height:84px;border-radius:24px;background:linear-gradient(145deg,#eaf0fa,#d4deee);display:grid;place-items:center;font-size:42px;box-shadow:inset 0 0 0 1px #fff}
+.avatar-studio-preview span{position:absolute;right:-5px;bottom:-5px;width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:20px;box-shadow:0 4px 15px #17233b18}
+.sticker-mood-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.sticker-mood{border:1px solid var(--line);border-radius:15px;background:#fff;padding:12px 8px;display:grid;justify-items:center;gap:5px;color:var(--ink);transition:.18s}
+.sticker-mood>span{font-size:30px}.sticker-mood b{font-size:12px}.sticker-mood small{font-size:19px}
+.sticker-mood.selected{border-color:#8398bc;background:#f0f4fa;box-shadow:0 0 0 2px #8398bc22;transform:translateY(-2px)}
+.sticker-studio-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.sticker-studio-actions button{flex:1;min-width:140px}
+@media(max-width:560px){.avatar-studio{padding:15px}.sticker-mood-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.avatar-studio-heading{align-items:flex-start}.avatar-studio-preview{width:66px;height:66px;font-size:34px;border-radius:20px}}
 </style>
 </head>
 <body>
@@ -299,7 +314,22 @@ body[data-theme="dark"] #app .topbar{background:#1b2230f2}body[data-theme="dark"
  </div>
  <div class="small-modal hidden" id="chatModal"><div class="small-modal-card"><button class="icon-button modal-close" id="closeChatModal">×</button><h3 id="chatModalTitle">Yeni sohbet</h3><p class="muted" id="chatModalText">Kişi veya grup seçimi tasarım önizlemesidir.</p><label class="field"><span>Kullanıcı adı veya grup adı</span><input id="newChatName" placeholder="Örn. ahmet veya Kora Ekibi"></label><button class="primary" id="createChatConfirm">Devam et</button></div></div>
 </section>
-<section class="section" id="profile"><div class="welcome"><div><div class="eyebrow">KORA ID · 03</div><h1>Profilin.</h1><p>Kora'daki görünümünü kişiselleştir.</p></div></div><div class="panel" style="max-width:650px"><div style="display:flex;align-items:center;gap:16px"><span class="mini-avatar" style="width:64px;height:64px;font-size:34px" id="profileAvatar">🧑🏻‍🚀</span><div><h3 id="profileName">Misafir</h3><div class="muted" id="profileEmail">prototip@kora.app</div></div></div><hr style="border:0;border-top:1px solid var(--line);margin:22px 0"><h3>Avatarını seç</h3><div class="avatar-row" id="profileChoices"><button class="avatar-choice selected">🧑🏻‍🚀</button><button class="avatar-choice">🧑🏽‍🎨</button><button class="avatar-choice">🧑🏼‍💻</button><button class="avatar-choice">🧑🏾‍🎤</button></div><div class="muted">Bu ilk sürümde avatar seçimi görsel prototip olarak çalışır. Gelişmiş 3D karakter düzenleyici sonraki aşamada eklenecek.</div>
+<section class="section" id="profile"><div class="welcome"><div><div class="eyebrow">KORA ID · 03</div><h1>Profilin.</h1><p>Kora'daki görünümünü kişiselleştir.</p></div></div><div class="panel" style="max-width:650px"><div style="display:flex;align-items:center;gap:16px"><span class="mini-avatar" style="width:64px;height:64px;font-size:34px" id="profileAvatar">🧑🏻‍🚀</span><div><h3 id="profileName">Misafir</h3><div class="muted" id="profileEmail">prototip@kora.app</div></div></div><hr style="border:0;border-top:1px solid var(--line);margin:22px 0"><h3>Avatarını seç</h3><div class="avatar-row" id="profileChoices"><button class="avatar-choice selected">🧑🏻‍🚀</button><button class="avatar-choice">🧑🏽‍🎨</button><button class="avatar-choice">🧑🏼‍💻</button><button class="avatar-choice">🧑🏾‍🎤</button></div><div class="muted">Avatarın profil, sohbet ve Kora alanlarında aynı kimlikle görünür.</div>
+ <div class="avatar-studio panel" id="avatarStickerStudio">
+  <div class="avatar-studio-heading"><div><span class="eyebrow">KORA CREATOR</span><h3>Avatar sticker stüdyosu</h3><p class="muted">Avatarının farklı ruh hâllerini seç, sohbetlerde veya hikâyelerde kullan.</p></div><div class="avatar-studio-preview" id="stickerAvatarPreview">🧑🏻‍🚀<span id="stickerMoodPreview">✨</span></div></div>
+  <div class="sticker-mood-grid" id="stickerMoodGrid">
+   <button type="button" class="sticker-mood selected" data-sticker="happy"><span>🧑🏻‍🚀</span><b>Mutlu</b><small>😊</small></button>
+   <button type="button" class="sticker-mood" data-sticker="surprised"><span>🧑🏻‍🚀</span><b>Şaşkın</b><small>😲</small></button>
+   <button type="button" class="sticker-mood" data-sticker="sad"><span>🧑🏻‍🚀</span><b>Üzgün</b><small>🥺</small></button>
+   <button type="button" class="sticker-mood" data-sticker="clap"><span>🧑🏻‍🚀</span><b>Alkış</b><small>👏</small></button>
+   <button type="button" class="sticker-mood" data-sticker="dance"><span>🧑🏻‍🚀</span><b>Dans</b><small>💃</small></button>
+   <button type="button" class="sticker-mood" data-sticker="wave"><span>🧑🏻‍🚀</span><b>Selam</b><small>👋</small></button>
+   <button type="button" class="sticker-mood" data-sticker="love"><span>🧑🏻‍🚀</span><b>Sevgi</b><small>💖</small></button>
+   <button type="button" class="sticker-mood" data-sticker="cool"><span>🧑🏻‍🚀</span><b>Havalı</b><small>😎</small></button>
+  </div>
+  <div class="sticker-studio-actions"><button type="button" class="primary" id="sendStickerChat">Sohbete gönder</button><button type="button" class="ghost" id="useStickerStory">Hikâyede kullan</button></div>
+  <p class="muted" id="stickerStudioFeedback" aria-live="polite">Bir ifade seçerek önizle.</p>
+ </div>
  <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
  <div class="profile-settings-head"><div><h3>Hikâye görünümü</h3><div class="muted">Hikâye paylaşırken adının yanında hangi görsel kullanılsın?</div></div></div>
  <div class="story-identity-options">
@@ -557,6 +587,46 @@ function appendBubble(direction,text,time,save=true){
 }
 document.querySelectorAll(".chat-person").forEach(b=>b.addEventListener("click",()=>renderConversation(b.dataset.chat)));
 $("#messageForm").addEventListener("submit",e=>{e.preventDefault();const input=$("#messageInput"),v=input.value.trim();if(!v)return;appendBubble("out",v,new Date().toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"}));input.value="";});
+const stickerCatalog=[
+ {id:"happy",name:"Mutlu",mood:"😊",label:"✨"},
+ {id:"surprised",name:"Şaşkın",mood:"😲",label:"❕"},
+ {id:"sad",name:"Üzgün",mood:"🥺",label:"💧"},
+ {id:"clap",name:"Alkış",mood:"👏",label:"⭐"},
+ {id:"dance",name:"Dans",mood:"💃",label:"🎵"},
+ {id:"wave",name:"Selam",mood:"👋",label:"💫"},
+ {id:"love",name:"Sevgi",mood:"💖",label:"💕"},
+ {id:"cool",name:"Havalı",mood:"😎",label:"🕶️"}
+];
+let activeSticker=stickerCatalog[0];
+function renderStickerStudio(){
+ $("#stickerAvatarPreview").childNodes[0].textContent=user.avatar;
+ document.querySelectorAll(".sticker-mood").forEach(btn=>{
+  btn.classList.toggle("selected",btn.dataset.sticker===activeSticker.id);
+  btn.querySelector("span").textContent=user.avatar;
+ });
+ $("#stickerMoodPreview").textContent=activeSticker.mood;
+}
+document.querySelectorAll(".sticker-mood").forEach(btn=>btn.addEventListener("click",()=>{
+ activeSticker=stickerCatalog.find(x=>x.id===btn.dataset.sticker)||stickerCatalog[0];
+ renderStickerStudio();$("#stickerStudioFeedback").textContent=activeSticker.name+" ifadesi seçildi.";
+}));
+$("#sendStickerChat").onclick=()=>{
+ const stickerText=user.avatar+" "+activeSticker.mood+" "+activeSticker.label;
+ appendBubble("out",stickerText,new Date().toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"}));
+ $("#stickerStudioFeedback").textContent=activeSticker.name+" sticker'ı açık sohbete eklendi (demo).";
+ showTab("chat");
+};
+$("#useStickerStory").onclick=()=>{
+ const viewer=$("#storyViewer");
+ if(viewer.classList.contains("hidden")){
+  $("#stickerStudioFeedback").textContent="Önce bir hikâye aç; ardından sticker'ını hikâyede tepki olarak kullanabilirsin.";
+  showTab("home");return;
+ }
+ $("#storyReactionFeedback").textContent=user.avatar+" "+activeSticker.mood+" "+activeSticker.label+" · Sticker tepkisi seçildi (demo)";
+ $("#stickerStudioFeedback").textContent="Sticker hikâye tepkisi olarak seçildi (demo).";
+};
+renderStickerStudio();
+
 $("#chatSearch").addEventListener("input",e=>{const q=e.target.value.toLocaleLowerCase("tr-TR");document.querySelectorAll(".chat-person").forEach(b=>b.classList.toggle("hidden",!b.innerText.toLocaleLowerCase("tr-TR").includes(q)))});
 document.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-filter]").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".chat-person").forEach(x=>x.classList.toggle("hidden",b.dataset.filter==="groups"&&x.dataset.kind!=="group"))});
 function openChatModal(group){$("#chatModalTitle").textContent=group?"Yeni grup oluştur":"Yeni sohbet";$("#chatModalText").textContent=group?"Grup adı belirle. Üye ekleme gerçek altyapı bağlandığında açılacak.":"Kullanıcı adıyla sohbet başlatma tasarım önizlemesidir." ;$("#newChatName").placeholder=group?"Grup adı":"Kullanıcı adı";$("#chatModal").classList.remove("hidden");}
