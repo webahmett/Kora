@@ -2,18 +2,30 @@
 
 **Aynı ekranda iki farklı dünya.**
 
-Kora'nın ilk etkileşimli web prototipi.
+Kora; mesajlaşma ve sosyal paylaşımları, ortak avatar kimliğiyle kullanılan 3D sosyal oyun ve yaşam simülasyonu dünyasıyla birleştirmeyi hedefler.
 
-## İlk prototipte neler var?
-- E-posta ile giriş/kayıt arayüzü (yalnızca yerel demo; gerçek kimlik doğrulama değildir)
+## İlk web prototipi
+- E-posta ile giriş/kayıt arayüzü (yerel demo; gerçek kimlik doğrulama değildir)
 - Kora City keşif ekranı
-- Avatar seçimi
+- Tek avatarın profil, şehir ve yaşam ekranlarında kullanılması
+- Kora Life yaşam simülasyonu arayüzü: meslek seçimi, görev ödülü, oyun içi bakiye, ev ve araç satın alma akışı
+- Kora Rush Go Kart yarış başlatma demosu
+- Kora Memory hafıza oyunu
 - Durum paylaşımı (yalnızca açık oturumda)
-- Oynanabilir Kora Memory oyunu
 - Telefon ve masaüstü uyumlu arayüz
+
+## Ürün yönü
+- Serbest keşfedilebilir şehir / açık dünya yaşam alanı.
+- Meslekler ve görevler yoluyla oyun içi ilerleme.
+- Ev edinme ve kişisel yaşam alanı oluşturma.
+- Araç edinme, garaj ve sürüş deneyimi.
+- Aynı Kora avatarı sosyal alanlarda, yaşam simülasyonunda ve mini oyunlarda kullanılır.
+- Go Kart, Memory ve ileride eklenecek diğer mini oyunlar aynı Kora hesabı ve avatarıyla çalışır.
+- 3D dünya hedefi: yarı gerçekçi görsel stil ve üçüncü şahıs kamera.
+- Önce tek oyunculu oynanabilir dikey dilim; altyapı olgunlaştıkça çevrim içi ve çok oyunculu özellikler.
 
 ## Çalıştırma
 `index.html` dosyasını tarayıcıda açın. Harici kütüphane veya derleme adımı gerekmez.
 
-## Önemli
-Bu sürüm görsel/etkileşim prototipidir. Gerçek hesap sistemi, çevrim içi mesajlaşma, çok oyunculu özellikler, sunucu altyapısı ve gelişmiş 3D avatarlar henüz bağlı değildir. Gerçek kullanıcı şifreleri bu prototipe girilmemelidir.
+## Önemli prototip sınırı
+Bu depo şu anda arayüz/etkileşim prototipidir. Yaşam ekranındaki bakiye, meslek, ev ve araç işlemleri yalnızca tarayıcı oturumu içindeki demodur; kalıcı kayıt veya gerçek çevrim içi ekonomi değildir. Go Kart tur süresi de görsel prototip sonucudur, fizik tabanlı sürüş değildir. Gerçek 3D açık dünya, karakter hareketi, araç fiziği, ev içleri, görev sistemi, gerçek hesaplar, mesajlaşma ve çok oyunculu sunucu altyapısı henüz geliştirilmelidir. Gerçek şifre girilmemelidir.
