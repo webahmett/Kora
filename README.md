@@ -94,3 +94,11 @@ Yeni kayıt ve başlangıç akışından sonra 7 bölümlü ürün turu gösteri
 - Seçili avatar ifadesi canlı önizlemede gösterilir ve kullanıcının seçtiği avatar değiştiğinde stüdyo da güncellenir.
 - Seçilen sticker açık sohbete demo mesajı olarak gönderilebilir veya hikâye görüntüleyicide tepki olarak kullanılabilir.
 - Sticker görselleri bu aşamada emoji tabanlı prototip tasarımlardır; gerçek çizilmiş/animasyonlu avatar varlıkları ve sunucu üzerinden senkronizasyon henüz bağlı değildir.
+
+
+## Boyutlu ve animasyonlu avatar sticker çizimleri
+
+- Önceki emoji kartları yerine Kora astronot estetiğinde, SVG tabanlı katmanlı avatar çizimleri kullanılır. Kask camı, ışık yansımaları, gövde ve yüz ifadeleri ayrı vektör katmanlarıdır.
+- Mutlu, şaşkın, üzgün, alkış, dans, selam, sevgi ve havalı ifadeler için farklı CSS animasyonları bulunur.
+- Sticker önizlemesi seçili avatar temasına göre renk değiştirir; sohbet mesajında görsel sticker olarak gösterilir.
+- Bu sürüm gerçek zamanlı 3D model değildir; harici 3D motor veya model dosyası gerektirmeyen, 3D görünümlü animasyonlu vektör sticker prototipidir.
