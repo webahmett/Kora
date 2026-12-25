@@ -38,6 +38,11 @@ Kora; mesajlaşma ve sosyal paylaşımları, ortak avatar kimliğiyle kullanıla
 ## Çalıştırma
 `index.html` dosyasını tarayıcıda açın. Harici kütüphane veya derleme adımı gerekmez.
 
+## Yerel tercih kaydı
+
+- Açık/koyu tema, seçilen avatar, hikâye kimliği tercihi ve profil gizlilik anahtarları aynı tarayıcıda yenileme sonrası korunur.
+- Bu kayıt yalnızca cihazın tarayıcı depolamasındadır; başka cihazlara senkronize edilmez. Parola veya profil fotoğrafı saklanmaz. Gerçek hesap/veritabanı altyapısının yerine geçmez.
+
 ## Önemli prototip sınırı
 Bu depo şu anda arayüz/etkileşim prototipidir. Yaşam ekranındaki bakiye, meslek, ev ve araç işlemleri yalnızca tarayıcı oturumu içindeki demodur; kalıcı kayıt veya gerçek çevrim içi ekonomi değildir. Go Kart tur süresi de görsel prototip sonucudur, fizik tabanlı sürüş değildir. Gerçek 3D açık dünya, karakter hareketi, araç fiziği, ev içleri, görev sistemi, gerçek hesaplar, kalıcı ve gerçek zamanlı mesajlaşma, medya yükleme, gerçek ses/video aramaları ve çok oyunculu sunucu altyapısı henüz geliştirilmelidir. Sohbet, arama, arkadaşlık, bildirim ve profil gizlilik ekranları şu aşamada yalnızca ön yüz prototipidir; örnek kişiler, istekler ve mesajlar gerçek kullanıcılara bağlı değildir. Bu kontroller sunucuya kaydedilmez. Gerçek şifre girilmemelidir.
 
