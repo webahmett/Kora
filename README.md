@@ -5,7 +5,7 @@
 Kora; mesajlaşma ve sosyal paylaşımları, ortak avatar kimliğiyle kullanılan 3D sosyal oyun ve yaşam simülasyonu dünyasıyla birleştirmeyi hedefler.
 
 ## İlk web prototipi
-- E-posta ile giriş/kayıt arayüzü (yerel demo; gerçek kimlik doğrulama değildir)
+- Animasyonlu Kora logosu, premium giriş/kayıt ekranı; e-posta, kullanıcı adı, şifre göster/gizle ve şifre sıfırlama bilgilendirmesi (yerel demo; gerçek kimlik doğrulama değildir)
 - Kora City keşif ekranı
 - Tek avatarın profil, şehir ve yaşam ekranlarında kullanılması
 - Kora Life yaşam simülasyonu arayüzü: meslek seçimi, görev ödülü, oyun içi bakiye, ev ve araç satın alma akışı
@@ -18,7 +18,8 @@ Kora; mesajlaşma ve sosyal paylaşımları, ortak avatar kimliğiyle kullanıla
 - Bildirim merkezi, okunmamış sayacı ve okundu işaretleme etkileşimleri (yerel demo)
 - Profil görünürlüğü, çevrim içi durum ve arkadaşlık isteği gizlilik kontrolleri (yerel demo)
 - Açık/koyu tema geçişi için temel arayüz uyarlamaları
-- Telefon ve masaüstü uyumlu arayüz
+- Telefon, tablet ve masaüstü uyumlu arayüz
+- Giriş ekranında küçük ekranlara uyarlanan tek kolon düzeni, masaüstünde tanıtım + giriş kartı yerleşimi ve hareket azaltma erişilebilirlik tercihi
 
 ## Ürün yönü
 - Serbest keşfedilebilir şehir / açık dünya yaşam alanı.
