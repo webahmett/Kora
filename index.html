@@ -187,7 +187,8 @@ body[data-theme="dark"] #app .topbar{background:#1b2230f2}body[data-theme="dark"
 @keyframes avatarLove{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 @keyframes avatarCool{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 @media(prefers-reduced-motion:reduce){.sticker-figure .character-core{animation:none!important}}
-</style>
+/* Kora companion pets */
+.pet-section{margin-top:20px}.pet-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}.pet-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}.pet-card{border:1px solid var(--line);border-radius:17px;padding:15px;background:var(--paper);display:grid;gap:8px;min-width:0}.pet-card.active{border:2px solid #8295b7;background:var(--soft)}.pet-art{height:86px;border-radius:13px;background:linear-gradient(145deg,#f2f5fa,#e6ecf5);display:grid;place-items:center;font-size:48px}.pet-card b{font-size:15px}.pet-card p{font-size:12px;color:var(--muted);margin:0;min-height:32px}.pet-card button,.pet-actions button{border:1px solid var(--line);border-radius:11px;background:var(--paper);color:var(--blue);padding:10px;font-weight:750}.pet-card button.primary-pet,.pet-actions button.primary-pet{background:var(--blue);color:#fff;border-color:var(--blue)}.pet-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end;margin-top:16px}.pet-name-field{display:grid;gap:6px;font-size:12px;font-weight:700;color:var(--muted)}.pet-name-field input{width:100%;min-width:0;border:1px solid var(--line);border-radius:11px;padding:11px;background:var(--bg);color:var(--ink)}.pet-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.pet-status{font-size:12px;color:var(--muted);margin:12px 0 0;min-height:18px}.pet-stats{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-top:10px}.pet-companion{position:absolute;z-index:2;font-size:25px;filter:drop-shadow(0 5px 4px #0002);animation:bob 2.3s ease-in-out infinite}.city .pet-companion{left:calc(50% + 35px);top:calc(50% + 58px)}.free-map .pet-companion{right:20%;bottom:20%;font-size:22px}@media(max-width:620px){.pet-grid{grid-template-columns:1fr}.pet-card{grid-template-columns:70px 1fr;align-items:center}.pet-art{height:70px;grid-row:span 2}.pet-card p{min-height:0}.pet-card button{grid-column:2}.pet-controls{grid-template-columns:1fr}}</style>
 </head>
 <body>
 <section id="auth" class="auth-screen">
@@ -301,7 +302,15 @@ body[data-theme="dark"] #app .topbar{background:#1b2230f2}body[data-theme="dark"
 <div class="life-item"><span class="emoji">🚙</span><div class="details"><b>Şehir otomobili</b><small>1.800 K₡</small></div><button data-buy="car" data-price="1800">Satın al</button></div>
 <div class="life-item"><span class="emoji">🏎️</span><div class="details"><b>Spor otomobil</b><small>6.500 K₡</small></div><button data-buy="sport" data-price="6500">Satın al</button></div>
 </div><p class="garage-note" id="carStatus">Garajın şimdilik boş.</p></div>
-</div></section>\n
+</div>
+ <div class="panel pet-section" id="petCompanions">
+  <div class="pet-head"><div><div class="eyebrow">KORA LIFE · DOSTLARIN</div><h3>Evcil hayvanların</h3><div class="muted">Bir dost sahiplen, adını belirle ve avatarınla birlikte gezdir.</div></div><span class="ghost">🐾 Kişisel dostun</span></div>
+  <div class="pet-grid" id="petGrid"></div>
+  <div class="pet-controls"><label class="pet-name-field">Köpeğinin adı <input id="dogPetName" maxlength="18" value="Pati" placeholder="Bir isim yaz"></label><button class="primary" type="button" id="saveDogName">İsmi kaydet</button></div>
+  <div class="pet-actions"><button type="button" data-pet-action="pet">♡ Sev</button><button type="button" data-pet-action="feed">🥣 Mama ver</button><button type="button" data-pet-action="play">🎾 Oyna</button><button type="button" data-pet-action="rest">💤 Dinlendir</button><button type="button" class="primary-pet" data-pet-action="follow">🧭 Yanımda gezdir</button></div>
+  <div class="pet-stats" id="petStats"></div><p class="pet-status" id="petFeedback" role="status" aria-live="polite">Bir hayvan seçerek Kora'daki yol arkadaşını belirle.</p>
+  <div class="garage-note">Bu bölüm prototipte cihazında saklanan evcil hayvan seçimi ve etkileşimleridir. Gerçek 3D hayvan davranışları ve çok oyunculu dünyada diğer oyunculara görünmesi oyun altyapısı aşamasında geliştirilecek.</div>
+ </div></section>\n
 <section class="section" id="chat">
  <div class="welcome"><div><div class="eyebrow">KORA CONNECT · 04</div><h1>Sohbetlerin.</h1><p>Arkadaşlarınla aynı yerde buluş.</p></div><button class="ghost" id="newChatBtn">＋ Yeni sohbet</button></div>
  <div class="chat-shell">
@@ -742,4 +751,25 @@ $("#blockedUsersBtn").onclick=()=>alert("Engellenen kullanıcılar listesi ve en
  });
 })();
 </script>
-</body></html>
+<script>
+/* Kora companion pets — local prototype state only */
+(()=>{
+ const KEY="kora.prototype.pets.v1";
+ const catalog=[{id:"cat",emoji:"🐱",name:"Bedüş",desc:"Kora'nın beyaz kedisi. Sakin, meraklı ve sevecen."},{id:"dog",emoji:"🐕",name:"Pati",desc:"Sadık köpek dostun. İsmini kendin belirleyebilirsin."},{id:"monkey",emoji:"🐒",name:"Ercüment",desc:"Yaramaz maymun. Oyun oynamayı ve keşfetmeyi sever."}];
+ const $=id=>document.getElementById(id);
+ const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(_){return {}}};
+ let state=read();state.owned=Array.isArray(state.owned)?state.owned:[];state.active=catalog.some(p=>p.id===state.active)?state.active:null;state.dogName=typeof state.dogName==="string"?state.dogName:"Pati";state.stats=state.stats&&typeof state.stats==="object"?state.stats:{};let following=!!state.following;
+ const save=()=>{state.following=following;try{localStorage.setItem(KEY,JSON.stringify(state))}catch(_){}};
+ const petName=p=>p.id==="dog"?(state.dogName||"Pati"):p.name;
+ function render(){
+  $("petGrid").innerHTML="";
+  catalog.forEach(p=>{const owned=state.owned.includes(p.id),active=state.active===p.id,card=document.createElement("article");card.className="pet-card"+(active?" active":"");const art=document.createElement("div");art.className="pet-art";art.textContent=p.emoji;const title=document.createElement("b");title.textContent=petName(p)+(active?" · Yanında":"");const desc=document.createElement("p");desc.textContent=p.desc;const btn=document.createElement("button");btn.type="button";btn.textContent=active?"Yanındaki dost":owned?"Yanına çağır":"Sahiplen";if(active)btn.className="primary-pet";btn.addEventListener("click",()=>{if(!owned)state.owned.push(p.id);state.active=p.id;following=true;save();render();$("petFeedback").textContent=petName(p)+" artık yol arkadaşın. 🐾"});card.append(art,title,desc,btn);$("petGrid").append(card)});
+  $("dogPetName").value=state.dogName;const p=catalog.find(x=>x.id===state.active);$("petStats").textContent=p?("Dostun: "+petName(p)+" · Sevgi: "+(state.stats.pet||0)+" · Oyun: "+(state.stats.play||0)+" · Mama: "+(state.stats.feed||0)):"Henüz bir evcil hayvan seçmedin.";
+  document.querySelectorAll(".pet-companion").forEach(x=>x.remove());
+  if(p&&following){["cityAvatar","mapAvatar"].forEach(id=>{const target=$(id);if(!target)return;const el=document.createElement("span");el.className="pet-companion";el.textContent=p.emoji;el.setAttribute("aria-label",petName(p)+" yanında");target.parentElement.append(el)})}
+ }
+ $("saveDogName").addEventListener("click",()=>{const value=$("dogPetName").value.trim().replace(/[<>]/g,"").slice(0,18);if(!value){$("petFeedback").textContent="Köpeğin için bir isim yaz.";return}state.dogName=value;save();render();$("petFeedback").textContent="Köpeğinin adı "+value+" olarak kaydedildi."});
+ document.querySelectorAll("[data-pet-action]").forEach(btn=>btn.addEventListener("click",()=>{const p=catalog.find(x=>x.id===state.active);if(!p){$("petFeedback").textContent="Önce bir evcil hayvan sahiplen.";return}const action=btn.dataset.petAction;if(action==="follow"){following=!following;save();render();$("petFeedback").textContent=following?petName(p)+" artık yanında geziyor.":"Dostun şimdilik dinlenmek için yanında bekliyor.";return}state.stats[action]=(state.stats[action]||0)+1;save();render();const messages={pet:petName(p)+" sevildi. Çok mutlu! ♡",feed:petName(p)+" mama yedi. 🥣",play:petName(p)+" seninle oynadı! 🎾",rest:petName(p)+" biraz dinleniyor. 💤"};$("petFeedback").textContent=messages[action]||""}));
+ render();
+})();
+</script></body></html>
