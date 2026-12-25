@@ -160,6 +160,33 @@ body[data-theme="dark"] #app .topbar{background:#1b2230f2}body[data-theme="dark"
 .sticker-studio-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
 .sticker-studio-actions button{flex:1;min-width:140px}
 @media(max-width:560px){.avatar-studio{padding:15px}.sticker-mood-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.avatar-studio-heading{align-items:flex-start}.avatar-studio-preview{width:66px;height:66px;font-size:34px;border-radius:20px}}
+
+/* Kora animated dimensional avatar stickers */
+.sticker-figure{width:100%;height:100%;display:grid;place-items:center;position:relative;isolation:isolate}
+.sticker-figure svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 8px 9px #17233b20)}
+.sticker-figure .character-core{transform-origin:50% 56%;animation:avatarFloat 2.8s ease-in-out infinite}
+.sticker-figure[data-mood="surprised"] .character-core{animation:avatarPop 1.15s ease-in-out infinite}
+.sticker-figure[data-mood="sad"] .character-core{animation:avatarDroop 2s ease-in-out infinite}
+.sticker-figure[data-mood="clap"] .character-core{animation:avatarClap .55s ease-in-out infinite}
+.sticker-figure[data-mood="dance"] .character-core{animation:avatarDance .8s ease-in-out infinite}
+.sticker-figure[data-mood="wave"] .character-core{animation:avatarWave 1.4s ease-in-out infinite}
+.sticker-figure[data-mood="love"] .character-core{animation:avatarLove 1.8s ease-in-out infinite}
+.sticker-figure[data-mood="cool"] .character-core{animation:avatarCool 2.4s ease-in-out infinite}
+.sticker-mood .sticker-figure{width:76px;height:76px;margin:auto}
+.sticker-mood .sticker-figure svg{width:100%;height:100%}
+.avatar-studio-preview .sticker-figure{width:100%;height:100%}
+.avatar-studio-preview .sticker-figure svg{width:100%;height:100%}
+.sticker-message-bubble{width:126px;height:126px;padding:5px!important;background:linear-gradient(145deg,#f5f8ff,#e6edf8)!important;border-radius:20px!important;display:grid;place-items:center}
+.sticker-message-bubble .sticker-figure{width:116px;height:116px}
+@keyframes avatarFloat{0%,100%{transform:translateY(1px) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
+@keyframes avatarPop{0%,100%{transform:scale(1)}50%{transform:scale(1.08) translateY(-4px)}}
+@keyframes avatarDroop{0%,100%{transform:rotate(-4deg) translateY(1px)}50%{transform:rotate(2deg) translateY(4px)}}
+@keyframes avatarClap{0%,100%{transform:rotate(-5deg) scale(.98)}50%{transform:rotate(5deg) scale(1.04)}}
+@keyframes avatarDance{0%,100%{transform:rotate(-8deg) translateY(1px)}50%{transform:rotate(8deg) translateY(-6px)}}
+@keyframes avatarWave{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(5deg) translateY(-3px)}}
+@keyframes avatarLove{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes avatarCool{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.sticker-figure .character-core{animation:none!important}}
 </style>
 </head>
 <body>
@@ -598,21 +625,38 @@ const stickerCatalog=[
  {id:"cool",name:"Havalı",mood:"😎",label:"🕶️"}
 ];
 let activeSticker=stickerCatalog[0];
+function stickerArtwork(moodId,sizeClass=""){
+ const cfg=stickerCatalog.find(x=>x.id===moodId)||stickerCatalog[0];
+ const palette=["#8ea9d5","#9a8bc8","#72a99a","#d39a79"];
+ const color=palette[Math.max(0,["🧑🏻‍🚀","🧑🏽‍🎨","🧑🏼‍💻","🧑🏾‍🎤"].indexOf(user.avatar))]||palette[0];
+ const eyes=moodId==="surprised"?'<ellipse cx="43" cy="51" rx="3.6" ry="5"/><ellipse cx="61" cy="51" rx="3.6" ry="5"/>':moodId==="sad"?'<path d="M40 51q4 -5 8 0M56 51q4 -5 8 0" fill="none" stroke="#27334a" stroke-width="2.8" stroke-linecap="round"/>':moodId==="cool"?'<path d="M37 48h14l-1 7H39zM54 48h14l-1 7H56z" fill="#172744"/><path d="M51 51h4" stroke="#172744" stroke-width="2"/>':'<ellipse cx="43" cy="51" rx="2.8" ry="3.8" fill="#27334a"/><ellipse cx="61" cy="51" rx="2.8" ry="3.8" fill="#27334a"/>';
+ const mouth=moodId==="sad"?'<path d="M45 68q7 -8 14 0" fill="none" stroke="#a85e69" stroke-width="2.7" stroke-linecap="round"/>':moodId==="surprised"?'<ellipse cx="52" cy="66" rx="4" ry="5" fill="#a85e69"/>':'<path d="M44 63q8 10 16 0" fill="none" stroke="#a85e69" stroke-width="2.7" stroke-linecap="round"/>';
+ const accessory=moodId==="love"?'<path d="M73 22c-7 -8 -17 2 0 14 17 -12 7 -22 0 -14" fill="#ef8ba9"/>':moodId==="clap"?'<path d="M18 49l-5 -7m8 1l-2 -9m48 15l5 -7m-8 1l2 -9" stroke="#e7ad53" stroke-width="4" stroke-linecap="round"/>':moodId==="wave"?'<path d="M78 47q15 -13 11 -24" stroke="#dca77d" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M85 20l5 -7m-1 10l8 -3" stroke="#dca77d" stroke-width="3" stroke-linecap="round"/>':moodId==="dance"?'<path d="M20 74l-9 -7m68 8l10 -9" stroke="#dca77d" stroke-width="7" stroke-linecap="round"/>':moodId==="happy"?'<path d="M79 20l3 -7m5 13l7 -2" stroke="#e6b34f" stroke-width="3" stroke-linecap="round"/>':'';
+ return '<div class="sticker-figure '+sizeClass+'" data-mood="'+cfg.id+'"><svg viewBox="0 0 104 112" role="img" aria-label="'+cfg.name+' avatar sticker"><defs><linearGradient id="helmet'+cfg.id+'" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".48" stop-color="'+color+'"/><stop offset="1" stop-color="#344b73"/></linearGradient><linearGradient id="suit'+cfg.id+'" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#bac8dc"/></linearGradient><radialGradient id="glass'+cfg.id+'"><stop stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="'+color+'" stop-opacity=".2"/></radialGradient></defs><ellipse cx="52" cy="103" rx="28" ry="5" fill="#263a5b" opacity=".13"/><g class="character-core">'+accessory+'<path d="M24 107q0 -29 28 -29t28 29" fill="url(#suit'+cfg.id+')" stroke="#8799b5" stroke-width="2"/><path d="M39 88l13 10 13 -10" fill="none" stroke="#9aaac2" stroke-width="3"/><rect x="44" y="79" width="16" height="12" rx="6" fill="#dca77d"/><circle cx="52" cy="51" r="31" fill="url(#helmet'+cfg.id+')" stroke="#7186a7" stroke-width="2.5"/><circle cx="52" cy="51" r="24" fill="url(#glass'+cfg.id+')" stroke="#ffffff" stroke-opacity=".9" stroke-width="2"/><path d="M35 38q12 -13 28 -6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>'+eyes+mouth+'<circle cx="31" cy="57" r="3" fill="#f3a2a8" opacity=".75"/><circle cx="73" cy="57" r="3" fill="#f3a2a8" opacity=".75"/><rect x="18" y="47" width="7" height="15" rx="3" fill="#d7e0ee" stroke="#8295b3"/><rect x="79" y="47" width="7" height="15" rx="3" fill="#d7e0ee" stroke="#8295b3"/></g></svg></div>';
+}
 function renderStickerStudio(){
- $("#stickerAvatarPreview").childNodes[0].textContent=user.avatar;
+ $("#stickerAvatarPreview").innerHTML=stickerArtwork(activeSticker.id);
  document.querySelectorAll(".sticker-mood").forEach(btn=>{
   btn.classList.toggle("selected",btn.dataset.sticker===activeSticker.id);
-  btn.querySelector("span").textContent=user.avatar;
+  btn.querySelector("span").innerHTML=stickerArtwork(btn.dataset.sticker);
  });
- $("#stickerMoodPreview").textContent=activeSticker.mood;
+ $("#stickerMoodPreview").textContent=activeSticker.label;
+}
+function appendStickerBubble(moodId,time){
+ const row=document.createElement("div");row.className="message-row outgoing";
+ const wrap=document.createElement("div");wrap.className="bubble-wrap";
+ const bubble=document.createElement("div");bubble.className="message-bubble sticker-message-bubble";bubble.innerHTML=stickerArtwork(moodId);
+ const meta=document.createElement("small");meta.textContent=time+" · Sticker";
+ wrap.append(bubble,meta);row.append(wrap);$("#messageArea").append(row);$("#messageArea").scrollTop=$("#messageArea").scrollHeight;
+ if(demoChats[activeChat])demoChats[activeChat].messages.push(["out","[Avatar sticker: "+moodId+"]",time]);
 }
 document.querySelectorAll(".sticker-mood").forEach(btn=>btn.addEventListener("click",()=>{
  activeSticker=stickerCatalog.find(x=>x.id===btn.dataset.sticker)||stickerCatalog[0];
  renderStickerStudio();$("#stickerStudioFeedback").textContent=activeSticker.name+" ifadesi seçildi.";
 }));
 $("#sendStickerChat").onclick=()=>{
- const stickerText=user.avatar+" "+activeSticker.mood+" "+activeSticker.label;
- appendBubble("out",stickerText,new Date().toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"}));
+ const stickerText=user.avatar+" "+activeSticker.name+" "+activeSticker.mood;
+ appendStickerBubble(activeSticker.id,new Date().toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"}));
  $("#stickerStudioFeedback").textContent=activeSticker.name+" sticker'ı açık sohbete eklendi (demo).";
  showTab("chat");
 };
