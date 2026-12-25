@@ -116,6 +116,35 @@ body[data-theme="dark"] #app .topbar{background:#1b2230f2}body[data-theme="dark"
 .photo-upload>span:first-child{width:34px;height:34px;border-radius:10px;background:var(--soft);display:grid;place-items:center;color:var(--blue);font-size:20px}
 .photo-upload>span:last-child{display:grid;gap:2px}.photo-upload b{font-size:13px}.photo-upload small{font-size:11px;color:var(--muted)}
 @media(max-width:520px){.story-card{min-width:84px;width:84px}.story-tile{width:84px;height:102px}.story-identity-options{grid-template-columns:1fr}}
+
+/* Kora Moments media, reactions and viewers */
+.story-composer-modal,.story-viewers-modal{z-index:90;padding:18px;overflow:auto}
+.story-composer,.story-viewers-card{width:min(100%,520px);max-height:90vh;overflow:auto;margin:auto;padding:24px;border-radius:24px;background:var(--paper)}
+.composer-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.composer-head h2{font-size:25px;letter-spacing:-.04em;margin:5px 0 0}
+.story-close-light{width:38px;height:38px;border:0;border-radius:50%;background:var(--soft);font-size:24px;color:var(--ink)}
+.media-picker{min-height:130px;border:1.5px dashed #aab6c8;border-radius:18px;display:grid;place-items:center;align-content:center;gap:7px;cursor:pointer;background:linear-gradient(145deg,#f8f9fc,#eef2f8);color:var(--ink)}
+.media-picker-icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:white;color:var(--blue);font-size:24px}
+.media-picker small{color:var(--muted);font-size:11px}
+.story-media-preview{margin-top:12px;max-height:260px;border-radius:16px;overflow:hidden;background:#101522;display:grid;place-items:center}
+.story-media-preview img,.story-media-preview video{display:block;max-width:100%;max-height:260px;object-fit:contain}
+#storyCaption{width:100%;min-height:90px;resize:vertical;margin:14px 0 5px;padding:13px;border:1px solid var(--line);border-radius:13px;background:var(--paper);color:var(--ink);font:inherit}
+.story-composer .primary{width:100%;margin-top:12px}.story-composer .primary:disabled{opacity:.45;cursor:not-allowed}
+.story-stage{position:relative}
+.story-media-content{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#101522}
+.story-copy{z-index:2;position:relative}
+.story-reaction-area{position:relative;z-index:4;display:grid;gap:9px;padding:10px 14px 5px}
+.story-stickers,.story-emoji-reactions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.story-stickers button,.story-emoji-reactions button{border:1px solid #ffffff50;background:#ffffff20;color:white;border-radius:22px;padding:7px 10px;font-size:19px;backdrop-filter:blur(8px);transition:transform .16s,background .16s}
+.story-stickers button:hover,.story-emoji-reactions button:hover{transform:translateY(-3px);background:#ffffff40}
+#storyReactionFeedback{min-height:15px;text-align:center;color:#fff;font-size:11px}
+.story-viewers-link{border:0;background:transparent;color:inherit;font:inherit;font-size:12px;cursor:pointer}
+.viewers-list{display:grid;gap:3px}
+.viewer-row{display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line)}
+.viewer-avatar{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--soft);font-size:22px}
+.viewer-row>span:nth-child(2){display:grid;gap:3px;flex:1}.viewer-row small{color:var(--muted);font-size:11px}
+.viewer-reaction{font-size:19px}
+@media(max-width:560px){.story-composer,.story-viewers-card{padding:18px;border-radius:20px}.story-viewers-modal,.story-composer-modal{padding:12px}}
 </style>
 </head>
 <body>
@@ -319,13 +348,33 @@ body[data-theme="dark"] #app .topbar{background:#1b2230f2}body[data-theme="dark"
  <p class="prototype-note">Bildirimler şu an yalnızca örnek ekranda görüntülenir; anlık bildirim servisi bağlı değildir.</p>
 </section>
 </main>
+<div class="small-modal hidden story-composer-modal" id="storyComposer" role="dialog" aria-modal="true" aria-label="Hikâye oluştur">
+ <div class="story-composer panel">
+  <div class="composer-head"><div><span class="eyebrow">KORA MOMENTS</span><h2>Yeni hikâye</h2></div><button type="button" class="story-close-light" id="composerClose" aria-label="Kapat">×</button></div>
+  <label class="media-picker" for="storyMediaInput"><span class="media-picker-icon">＋</span><b>Fotoğraf veya video seç</b><small>Görsel ya da kısa video · en fazla 20 MB</small></label>
+  <input id="storyMediaInput" type="file" accept="image/*,video/*" hidden>
+  <div id="storyMediaPreview" class="story-media-preview hidden"></div>
+  <textarea id="storyCaption" maxlength="180" placeholder="Hikâyene bir şey ekle..."></textarea>
+  <p class="muted" id="storyComposerFeedback">Medya seçebilir veya yalnızca yazıyla paylaşabilirsin.</p>
+  <button type="button" class="primary" id="publishStory" disabled>Hikâyeyi paylaş</button>
+ </div>
+</div>
+<div class="small-modal hidden story-viewers-modal" id="storyViewers" role="dialog" aria-modal="true" aria-label="Hikâyeyi görüntüleyenler">
+ <div class="story-viewers-card panel">
+  <div class="composer-head"><div><span class="eyebrow">KORA MOMENTS</span><h2>Görüntüleyenler</h2></div><button type="button" class="story-close-light" id="viewersClose" aria-label="Kapat">×</button></div>
+  <p class="muted" id="viewersSummary">Bu hikâyeyi gören kişiler</p>
+  <div id="viewersList" class="viewers-list"></div>
+  <p class="prototype-note">Görüntüleyen ve tepki bilgileri bu prototipte örnek veridir. Gerçek kullanıcılarla senkronizasyon için sunucu bağlantısı gereklidir.</p>
+ </div>
+</div>
 <div class="small-modal hidden story-viewer" id="storyViewer" role="dialog" aria-modal="true" aria-label="Hikâye görüntüleyici">
  <div class="story-stage" id="storyStage">
   <div class="story-progress" id="storyProgress"></div>
   <div class="story-top"><div class="story-author"><span class="story-author-avatar" id="storyAuthorAvatar">E</span><span><b id="storyAuthor">Ece</b><small id="storyTime">Şimdi</small></span></div><button class="story-close" id="storyClose" type="button" aria-label="Hikâyeyi kapat">×</button></div>
   <div class="story-copy"><span class="story-kicker">KORA MOMENTS</span><p id="storyText"></p></div>
   <div class="story-controls"><button id="storyPrev" type="button" aria-label="Önceki hikâye">‹</button><button id="storyNext" type="button" aria-label="Sonraki hikâye">›</button></div>
-  <div class="story-bottom"><span>Bu hikâye örnek içeriktir.</span><span id="storyCounter">1 / 3</span></div>
+  <div class="story-reaction-area"><div class="story-stickers" aria-label="Avatar tepkileri"><button type="button" data-reaction="🧑🏻‍🚀✨" aria-label="Avatar yıldız tepkisi">🧑🏻‍🚀✨</button><button type="button" data-reaction="🧑🏽‍🎨👏" aria-label="Avatar alkış tepkisi">🧑🏽‍🎨👏</button><button type="button" data-reaction="🧑🏼‍💻💙" aria-label="Avatar kalp tepkisi">🧑🏼‍💻💙</button></div><div class="story-emoji-reactions"><button type="button" data-reaction="❤️">❤️</button><button type="button" data-reaction="😂">😂</button><button type="button" data-reaction="🔥">🔥</button><button type="button" data-reaction="👏">👏</button><button type="button" data-reaction="😍">😍</button></div><span id="storyReactionFeedback" aria-live="polite"></span></div>
+  <div class="story-bottom"><button type="button" id="storyViewersButton" class="story-viewers-link">◉ Görüntüleyenler</button><span id="storyCounter">1 / 3</span></div>
  </div>
 </div>
 </section>
@@ -387,11 +436,20 @@ const demoStories=[
  {name:"Mert",avatar:"M",time:"2 sa önce",text:"Kora City'de görüşürüz! Yeni oyun alanını denemeliyiz. 🎮",tone:1},
  {name:"Deniz",avatar:"D",time:"Bugün",text:"Biraz mola, biraz doğa… 🌿",tone:2}
 ];
-let storyItems=demoStories.slice(),storyIndex=0;
+let storyItems=demoStories.slice(),storyIndex=0,storyMediaDraft=null,storyMediaUrl="",storyReactions={},storyViewers={
+ 0:[{name:"Mert",avatar:"🧑🏽‍🎨",time:"Az önce",reaction:"🔥"},{name:"Deniz",avatar:"🧑🏼‍💻",time:"12 dk önce",reaction:"👏"}],
+ 1:[{name:"Ece",avatar:"🧑🏻‍🚀",time:"25 dk önce",reaction:"❤️"}],
+ 2:[{name:"Ece",avatar:"🧑🏻‍🚀",time:"Bugün",reaction:"😍"}]
+};
 function renderStory(index){
  if(!storyItems.length)return;
  storyIndex=(index+storyItems.length)%storyItems.length;
  const item=storyItems[storyIndex],stage=$("#storyStage");
+ const existingMedia=stage.querySelector(".story-media-content");if(existingMedia)existingMedia.remove();
+ if(item.mediaUrl){const media=item.mediaType==="video"?document.createElement("video"):document.createElement("img");media.className="story-media-content";media.src=item.mediaUrl;if(item.mediaType==="video"){media.autoplay=true;media.muted=true;media.loop=true;media.playsInline=true;media.controls=true}else media.alt="Hikâye fotoğrafı";stage.insertBefore(media,stage.querySelector(".story-copy"));}
+ $("#storyViewersButton").classList.toggle("hidden",!item.own);
+ $("#storyReactionFeedback").textContent="";
+
  stage.className="story-stage"+(item.tone===1?" story-tone-1":item.tone===2?" story-tone-2":item.own?" story-tone-own":"");
  const usePhoto=item.own&&item.storyIdentity==="photo"&&item.photo;
  const authorAvatar=$("#storyAuthorAvatar");authorAvatar.innerHTML="";
@@ -403,7 +461,47 @@ function renderStory(index){
 function openStory(index){renderStory(index);$("#storyViewer").classList.remove("hidden");document.body.style.overflow="hidden";$("#storyClose").focus()}
 function closeStory(){$("#storyViewer").classList.add("hidden");document.body.style.overflow=""}
 $("#storyStrip").addEventListener("click",e=>{const card=e.target.closest("[data-story]");if(card)openStory(Number(card.dataset.story))});
-$("#addStoryButton").onclick=()=>{showTab("worlds");$("#statusText").focus();$("#statusText").scrollIntoView({behavior:"smooth",block:"center"})};
+$("#addStoryButton").onclick=()=>openStoryComposer();
+function openStoryComposer(){$("#storyComposer").classList.remove("hidden");document.body.style.overflow="hidden";$("#publishStory").disabled=false;$("#storyCaption").focus()}
+function closeStoryComposer(){$("#storyComposer").classList.add("hidden");if($("#storyViewer").classList.contains("hidden")&&$("#storyViewers").classList.contains("hidden"))document.body.style.overflow="";if(storyMediaUrl){URL.revokeObjectURL(storyMediaUrl);storyMediaUrl=""}storyMediaDraft=null;$("#storyMediaInput").value="";$("#storyMediaPreview").innerHTML="";$("#storyMediaPreview").classList.add("hidden");$("#storyCaption").value="";$("#publishStory").disabled=true}
+$("#composerClose").onclick=closeStoryComposer;
+$("#storyMediaInput").addEventListener("change",e=>{
+ const file=e.target.files&&e.target.files[0];if(!file)return;
+ if(!file.type.startsWith("image/")&&!file.type.startsWith("video/")){$("#storyComposerFeedback").textContent="Lütfen fotoğraf veya video seç.";return}
+ if(file.size>20*1024*1024){$("#storyComposerFeedback").textContent="Dosya boyutu en fazla 20 MB olabilir.";e.target.value="";return}
+ if(storyMediaUrl)URL.revokeObjectURL(storyMediaUrl);
+ storyMediaDraft=file;storyMediaUrl=URL.createObjectURL(file);
+ const preview=$("#storyMediaPreview");preview.innerHTML="";
+ const node=document.createElement(file.type.startsWith("video/")?"video":"img");node.src=storyMediaUrl;if(node.tagName==="VIDEO"){node.controls=true;node.muted=true;node.playsInline=true}else node.alt="Seçilen fotoğraf önizlemesi";
+ preview.append(node);preview.classList.remove("hidden");$("#publishStory").disabled=false;$("#storyComposerFeedback").textContent=file.type.startsWith("video/")?"Video hazır. Paylaşmadan önce önizleyebilirsin.":"Fotoğraf hazır. Paylaşmadan önce önizleyebilirsin.";
+});
+$("#storyCaption").addEventListener("input",()=>{$("#publishStory").disabled=!storyMediaDraft&&!$("#storyCaption").value.trim()});
+$("#publishStory").onclick=()=>{
+ const caption=$("#storyCaption").value.trim();if(!storyMediaDraft&&!caption)return;
+ const identity=user.storyIdentity==="photo"&&user.profilePhoto?"photo":"avatar";
+ const mediaUrl=storyMediaUrl,mediaType=storyMediaDraft&&storyMediaDraft.type.startsWith("video/")?"video":"image";
+ const item={name:user.name,avatar:user.avatar,time:"Az önce",text:caption,tone:0,own:true,storyIdentity:identity,photo:identity==="photo"?user.profilePhoto:"",mediaUrl:mediaUrl||"",mediaType};
+ storyItems.push(item);const index=storyItems.length-1;
+ const card=document.createElement("button");card.type="button";card.className="story-card";card.dataset.story=String(index);
+ const tile=document.createElement("span");tile.className="story-tile story-own";
+ if(mediaUrl&&mediaType==="image"){const img=document.createElement("img");img.src=mediaUrl;img.alt="";tile.append(img)}else if(mediaUrl){tile.textContent="▶"}else tile.textContent=identity==="photo"?"📷":user.avatar;
+ const name=document.createElement("b");name.textContent=user.name;card.append(tile,name);$("#storyStrip").append(card);
+ storyMediaDraft=null;storyMediaUrl="";$("#storyComposer").classList.add("hidden");document.body.style.overflow="";openStory(index);
+};
+document.querySelectorAll("[data-reaction]").forEach(btn=>btn.addEventListener("click",()=>{
+ const item=storyItems[storyIndex];if(item.own){$("#storyReactionFeedback").textContent="Kendi hikâyene tepki gönderemezsin.";return}
+ const reaction=btn.dataset.reaction;storyReactions[storyIndex]=reaction;$("#storyReactionFeedback").textContent="Tepkin gönderildi: "+reaction+" · Bu cihazda demo";
+}));
+$("#storyViewersButton").onclick=()=>{
+ const item=storyItems[storyIndex];if(!item.own)return;
+ const list=$("#viewersList");list.innerHTML="";
+ const viewers=storyViewers[storyIndex]||[];
+ $("#viewersSummary").textContent=viewers.length+" örnek görüntüleyen · "+(item.name||"Hikâyen");
+ if(!viewers.length){const empty=document.createElement("p");empty.className="muted";empty.textContent="Henüz görüntüleyen yok.";list.append(empty)}
+ viewers.forEach(v=>{const row=document.createElement("div");row.className="viewer-row";const avatar=document.createElement("span");avatar.className="viewer-avatar";avatar.textContent=v.avatar;const info=document.createElement("span");const name=document.createElement("b");name.textContent=v.name;const time=document.createElement("small");time.textContent=v.time;info.append(name,time);const reaction=document.createElement("span");reaction.className="viewer-reaction";reaction.textContent=v.reaction||"";row.append(avatar,info,reaction);list.append(row)});
+ $("#storyViewers").classList.remove("hidden");document.body.style.overflow="hidden";
+};
+$("#viewersClose").onclick=()=>{$("#storyViewers").classList.add("hidden");document.body.style.overflow=$("#storyViewer").classList.contains("hidden")?"":"hidden"};
 $("#storyClose").onclick=closeStory;$("#storyViewer").addEventListener("click",e=>{if(e.target===$("#storyViewer"))closeStory()});
 $("#storyPrev").onclick=()=>renderStory(storyIndex-1);$("#storyNext").onclick=()=>renderStory(storyIndex+1);
 document.addEventListener("keydown",e=>{if($("#storyViewer").classList.contains("hidden"))return;if(e.key==="Escape")closeStory();if(e.key==="ArrowLeft")renderStory(storyIndex-1);if(e.key==="ArrowRight")renderStory(storyIndex+1)});
