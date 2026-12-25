@@ -14,6 +14,7 @@ Kora; mesajlaşma ve sosyal paylaşımları, ortak avatar kimliğiyle kullanıla
 - Kora Rush Go Kart yarış başlatma demosu
 - Kora Memory hafıza oyunu
 - Kora Moments hikâye görüntüleyicisi: tam ekran görünüm, hikâyeler arası ileri/geri geçiş, klavye kontrolleri ve mobil uyum
+- Dairesel olmayan, dikey kare hikâye kartları; profil ayarından hikâyelerde avatar veya profil fotoğrafı kullanma tercihi
 - Durum paylaşımı (yalnızca açık oturumda; paylaşılan yazılı durum kendi hikâye kartına da eklenir)
 - Sohbet arayüzü prototipi: sohbet listesi, arama/filtre, birebir ve grup görünümü, yerel demo mesaj gönderimi
 - Sesli/görüntülü arama ekranı prototipi ve arama kontrolleri
@@ -69,3 +70,11 @@ Yeni kayıt ve başlangıç akışından sonra 7 bölümlü ürün turu gösteri
 - Görüntüleyicide önceki/sonraki hikâyeye geçiş, kapatma düğmesi ve masaüstünde sol/sağ ok ile Escape klavye kontrolleri bulunur.
 - Ana sayfadaki Durum ekle kısayolu durum alanına götürür. Yazılı durum paylaşıldığında akışa ve kişisel hikâye şeridine eklenir.
 - Hikâye içerikleri örnek veridir ve yalnızca açık prototip oturumunda çalışır. Fotoğraf/video yükleme, gerçek arkadaş içerikleri ve sunucu senkronizasyonu henüz bağlı değildir.
+
+
+## Hikâye kartı ve kimlik tercihi
+
+- Hikâye şeridi dairesel profil halkaları yerine dikey, köşeleri yuvarlatılmış kare kartlar kullanır; kullanıcı adı kartın altında görünür.
+- Profil > Hikâye görünümü bölümünde kullanıcı, yeni hikâyelerinde Kora avatarını veya profil fotoğrafını göstermeyi seçebilir.
+- Profil fotoğrafı seçimi bu prototipte cihazdan görsel seçerek yerel önizleme sağlar. En fazla 5 MB görsel kabul edilir; dosya sunucuya yüklenmez ve sayfa/oturum yenilendiğinde kalıcı olarak saklanmaz.
+- Fotoğraf seçilmemişse profil fotoğrafı seçeneğinde güvenli biçimde avatar kullanılır. Tercih ve görsel gerçek hesap altyapısı bağlanana kadar yalnızca geçerli prototip oturumundadır.
