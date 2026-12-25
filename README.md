@@ -36,3 +36,11 @@ Kora; mesajlaşma ve sosyal paylaşımları, ortak avatar kimliğiyle kullanıla
 
 ## Önemli prototip sınırı
 Bu depo şu anda arayüz/etkileşim prototipidir. Yaşam ekranındaki bakiye, meslek, ev ve araç işlemleri yalnızca tarayıcı oturumu içindeki demodur; kalıcı kayıt veya gerçek çevrim içi ekonomi değildir. Go Kart tur süresi de görsel prototip sonucudur, fizik tabanlı sürüş değildir. Gerçek 3D açık dünya, karakter hareketi, araç fiziği, ev içleri, görev sistemi, gerçek hesaplar, kalıcı ve gerçek zamanlı mesajlaşma, medya yükleme, gerçek ses/video aramaları ve çok oyunculu sunucu altyapısı henüz geliştirilmelidir. Sohbet, arama, arkadaşlık, bildirim ve profil gizlilik ekranları şu aşamada yalnızca ön yüz prototipidir; örnek kişiler, istekler ve mesajlar gerçek kullanıcılara bağlı değildir. Bu kontroller sunucuya kaydedilmez. Gerçek şifre girilmemelidir.
+
+
+## İlk kayıt karşılama akışı
+
+- İlk kayıt sonrası animasyonlu Kora karşılama ekranı ve 5 adımlı başlangıç akışı.
+- Kullanıcı adı belirleme, hazır avatar seçimi ve ilgi alanı kartları.
+- Kora ana ekranına geçiş ve başlangıç deneyimi.
+- Bu akış prototip oturumunda çalışır; kullanıcı profili ve seçimler henüz sunucuya kaydedilmez. 3D avatar sahnesi görsel bir arayüz konseptidir, gerçek zamanlı 3D karakter değildir.
