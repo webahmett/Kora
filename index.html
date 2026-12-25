@@ -352,7 +352,7 @@ function renderStory(index){
 function openStory(index){renderStory(index);$("#storyViewer").classList.remove("hidden");document.body.style.overflow="hidden";$("#storyClose").focus()}
 function closeStory(){$("#storyViewer").classList.add("hidden");document.body.style.overflow=""}
 $("#storyStrip").addEventListener("click",e=>{const card=e.target.closest("[data-story]");if(card)openStory(Number(card.dataset.story))});
-$("#addStoryButton").onclick=()=>{showTab("home");$("#statusText").focus();$("#statusText").scrollIntoView({behavior:"smooth",block:"center"})};
+$("#addStoryButton").onclick=()=>{showTab("worlds");$("#statusText").focus();$("#statusText").scrollIntoView({behavior:"smooth",block:"center"})};
 $("#storyClose").onclick=closeStory;$("#storyViewer").addEventListener("click",e=>{if(e.target===$("#storyViewer"))closeStory()});
 $("#storyPrev").onclick=()=>renderStory(storyIndex-1);$("#storyNext").onclick=()=>renderStory(storyIndex+1);
 document.addEventListener("keydown",e=>{if($("#storyViewer").classList.contains("hidden"))return;if(e.key==="Escape")closeStory();if(e.key==="ArrowLeft")renderStory(storyIndex-1);if(e.key==="ArrowRight")renderStory(storyIndex+1)});
