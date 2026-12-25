@@ -701,4 +701,45 @@ refreshFriendCount();refreshNotifications();
 ["profileVisible","onlineVisible","allowRequests"].forEach(id=>$("#"+id).addEventListener("change",()=>{$("#privacyFeedback").textContent="Ayar güncellendi. Bu tercih henüz sunucuya kaydedilmiyor."}));
 $("#blockedUsersBtn").onclick=()=>alert("Engellenen kullanıcılar listesi ve engelleme işlemi, gerçek hesap altyapısı bağlandığında etkinleşecek.");
 </script>
+
+<script>
+/* Kora local preference persistence — no passwords or personal media are stored. */
+(()=>{
+ const KEY="kora.prototype.preferences.v1";
+ const safeRead=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(_){return {}}};
+ const state=safeRead();
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(_){/* private browsing/storage limits */}};
+ const $=id=>document.getElementById(id);
+ const applyAvatar=emoji=>{
+  if(!emoji)return;
+  const choices=[...document.querySelectorAll("#profileChoices .avatar-choice")];
+  const match=choices.find(b=>b.textContent.trim()===emoji);
+  if(match)match.click();
+ };
+ if(state.theme==="dark"||state.theme==="light")document.body.dataset.theme=state.theme;
+ if(state.avatar)applyAvatar(state.avatar);
+ ["profileVisible","onlineVisible","allowRequests"].forEach(id=>{
+  const el=$(id);if(!el)return;
+  if(typeof state[id]==="boolean")el.checked=state[id];
+  el.addEventListener("change",()=>{state[id]=el.checked;save()});
+ });
+ document.querySelectorAll('input[name="storyIdentity"]').forEach(el=>{
+  if(state.storyIdentity)el.checked=el.value===state.storyIdentity;
+  el.addEventListener("change",()=>{if(el.checked){state.storyIdentity=el.value;save()}});
+ });
+ document.querySelectorAll("#profileChoices .avatar-choice").forEach(btn=>{
+  btn.addEventListener("click",()=>{state.avatar=btn.textContent.trim();save()});
+ });
+ const observer=new MutationObserver(()=>{
+  const theme=document.body.dataset.theme;
+  if(theme==="dark"||theme==="light"){state.theme=theme;save()}
+ });
+ observer.observe(document.body,{attributes:true,attributeFilter:["data-theme"]});
+ window.addEventListener("storage",event=>{
+  if(event.key!==KEY)return;
+  const next=safeRead();
+  if(next.theme)document.body.dataset.theme=next.theme;
+ });
+})();
+</script>
 </body></html>
