@@ -444,7 +444,7 @@ $("#tourSkip").onclick=finishProductTour;
 
 function showTab(tab){document.querySelectorAll(".section").forEach(x=>x.classList.toggle("active",x.id===tab));document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x.dataset.tab===tab));if(tab==="games")startGame()}
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>showTab(b.dataset.go));
-function syncAvatar(){$("#topAvatar").textContent=user.avatar;$("#cityAvatar").textContent=user.avatar;$("#profileAvatar").textContent=user.avatar;document.querySelectorAll(".avatar-choice").forEach(b=>b.classList.toggle("selected",b.textContent===user.avatar))}
+function syncAvatar(){$("#topAvatar").textContent=user.avatar;$("#cityAvatar").textContent=user.avatar;$("#profileAvatar").textContent=user.avatar;document.querySelectorAll(".avatar-choice").forEach(b=>b.classList.toggle("selected",b.textContent===user.avatar));if(typeof activeSticker!=="undefined")renderStickerStudio()}
 function wireAvatars(id){document.querySelectorAll(id+" .avatar-choice").forEach(b=>b.onclick=()=>{user.avatar=b.textContent;syncAvatar()})}wireAvatars("#avatarChoices");wireAvatars("#profileChoices");
 function updateStoryIdentityUI(){
  const photo=user.storyIdentity==="photo";
@@ -618,10 +618,7 @@ $("#sendStickerChat").onclick=()=>{
 };
 $("#useStickerStory").onclick=()=>{
  const viewer=$("#storyViewer");
- if(viewer.classList.contains("hidden")){
-  $("#stickerStudioFeedback").textContent="Önce bir hikâye aç; ardından sticker'ını hikâyede tepki olarak kullanabilirsin.";
-  showTab("home");return;
- }
+ if(viewer.classList.contains("hidden")){showTab("home");openStory(0)}
  $("#storyReactionFeedback").textContent=user.avatar+" "+activeSticker.mood+" "+activeSticker.label+" · Sticker tepkisi seçildi (demo)";
  $("#stickerStudioFeedback").textContent="Sticker hikâye tepkisi olarak seçildi (demo).";
 };
