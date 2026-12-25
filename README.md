@@ -86,3 +86,11 @@ Yeni kayıt ve başlangıç akışından sonra 7 bölümlü ürün turu gösteri
 - Hikâye görüntüleyicide emoji tepkileri ve avatar temalı sticker tepkileri bulunur. Tepkiler yalnızca prototip oturumunda gösterilir.
 - Kendi hikâyelerinde örnek görüntüleyenler ve tepki özetleri için ayrı bir görüntüleyenler ekranı açılır.
 - Önemli prototip sınırı: medya dosyaları cihazda geçici nesne URL'leriyle önizlenir; sunucuya yüklenmez ve kalıcı değildir. Görüntüleyen/tepki listesi örnek veridir. Gerçek paylaşım, arkadaşlara dağıtım, kalıcı medya saklama ve gerçek görüntüleyen kayıtları için kimlik doğrulama, depolama ve veritabanı bağlantısı gerekir.
+
+
+## Avatar sticker stüdyosu
+
+- Profil alanında avatar sticker stüdyosu bulunur. Mutlu, şaşkın, üzgün, alkış, dans, selam, sevgi ve havalı olmak üzere sekiz ifade seçilebilir.
+- Seçili avatar ifadesi canlı önizlemede gösterilir ve kullanıcının seçtiği avatar değiştiğinde stüdyo da güncellenir.
+- Seçilen sticker açık sohbete demo mesajı olarak gönderilebilir veya hikâye görüntüleyicide tepki olarak kullanılabilir.
+- Sticker görselleri bu aşamada emoji tabanlı prototip tasarımlardır; gerçek çizilmiş/animasyonlu avatar varlıkları ve sunucu üzerinden senkronizasyon henüz bağlı değildir.
