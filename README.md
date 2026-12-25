@@ -78,3 +78,11 @@ Yeni kayıt ve başlangıç akışından sonra 7 bölümlü ürün turu gösteri
 - Profil > Hikâye görünümü bölümünde kullanıcı, yeni hikâyelerinde Kora avatarını veya profil fotoğrafını göstermeyi seçebilir.
 - Profil fotoğrafı seçimi bu prototipte cihazdan görsel seçerek yerel önizleme sağlar. En fazla 5 MB görsel kabul edilir; dosya sunucuya yüklenmez ve sayfa/oturum yenilendiğinde kalıcı olarak saklanmaz.
 - Fotoğraf seçilmemişse profil fotoğrafı seçeneğinde güvenli biçimde avatar kullanılır. Tercih ve görsel gerçek hesap altyapısı bağlanana kadar yalnızca geçerli prototip oturumundadır.
+
+
+## Kora Moments: medya, tepkiler ve görüntüleyenler
+
+- Hikâye oluşturucu; fotoğraf veya video seçimi, yerel önizleme ve 180 karakterlik açıklama alanı sunar. Dosya boyutu 20 MB ile sınırlandırılmıştır.
+- Hikâye görüntüleyicide emoji tepkileri ve avatar temalı sticker tepkileri bulunur. Tepkiler yalnızca prototip oturumunda gösterilir.
+- Kendi hikâyelerinde örnek görüntüleyenler ve tepki özetleri için ayrı bir görüntüleyenler ekranı açılır.
+- Önemli prototip sınırı: medya dosyaları cihazda geçici nesne URL'leriyle önizlenir; sunucuya yüklenmez ve kalıcı değildir. Görüntüleyen/tepki listesi örnek veridir. Gerçek paylaşım, arkadaşlara dağıtım, kalıcı medya saklama ve gerçek görüntüleyen kayıtları için kimlik doğrulama, depolama ve veritabanı bağlantısı gerekir.
