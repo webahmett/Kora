@@ -13,7 +13,8 @@ Kora; mesajlaşma ve sosyal paylaşımları, ortak avatar kimliğiyle kullanıla
 - Kora Life yaşam simülasyonu arayüzü: meslek seçimi, görev ödülü, oyun içi bakiye, ev ve araç satın alma akışı
 - Kora Rush Go Kart yarış başlatma demosu
 - Kora Memory hafıza oyunu
-- Durum paylaşımı (yalnızca açık oturumda)
+- Kora Moments hikâye görüntüleyicisi: tam ekran görünüm, hikâyeler arası ileri/geri geçiş, klavye kontrolleri ve mobil uyum
+- Durum paylaşımı (yalnızca açık oturumda; paylaşılan yazılı durum kendi hikâye kartına da eklenir)
 - Sohbet arayüzü prototipi: sohbet listesi, arama/filtre, birebir ve grup görünümü, yerel demo mesaj gönderimi
 - Sesli/görüntülü arama ekranı prototipi ve arama kontrolleri
 - Arkadaş listesi, arkadaşlık isteği gönderme/kabul etme/yoksayma arayüzü (yerel demo)
@@ -60,3 +61,11 @@ Yeni kayıt ve başlangıç akışından sonra 7 bölümlü ürün turu gösteri
 - Hızlı sohbet kartları sohbet bölümüne yönlendirir; Kora City, Kora Life ve oyun kartları ilgili prototip ekranlarını açar.
 - Menü masaüstünde sol kenarda, telefonda ekranın altındadır. Hesap/tema kontrolleri küçük ekranlarda üst köşede kalır.
 - Hikâyeler ve akış içeriği örnek arayüz verisidir; gerçek arkadaş gönderileri veya sunucu senkronizasyonu değildir.
+
+
+## Kora Moments hikâyeleri
+
+- Ana sayfadaki Ece, Mert ve Deniz hikâye kartları dokunulduğunda tam ekran görüntüleyici açılır.
+- Görüntüleyicide önceki/sonraki hikâyeye geçiş, kapatma düğmesi ve masaüstünde sol/sağ ok ile Escape klavye kontrolleri bulunur.
+- Ana sayfadaki Durum ekle kısayolu durum alanına götürür. Yazılı durum paylaşıldığında akışa ve kişisel hikâye şeridine eklenir.
+- Hikâye içerikleri örnek veridir ve yalnızca açık prototip oturumunda çalışır. Fotoğraf/video yükleme, gerçek arkadaş içerikleri ve sunucu senkronizasyonu henüz bağlı değildir.
