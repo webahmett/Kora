@@ -6,6 +6,8 @@ Kora; mesajlaşma ve sosyal paylaşımları, ortak avatar kimliğiyle kullanıla
 
 ## İlk web prototipi
 - Animasyonlu Kora logosu, premium giriş/kayıt ekranı; e-posta, kullanıcı adı, şifre göster/gizle ve şifre sıfırlama bilgilendirmesi (yerel demo; gerçek kimlik doğrulama değildir)
+- Hibrit ana ekran: hikâyeler, topluluk akışı, hızlı sohbetler ve Kora dünyalarına kısayollar
+- Masaüstünde sol kenar menüsü, telefonda sabit alt menü; Ana Sayfa, Dünyalar, Sohbet, Arkadaşlar, Bildirimler, Oyunlar, Yaşam ve Profil erişimi
 - Kora City keşif ekranı
 - Tek avatarın profil, şehir ve yaşam ekranlarında kullanılması
 - Kora Life yaşam simülasyonu arayüzü: meslek seçimi, görev ödülü, oyun içi bakiye, ev ve araç satın alma akışı
@@ -49,3 +51,12 @@ Bu depo şu anda arayüz/etkileşim prototipidir. Yaşam ekranındaki bakiye, me
 ## İlk giriş özellik turu
 
 Yeni kayıt ve başlangıç akışından sonra 7 bölümlü ürün turu gösterilir: Keşfet, Sohbet, Arkadaşlar, Bildirimler, Oyunlar, Yaşam ve Profil. Her adım ilgili bölümün nerede bulunduğunu ve ne işe yaradığını açıklar. Tur atlanabilir; mevcut hesapla normal girişte tekrar gösterilmez. Turdaki bazı özellikler henüz prototip açıklamasıdır ve gerçek sunucu/3D altyapısı gerektirir.
+
+
+## Hibrit ana ekran ve gezinme
+
+- Yeni ana sayfa sosyal alanı ve oyun/yaşam dünyalarını tek ekranda birleştirir.
+- Hikâyeler alanı, örnek arkadaş durumlarına ve durum eklemek için profile geçişe görsel erişim sağlar.
+- Hızlı sohbet kartları sohbet bölümüne yönlendirir; Kora City, Kora Life ve oyun kartları ilgili prototip ekranlarını açar.
+- Menü masaüstünde sol kenarda, telefonda ekranın altındadır. Hesap/tema kontrolleri küçük ekranlarda üst köşede kalır.
+- Hikâyeler ve akış içeriği örnek arayüz verisidir; gerçek arkadaş gönderileri veya sunucu senkronizasyonu değildir.
