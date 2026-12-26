@@ -189,6 +189,9 @@ body[data-theme="dark"] #app .topbar{background:#1b2230f2}body[data-theme="dark"
 @media(prefers-reduced-motion:reduce){.sticker-figure .character-core{animation:none!important}}
 /* Kora companion pets */
 .pet-section{margin-top:20px}.pet-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}.pet-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}.pet-card{border:1px solid var(--line);border-radius:17px;padding:15px;background:var(--paper);display:grid;gap:8px;min-width:0}.pet-card.active{border:2px solid #8295b7;background:var(--soft)}.pet-art{height:86px;border-radius:13px;background:linear-gradient(145deg,#f2f5fa,#e6ecf5);display:grid;place-items:center;font-size:48px}.pet-card b{font-size:15px}.pet-card p{font-size:12px;color:var(--muted);margin:0;min-height:32px}.pet-card button,.pet-actions button{border:1px solid var(--line);border-radius:11px;background:var(--paper);color:var(--blue);padding:10px;font-weight:750}.pet-card button.primary-pet,.pet-actions button.primary-pet{background:var(--blue);color:#fff;border-color:var(--blue)}.pet-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end;margin-top:16px}.pet-name-field{display:grid;gap:6px;font-size:12px;font-weight:700;color:var(--muted)}.pet-name-field input{width:100%;min-width:0;border:1px solid var(--line);border-radius:11px;padding:11px;background:var(--bg);color:var(--ink)}.pet-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.pet-status{font-size:12px;color:var(--muted);margin:12px 0 0;min-height:18px}.pet-stats{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-top:10px}.pet-companion{position:absolute;z-index:2;font-size:25px;filter:drop-shadow(0 5px 4px #0002);animation:bob 2.3s ease-in-out infinite}.city .pet-companion{left:calc(50% + 35px);top:calc(50% + 58px)}.free-map .pet-companion{right:20%;bottom:20%;font-size:22px}@media(max-width:620px){.pet-grid{grid-template-columns:1fr}.pet-card{grid-template-columns:70px 1fr;align-items:center}.pet-art{height:70px;grid-row:span 2}.pet-card p{min-height:0}.pet-card button{grid-column:2}.pet-controls{grid-template-columns:1fr}}</style>
+  <link id="kora-pwa-manifest" rel="manifest" href="./manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
 </head>
 <body>
 <section id="auth" class="auth-screen">
@@ -772,4 +775,62 @@ $("#blockedUsersBtn").onclick=()=>alert("Engellenen kullanıcılar listesi ve en
  document.querySelectorAll("[data-pet-action]").forEach(btn=>btn.addEventListener("click",()=>{const p=catalog.find(x=>x.id===state.active);if(!p){$("petFeedback").textContent="Önce bir evcil hayvan sahiplen.";return}const action=btn.dataset.petAction;if(action==="follow"){following=!following;save();render();$("petFeedback").textContent=following?petName(p)+" artık yanında geziyor.":"Dostun şimdilik dinlenmek için yanında bekliyor.";return}state.stats[action]=(state.stats[action]||0)+1;save();render();const messages={pet:petName(p)+" sevildi. Çok mutlu! ♡",feed:petName(p)+" mama yedi. 🥣",play:petName(p)+" seninle oynadı! 🎾",rest:petName(p)+" biraz dinleniyor. 💤"};$("petFeedback").textContent=messages[action]||""}));
  render();
 })();
-</script></body></html>
+</script>
+<script>
+/* Kora offline-first prototype persistence.
+   Stores demo messages and Life progress on this device only.
+   Never stores passwords, tokens, or uploaded media. */
+(()=> {
+  "use strict";
+  const KEY="kora.prototype.progress.v1";
+  const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(_){return {}}};
+  const state=read();
+  const save=()=>{
+    try{
+      const chats={};
+      Object.keys(demoChats).forEach(k=>{chats[k]=demoChats[k].messages.slice(-250)});
+      localStorage.setItem(KEY,JSON.stringify({
+        chats,
+        life:{cash,job,home,car},
+        bestMemory:state.bestMemory||null
+      }));
+    }catch(_){/* Storage can be unavailable or full. */}
+  };
+  try{
+    if(state.chats&&typeof state.chats==="object"){
+      Object.keys(demoChats).forEach(k=>{
+        const rows=state.chats[k];
+        if(Array.isArray(rows)) demoChats[k].messages=rows.filter(m=>Array.isArray(m)&&m.length>=3&&["in","out"].includes(m[0])&&typeof m[1]==="string").slice(-250);
+      });
+      renderConversation(activeChat);
+    }
+    if(state.life&&typeof state.life==="object"){
+      if(Number.isFinite(state.life.cash)&&state.life.cash>=0&&state.life.cash<=100000000)cash=state.life.cash;
+      if(state.life.job&&typeof state.life.job.name==="string"&&Number.isFinite(state.life.job.pay))job=state.life.job;
+      if(["home","villa",null].includes(state.life.home))home=state.life.home;
+      if(["car","sport",null].includes(state.life.car))car=state.life.car;
+      money();
+      if(job){$("jobStatus").textContent="Seçili meslek: "+job.name+" · Görev ödülü "+job.pay+" K₡";$("workBtn").disabled=false;document.querySelectorAll("[data-job]").forEach(b=>b.textContent=b.dataset.job===job.name?"Seçildi":"Seç")}
+      if(home){$("homeStatus").textContent="Sahip olduğun ev: "+(home==="home"?"Başlangıç dairesi":"Bahçeli ev");document.querySelectorAll('[data-buy="home"],[data-buy="villa"]').forEach(b=>b.disabled=true)}
+      if(car){$("carStatus").textContent="Garajındaki araç: "+(car==="car"?"Şehir otomobili":"Spor otomobil");document.querySelectorAll('[data-buy="car"],[data-buy="sport"]').forEach(b=>b.disabled=true)}
+    }
+  }catch(err){console.warn("Kora yerel kayıtları yüklenemedi.",err)}
+  const oldAppendBubble=appendBubble;
+  appendBubble=function(...args){const result=oldAppendBubble(...args);save();return result};
+  const oldAppendStickerBubble=appendStickerBubble;
+  appendStickerBubble=function(...args){const result=oldAppendStickerBubble(...args);save();return result};
+  document.addEventListener("click",e=>{
+    if(e.target.closest("[data-job],[data-buy],#workBtn")) setTimeout(save,0);
+  });
+  window.addEventListener("pagehide",save);
+  window.addEventListener("beforeunload",save);
+})();
+</script>
+<script>
+/* Progressive Web App: installable shell and offline revisit support. */
+if("serviceWorker" in navigator && location.protocol!=="file:"){
+  window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(err=>console.warn("Kora çevrimdışı modu kaydedilemedi.",err)));
+}
+</script>
+
+</body></html>
