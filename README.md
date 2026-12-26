@@ -107,3 +107,15 @@ Yeni kayıt ve başlangıç akışından sonra 7 bölümlü ürün turu gösteri
 - Mutlu, şaşkın, üzgün, alkış, dans, selam, sevgi ve havalı ifadeler için farklı CSS animasyonları bulunur.
 - Sticker önizlemesi seçili avatar temasına göre renk değiştirir; sohbet mesajında görsel sticker olarak gösterilir.
 - Bu sürüm gerçek zamanlı 3D model değildir; harici 3D motor veya model dosyası gerektirmeyen, 3D görünümlü animasyonlu vektör sticker prototipidir.
+
+## Güncel prototip iyileştirmeleri
+
+- PWA manifesti ve uygulama ikonu eklendi; desteklenen tarayıcılarda ana ekrana kurulabilir.
+- Service worker ile uygulama kabuğu ilk başarılı çevrim içi ziyaretin ardından tekrar ziyaretlerde çevrimdışı açılabilir.
+- Sohbet demo mesajları ve Kora Life demo ilerlemesi (bakiye, seçilen meslek, ev ve araç) aynı tarayıcıda yerel olarak saklanır.
+- Evcil hayvan sahiplenme, aktif dost, köpek adı ve etkileşim sayaçları cihazdaki yerel depolamada tutulur.
+- Bu kayıtlar yalnızca aynı tarayıcı/cihaz içindir; hesaplar arasında senkronizasyon veya sunucu yedeği değildir.
+
+## Hâlâ gerçek servis gerektirenler
+
+Kimlik doğrulama, arkadaşlıkların ve mesajların kullanıcılar arasında iletilmesi, hikâye medyasının yüklenmesi, bildirim dağıtımı, ses/video aramaları ve çok oyunculu 3D dünya bu statik GitHub Pages prototipiyle tek başına sağlanamaz. Bunlar için güvenli bir backend, medya depolama ve uygun gerçek zamanlı/oyun sunucusu gerekir. Şu anki bakiye, sohbetler, arkadaşlar ve evcil hayvan etkileşimleri yerel prototip verileridir; gerçek kullanıcılarla paylaşılmaz.
