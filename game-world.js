@@ -213,6 +213,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   function jump(){if(activeMode==="rush"&&jumpY<.05)jumpV=8.8}
   function bindControls(){
     window.addEventListener("keydown",e=>{
+      if (!$("games").classList.contains("active") || e.target.closest("input,textarea,select,[contenteditable=true]")) return;
       const k=e.key.toLowerCase();if(["arrowup","arrowdown","arrowleft","arrowright"," "].includes(k))e.preventDefault();keys.add(k);
       if(k==="arrowleft"||k==="a")moveLeft();if(k==="arrowright"||k==="d")moveRight();if(k===" "||k==="w"||k==="arrowup")jump();
     });
