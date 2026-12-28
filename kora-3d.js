@@ -6,7 +6,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   if (!host || host.dataset.kora3dReady) return;
   host.dataset.kora3dReady = "1";
   host.classList.add("kora-3d-city");
-  host.innerHTML = '<canvas id="koraCity3D" aria-label="Gezilebilir Kora City 3D dünyası"></canvas><div class="world3d-hud"><div class="world3d-title"><b>KORA CITY</b><span>● CANLI 3D DÜNYA</span></div><div class="world3d-location" id="world3dLocation">Merkez Meydanı</div><div class="world3d-help">WASD / ok tuşlarıyla yürü · Sürükleyerek kamerayı çevir · Noktalara dokun</div><div class="world3d-controls"><button data-world-control="forward">↑</button><div><button data-world-control="left">←</button><button data-world-control="back">↓</button><button data-world-control="right">→</button></div></div></div>';
+  host.innerHTML = '<canvas id="koraCity3D" aria-label="Gezilebilir Kora City 3D dünyası"></canvas><div class="world3d-hud"><div class="world3d-title"><b>KORA CITY</b><span>● CANLI 3D DÜNYA</span></div><div class="world3d-location" id="world3dLocation">Merkez Meydanı</div><label class="world3d-character">HAZIR KARAKTER <select id="world3dCharacter" aria-label="Hazır karakter seç"><option value="0">Mavi Gezgin</option><option value="1">Pembe Kaykaycı</option><option value="2">Yeşil Kaşif</option><option value="3">Altın Sprinter</option></select></label><div class="world3d-help">WASD / ok tuşlarıyla yürü · Sürükleyerek kamerayı çevir · Noktalara dokun</div><div class="world3d-controls"><button data-world-control="forward">↑</button><div><button data-world-control="left">←</button><button data-world-control="back">↓</button><button data-world-control="right">→</button></div></div></div>';
   const canvas = document.getElementById("koraCity3D");
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0xb7c9dc);
@@ -73,14 +73,34 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
     return g;
   }
   car(-10,13,0x567da9);car(10,-13,0xd4a36a);car(49,10,0x789a8a);
-  // Player avatar, stylized 3D character.
+  // Four ready-made 3D characters; no custom avatar model is used in the city.
   const player=new THREE.Group();scene.add(player);
-  const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.43,.72,5,12),M.blue);torso.position.y=1.28;torso.castShadow=true;player.add(torso);
-  sphere(.36,M.skin,0,2.05,0,player);
-  const hair=sphere(.37,M.dark,0,2.2,-.04,player);hair.scale.set(1,.55,1);
   const limbs=[];
-  for(const x of [-.22,.22]){const leg=box(.2,.7,.23,M.dark,x,.43,0,player);limbs.push(leg)}
-  for(const x of [-.5,.5]){const arm=box(.17,.62,.19,M.skin,x,1.3,0,player);limbs.push(arm)}
+  const presets=[
+    {name:"Mavi Gezgin",top:0x385b8e,bottom:0x293546,skin:0xd7a47d,hair:0x293546,style:"hair"},
+    {name:"Pembe Kaykaycı",top:0xd58da8,bottom:0x34475d,skin:0x9a674d,hair:0x302a32,style:"cap"},
+    {name:"Yeşil Kaşif",top:0x4c866b,bottom:0x5d5548,skin:0xf0c59d,hair:0x704b32,style:"hair"},
+    {name:"Altın Sprinter",top:0xd4a84e,bottom:0x35445d,skin:0xb77c5b,hair:0x252b36,style:"band"}
+  ];
+  function buildReadyCharacter(index){
+    while(player.children.length){const child=player.children.pop();if(child.geometry)child.geometry.dispose()}
+    limbs.length=0;
+    const p=presets[index]||presets[0],top=mat(p.top,.55),bottom=mat(p.bottom,.72),skin=mat(p.skin),hairMat=mat(p.hair);
+    const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.43,.72,5,12),top);torso.position.y=1.28;torso.castShadow=true;player.add(torso);
+    sphere(.36,skin,0,2.05,0,player);
+    if(p.style==="cap"){const cap=sphere(.38,top,0,2.29,-.01,player);cap.scale.set(1,.34,1);box(.48,.07,.27,top,0,2.2,.2,player)}
+    else if(p.style==="band"){const band=new THREE.Mesh(new THREE.TorusGeometry(.34,.075,8,24),M.gold);band.position.set(0,2.15,0);player.add(band)}
+    else {const hair=sphere(.37,hairMat,0,2.2,-.04,player);hair.scale.set(1,.55,1)}
+    for(const x of [-.22,.22]){const leg=box(.2,.7,.23,bottom,x,.43,0,player);limbs.push(leg)}
+    for(const x of [-.5,.5]){const arm=box(.17,.62,.19,skin,x,1.3,0,player);limbs.push(arm)}
+    const shoes=mat(0xf1f1ec);
+    for(const x of [-.22,.22])box(.25,.13,.36,shoes,x,.08,.08,player);
+    const name=document.getElementById("world3dCharacter");
+    if(name)name.value=String(index);
+  }
+  buildReadyCharacter(0);
+  const characterPicker=document.getElementById("world3dCharacter");
+  if(characterPicker)characterPicker.addEventListener("change",()=>buildReadyCharacter(Number(characterPicker.value)));
   // Bedüş the white cat follows the avatar.
   const cat=new THREE.Group();scene.add(cat);
   sphere(.38,M.white,0,.38,0,cat);sphere(.27,M.white,0,.75,-.04,cat);
