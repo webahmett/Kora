@@ -4,7 +4,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   "use strict";
   const $ = (id) => document.getElementById(id);
   const canvas = $("koraGameCanvas");
-  if (!canvas || !window.THREE) return;
+  if (!canvas) return;
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0xb9cbe0);
@@ -12,6 +12,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   const camera = new THREE.PerspectiveCamera(58, 1, 0.1, 220);
   camera.position.set(0, 4.6, 8.8);
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+  const clock = new THREE.Clock();
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.8));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -238,7 +239,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
 
   function animate(){
     requestAnimationFrame(animate);
-    const dt=Math.min(renderer.info.render.frame?0.033:0.016,0.033);
+    const dt=Math.min(clock.getDelta(),0.033);
     if(running&&!paused){
       elapsed+=dt;setTime();
       if(activeMode==="kart"){
@@ -247,7 +248,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
         if(keys.has("arrowleft")||keys.has("a"))lane-=dt*1.15;
         if(keys.has("arrowright")||keys.has("d"))lane+=dt*1.15;
         lane=THREE.MathUtils.clamp(lane,-4.5,4.5);
-        distance+=speed*dt;player.position.x=THREE.MathUtils.damp(player.position.x,lane,.12,dt);player.position.z=-distance%0.0001;
+        distance+=speed*dt;player.position.x=THREE.MathUtils.damp(player.position.x,lane,.12,dt);player.position.z=0;
         // Keep the kart on the moving straight track while scrolling scenery toward it.
         world.position.z=distance%180;
         if(kartModel)kartModel.rotation.z=THREE.MathUtils.damp(kartModel.rotation.z,-(lane-player.position.x)*.1,.2,dt);
