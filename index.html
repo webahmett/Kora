@@ -193,6 +193,10 @@ body[data-theme="dark"] #app .topbar{background:#1b2230f2}body[data-theme="dark"
 .arcade-shell{display:grid;grid-template-columns:190px minmax(0,1fr);gap:16px}.arcade-tabs{display:grid;align-content:start;gap:9px}.arcade-tab{display:grid;grid-template-columns:42px 1fr;grid-template-rows:auto auto;align-items:center;text-align:left;gap:1px 10px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink);transition:.2s}.arcade-tab>span{grid-row:1/3;font-size:27px}.arcade-tab b{font-size:14px}.arcade-tab small{font-size:11px;color:var(--muted)}.arcade-tab.active{border-color:#8da1c2;background:var(--soft);box-shadow:0 8px 24px #24395b12}.arcade-stage{min-width:0;border:1px solid var(--line);border-radius:22px;background:var(--paper);padding:14px;box-shadow:var(--shadow)}.arcade-topline{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:3px 4px 13px}.arcade-topline>div:first-child{display:grid;gap:3px}.arcade-topline>div:first-child b{font-size:12px;letter-spacing:.13em}.arcade-topline>div:first-child small{font-size:12px;color:var(--muted)}.arcade-live-dot{display:inline-block;width:7px;height:7px;background:#31b783;border-radius:50%;box-shadow:0 0 0 4px #31b78320;margin-right:7px}.arcade-stats{display:flex;gap:15px}.arcade-stats span{font-size:9px;letter-spacing:.08em;color:var(--muted)}.arcade-stats b{display:block;color:var(--ink);font-size:15px;letter-spacing:0}.arcade-viewport{height:clamp(330px,49vw,540px);min-height:330px;position:relative;overflow:hidden;border-radius:15px;background:linear-gradient(#b9cbe0,#e7edf3 68%,#c6d2df)}#koraGameCanvas{width:100%;height:100%;display:block;touch-action:none}.arcade-start{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:linear-gradient(180deg,#101b2d20,#101b2d9c);color:white}.arcade-start-icon{font-size:54px;filter:drop-shadow(0 8px 16px #0004)}.arcade-start h2{font-size:clamp(24px,4vw,38px);letter-spacing:-.05em;margin:12px 0 5px}.arcade-start p{max-width:410px;color:#e2e9f3;margin:0 0 20px;font-size:13px}.arcade-start-btn{border:0;border-radius:12px;background:#fff;color:#172744;padding:13px 18px;font-weight:850;letter-spacing:.04em;box-shadow:0 8px 24px #0002}.arcade-start-btn span{margin-left:14px}.arcade-result{position:absolute;inset:0;display:grid;place-items:center;background:#11182788;padding:18px}.arcade-result-card{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:26px;text-align:center;width:min(100%,340px);box-shadow:0 22px 60px #0003}.arcade-result-card>span{font-size:42px}.arcade-result-card h2{margin:7px 0}.arcade-result-card p{color:var(--muted);font-size:13px}.arcade-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 3px 2px}.arcade-help{font-size:11px;color:var(--muted)}.arcade-help b{color:var(--ink)}.arcade-actions{display:flex;gap:7px}.arcade-secondary{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:8px 11px;font-size:12px;font-weight:700}.arcade-footnote{grid-column:2;color:var(--muted);font-size:11px;padding:0 4px}.arcade-footnote span{color:var(--blue);margin-right:5px}.memory-overlay{position:absolute;inset:0;background:linear-gradient(135deg,#192945f2,#314b70f2);padding:clamp(14px,4vw,30px);display:flex;flex-direction:column;justify-content:center;align-items:center;color:white}.memory-head{display:flex;justify-content:space-between;width:min(100%,430px);font-size:11px;letter-spacing:.08em;margin-bottom:12px}.memory-board{width:min(100%,430px);display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.memory-card{aspect-ratio:1;border:1px solid #ffffff38;border-radius:12px;background:#ffffff16;color:white;font-size:clamp(22px,4vw,36px);backdrop-filter:blur(8px);transition:.18s}.memory-card.revealed,.memory-card.matched{background:#fff;color:#233957}.memory-card.matched{opacity:.5}.memory-overlay p{font-size:12px;color:#e2e9f3}.touch-controls{display:none;position:absolute;left:12px;right:12px;bottom:12px;justify-content:space-between;pointer-events:none}.touch-controls button{pointer-events:auto;width:49px;height:49px;border:1px solid #ffffff75;border-radius:15px;background:#172744b8;color:#fff;font-size:20px;touch-action:none}.touch-controls button[data-control=accelerate]{margin-left:auto}.touch-controls button[data-control=jump]{position:absolute;left:50%;transform:translateX(-50%)}.hidden{display:none!important}body[data-theme=dark] .arcade-tab,body[data-theme=dark] .arcade-stage,body[data-theme=dark] .arcade-secondary{background:var(--paper);color:var(--ink)}
 @media(max-width:760px){.arcade-shell{grid-template-columns:1fr}.arcade-tabs{grid-template-columns:repeat(3,1fr)}.arcade-tab{grid-template-columns:1fr;grid-template-rows:auto auto auto;text-align:center;justify-items:center;padding:9px 4px;gap:2px}.arcade-tab>span{grid-row:auto;font-size:23px}.arcade-tab b{font-size:12px}.arcade-tab small{font-size:10px}.arcade-footnote{grid-column:1}.arcade-stats{gap:9px}.arcade-stats span{font-size:8px}.arcade-stats b{font-size:13px}.arcade-viewport{height:440px}.touch-controls{display:flex}.arcade-bottom{align-items:flex-start;flex-direction:column}.arcade-actions{width:100%}.arcade-secondary{flex:1}}
 @media(max-width:420px){.arcade-stage{padding:9px}.arcade-topline{align-items:flex-start;flex-direction:column}.arcade-stats{width:100%;justify-content:space-between}.arcade-viewport{height:410px;min-height:330px}.memory-board{gap:6px}.memory-card{border-radius:9px}}
+
+/* Kora Life mission board */
+.mission-center{margin-top:18px}.mission-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}.mission-heading h3{font-size:23px;margin:5px 0}.mission-heading .muted{font-size:12px;max-width:520px}.mission-rank{min-width:90px;padding:10px 12px;border-radius:13px;background:var(--soft);text-align:center}.mission-rank b,.mission-rank small{display:block}.mission-rank b{font-size:11px;letter-spacing:.08em}.mission-rank small{font-size:11px;color:var(--muted);margin-top:4px}.mission-filters{display:flex;justify-content:space-between;align-items:center;margin:20px 0 10px;font-size:10px;letter-spacing:.1em;font-weight:800}.mission-filters small{letter-spacing:0;color:var(--muted);font-weight:600}.mission-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mission-card{border:1px solid var(--line);border-radius:15px;padding:14px;display:grid;grid-template-columns:42px 1fr;gap:10px;background:var(--paper);min-width:0}.mission-icon{width:42px;height:42px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:23px}.mission-copy{min-width:0}.mission-copy h4{margin:1px 0 4px;font-size:14px}.mission-copy p{margin:0;color:var(--muted);font-size:11px;line-height:1.45}.mission-meta{display:flex;flex-wrap:wrap;gap:8px;margin:9px 0;font-size:10px;color:var(--muted)}.mission-meta b{color:var(--ink)}.mission-card button,.mission-active button{border:0;border-radius:9px;padding:9px 11px;background:var(--ink);color:var(--paper);font-size:11px;font-weight:750}.mission-card button:disabled{opacity:.48}.mission-card.completed{opacity:.66}.mission-card.completed button{background:var(--soft);color:var(--muted)}.mission-active{margin-top:15px;border:1px solid #8ea7c9;border-radius:15px;padding:15px;background:linear-gradient(135deg,var(--soft),var(--paper))}.mission-active-top{display:flex;justify-content:space-between;gap:12px;align-items:center}.mission-active h4{margin:4px 0;font-size:16px}.mission-active p{font-size:12px;color:var(--muted);margin:7px 0 12px}.mission-step{font-size:11px;color:var(--muted);margin:10px 0}.mission-progress{height:5px;border-radius:8px;background:var(--line);overflow:hidden;margin:9px 0 12px}.mission-progress i{display:block;height:100%;background:var(--blue);border-radius:8px}.mission-note{font-size:10px;color:var(--muted);margin-top:13px;line-height:1.5}.mission-tag{font-size:9px;font-weight:800;letter-spacing:.07em;color:var(--muted)}
+@media(max-width:650px){.mission-list{grid-template-columns:1fr}.mission-heading h3{font-size:20px}.mission-card{padding:12px}}
 </style>
   <link id="kora-pwa-manifest" rel="manifest" href="./manifest.webmanifest">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -332,6 +336,13 @@ body[data-theme="dark"] #app .topbar{background:#1b2230f2}body[data-theme="dark"
 <div class="life-item"><span class="emoji">🏎️</span><div class="details"><b>Spor otomobil</b><small>6.500 K₡</small></div><button data-buy="sport" data-price="6500">Satın al</button></div>
 </div><p class="garage-note" id="carStatus">Garajın şimdilik boş.</p></div>
 </div>
+ <div class="panel mission-center" id="missionCenter">
+  <div class="mission-heading"><div><div class="eyebrow">KORA LIFE · ŞEHİR HİKÂYELERİ</div><h3>Görev panosu</h3><p class="muted">Şehirde iz bırak. Görevleri sırayla tamamla, Kora parası ve XP kazan.</p></div><div class="mission-rank"><b id="missionLevel">SEVİYE 1</b><small><span id="missionXp">0</span> XP</small></div></div>
+  <div class="mission-active hidden" id="missionActive" aria-live="polite"></div>
+  <div class="mission-filters"><span>ŞEHİR GÖREVLERİ</span><small id="missionCount">0 / 5 tamamlandı</small></div>
+  <div class="mission-list" id="missionList"></div>
+  <div class="mission-note">Görev ilerlemesi bu cihazda saklanır. Bu sürümde görev hedefleri görev panosundan ilerletilir; 3D şehir içi karakterler, harita işaretleri ve otomatik hedef algılama sonraki entegrasyon aşamasıdır.</div>
+ </div>
  <div class="panel pet-section" id="petCompanions">
   <div class="pet-head"><div><div class="eyebrow">KORA LIFE · DOSTLARIN</div><h3>Evcil hayvanların</h3><div class="muted">Bir dost sahiplen, adını belirle ve avatarınla birlikte gezdir.</div></div><span class="ghost">🐾 Kişisel dostun</span></div>
   <div class="pet-grid" id="petGrid"></div>
@@ -617,13 +628,61 @@ function renderGame(){$("#memory").innerHTML="";deck.forEach((c,i)=>{const b=doc
 function flip(i){const c=deck[i];if(lock||c.open||c.done)return;c.open=true;renderGame();if(first===null){first=i;return}moves++;$("#moves").textContent=moves;const a=deck[first];if(a.v===c.v){a.done=c.done=true;matches++;$("#matches").textContent=matches+"/8";first=null;renderGame();if(matches===8)$("#gameMessage").textContent="Harika! Tüm eşleşmeleri "+moves+" hamlede tamamladın. 🎉"}else{lock=true;const old=first;first=null;$("#gameMessage").textContent="Bir sonraki eşleşmeyi bul!";setTimeout(()=>{deck[old].open=false;c.open=false;lock=false;renderGame()},750)}}
 $("#restart").onclick=startGame;startGame();
 $("#raceBtn").onclick=()=>{const t=(18+Math.random()*22).toFixed(2);$("#raceMessage").textContent="🏁 Tur tamamlandı! Süren: "+t+" saniye. Kişisel rekorunu geliştirmeye çalış.";};
-let cash=5000,job=null,home=null,car=null;
+let cash=5000,job=null,home=null,car=null,missionProgress={completed:[],active:null,step:0,xp:0};
 const money=()=>$("#cash").textContent=cash.toLocaleString("tr-TR");
 function setLifeAvatar(){if($("#lifeAvatar")){$("#lifeAvatar").textContent=user.avatar;$("#mapAvatar").textContent=user.avatar}}
 const originalEnterApp=enterApp;
 enterApp=function(){originalEnterApp();setLifeAvatar()};
 document.querySelectorAll("[data-job]").forEach(b=>b.onclick=()=>{job={name:b.dataset.job,pay:Number(b.dataset.pay)};$("#jobStatus").textContent="Seçili meslek: "+job.name+" · Görev ödülü "+job.pay+" K₡";$("#workBtn").disabled=false;document.querySelectorAll("[data-job]").forEach(x=>x.textContent=x===b?"Seçildi":"Seç")});
 $("#workBtn").onclick=()=>{if(!job)return;cash+=job.pay;money();$("#jobStatus").textContent=job.name+" görevini tamamladın. +"+job.pay+" K₡ kazandın."};
+ const missionCatalog=[
+  {id:"first-delivery",icon:"📦",type:"BAŞLANGIÇ",title:"İlk teslimat",desc:"Paketini al, sahil meydanındaki kafeye ulaştır.",reward:450,xp:80,steps:["Kargo merkezinden paketi teslim al.","Sahil meydanındaki kontrol noktasına git.","Paketi kafe görevlisine teslim et."]},
+  {id:"bedus-search",icon:"🐈",type:"ÖZEL HİKÂYE",title:"Bedüş nerede?",desc:"Bedüş'ün izlerini takip et ve onu güvenle evine getir.",reward:600,xp:120,steps:["Parktaki mama kabını kontrol et.","Çeşme yakınındaki pati izlerini bul.","Bedüş'ü bul ve evine dön."]},
+  {id:"city-photo",icon:"📸",type:"KEŞİF",title:"Şehrin kartpostalı",desc:"Şehrin üç güzel noktasını keşfet ve fotoğraf rotasını tamamla.",reward:500,xp:100,steps:["Saat kulesine uğra.","Sahil manzarası noktasını keşfet.","Şehir meydanındaki rotayı tamamla."]},
+  {id:"taxi-route",icon:"🚕",type:"MESLEK",title:"Dakik taksi",desc:"Yolcunu üç duraklı şehir rotasında zamanında ulaştır.",reward:550,xp:110,steps:["Garajdan taksini hazırla.","İlk yolcuyu al.","Yolcuyu şehir merkezine güvenle bırak."]},
+  {id:"parkour-trial",icon:"🏁",type:"MEYDAN OKUMA",title:"Çatıdan çatıya",desc:"Şehir parkurundaki kontrol noktalarını sırayla tamamla.",reward:700,xp:140,steps:["Parkur başlangıç çizgisine ulaş.","İlk iki kontrol noktasını geç.","Bitiş platformuna ulaş."]}
+ ];
+ const missionSave=()=>{try{localStorage.setItem("kora.life.missions.v1",JSON.stringify(missionProgress))}catch(_){}};
+ const missionLoad=()=>{try{const v=JSON.parse(localStorage.getItem("kora.life.missions.v1")||"{}");if(v&&Array.isArray(v.completed))missionProgress={completed:v.completed.filter(id=>missionCatalog.some(m=>m.id===id)),active:missionCatalog.some(m=>m.id===v.active)&&!v.completed.includes(v.active)?v.active:null,step:Number.isInteger(v.step)?Math.max(0,v.step):0,xp:Number.isFinite(v.xp)?Math.max(0,v.xp):0}}catch(_){}};
+ const missionRender=()=>{
+  const list=$("#missionList"),active=$("#missionActive");if(!list||!active)return;
+  $("#missionCount").textContent=missionProgress.completed.length+" / "+missionCatalog.length+" tamamlandı";
+  const level=Math.floor(missionProgress.xp/500)+1;$("#missionLevel").textContent="SEVİYE "+level;$("#missionXp").textContent=missionProgress.xp;
+  list.innerHTML="";
+  missionCatalog.forEach(m=>{
+   const done=missionProgress.completed.includes(m.id),isActive=missionProgress.active===m.id;
+   const card=document.createElement("article");card.className="mission-card"+(done?" completed":"");
+   const icon=document.createElement("div");icon.className="mission-icon";icon.textContent=m.icon;
+   const copy=document.createElement("div");copy.className="mission-copy";
+   const tag=document.createElement("div");tag.className="mission-tag";tag.textContent=m.type;
+   const title=document.createElement("h4");title.textContent=m.title;
+   const desc=document.createElement("p");desc.textContent=m.desc;
+   const meta=document.createElement("div");meta.className="mission-meta";meta.innerHTML="<span>◎ <b>"+m.reward+" K₡</b></span><span>✦ <b>"+m.xp+" XP</b></span>";
+   const btn=document.createElement("button");btn.type="button";btn.textContent=done?"✓ Tamamlandı":isActive?"Görev aktif":missionProgress.active?"Önce aktif görevi bitir":"Görevi kabul et";btn.disabled=done||!!missionProgress.active&&!isActive;
+   btn.addEventListener("click",()=>{missionProgress.active=m.id;missionProgress.step=0;missionSave();missionRender();});
+   copy.append(tag,title,desc,meta,btn);card.append(icon,copy);list.append(card);
+  });
+  if(missionProgress.active){
+   const m=missionCatalog.find(x=>x.id===missionProgress.active),step=Math.min(missionProgress.step,m.steps.length);
+   active.classList.remove("hidden");
+   const top=document.createElement("div");top.className="mission-active-top";
+   const heading=document.createElement("div");const label=document.createElement("div");label.className="mission-tag";label.textContent="AKTİF GÖREV";
+   const title=document.createElement("h4");title.textContent=m.icon+" "+m.title;heading.append(label,title);
+   const cancel=document.createElement("button");cancel.type="button";cancel.textContent="Vazgeç";cancel.addEventListener("click",()=>{missionProgress.active=null;missionProgress.step=0;missionSave();missionRender()});top.append(heading,cancel);
+   const desc=document.createElement("p");desc.textContent="Hedef "+Math.min(step+1,m.steps.length)+" / "+m.steps.length+": "+(m.steps[step]||"Görev tamamlandı.");
+   const bar=document.createElement("div");bar.className="mission-progress";const fill=document.createElement("i");fill.style.width=(step/m.steps.length*100)+"%";bar.append(fill);
+   const stepLabel=document.createElement("div");stepLabel.className="mission-step";stepLabel.textContent=step+" / "+m.steps.length+" hedef tamamlandı";
+   const advance=document.createElement("button");advance.type="button";advance.textContent=step===m.steps.length-1?"Görevi bitir · "+m.reward+" K₡":"Hedefi tamamla →";
+   advance.addEventListener("click",()=>{
+    missionProgress.step++;
+    if(missionProgress.step>=m.steps.length){missionProgress.completed.push(m.id);missionProgress.active=null;missionProgress.step=0;missionProgress.xp+=m.xp;cash+=m.reward;money();missionSave();missionRender();alert(m.title+" tamamlandı! +"+m.reward+" K₡ · +"+m.xp+" XP");}
+    else{missionSave();missionRender()}
+   });
+   active.replaceChildren(top,desc,bar,stepLabel,advance);
+  }else{active.classList.add("hidden");active.replaceChildren()}
+ };
+ missionLoad();missionRender();
+
 document.querySelectorAll("[data-buy]").forEach(b=>b.onclick=()=>{const price=Number(b.dataset.price),kind=b.dataset.buy;if((kind==="home"&&home)||(kind==="villa"&&home)||(kind==="car"&&car)||(kind==="sport"&&car))return;if(cash<price){alert("Bu eşya için yeterli Kora paran yok. Meslek görevleriyle kazanabilirsin.");return}cash-=price;money();if(kind==="home"||kind==="villa"){home=kind;$("#homeStatus").textContent="Sahip olduğun ev: "+(kind==="home"?"Başlangıç dairesi":"Bahçeli ev");document.querySelectorAll('[data-buy="home"],[data-buy="villa"]').forEach(x=>x.disabled=true)}else{car=kind;$("#carStatus").textContent="Garajındaki araç: "+(kind==="car"?"Şehir otomobili":"Spor otomobil");document.querySelectorAll('[data-buy="car"],[data-buy="sport"]').forEach(x=>x.disabled=true)}});
 const oldSyncAvatar=syncAvatar;
 syncAvatar=function(){oldSyncAvatar();setLifeAvatar()};
@@ -817,7 +876,7 @@ $("#blockedUsersBtn").onclick=()=>alert("Engellenen kullanıcılar listesi ve en
       Object.keys(demoChats).forEach(k=>{chats[k]=demoChats[k].messages.slice(-250)});
       localStorage.setItem(KEY,JSON.stringify({
         chats,
-        life:{cash,job,home,car},
+        life:{cash,job,home,car,missionProgress},
         bestMemory:state.bestMemory||null
       }));
     }catch(_){/* Storage can be unavailable or full. */}
@@ -835,6 +894,7 @@ $("#blockedUsersBtn").onclick=()=>alert("Engellenen kullanıcılar listesi ve en
       if(state.life.job&&typeof state.life.job.name==="string"&&Number.isFinite(state.life.job.pay))job=state.life.job;
       if(["home","villa",null].includes(state.life.home))home=state.life.home;
       if(["car","sport",null].includes(state.life.car))car=state.life.car;
+      if(state.life.missionProgress&&Array.isArray(state.life.missionProgress.completed))missionProgress=state.life.missionProgress;
       money();
       if(job){$("jobStatus").textContent="Seçili meslek: "+job.name+" · Görev ödülü "+job.pay+" K₡";$("workBtn").disabled=false;document.querySelectorAll("[data-job]").forEach(b=>b.textContent=b.dataset.job===job.name?"Seçildi":"Seç")}
       if(home){$("homeStatus").textContent="Sahip olduğun ev: "+(home==="home"?"Başlangıç dairesi":"Bahçeli ev");document.querySelectorAll('[data-buy="home"],[data-buy="villa"]').forEach(b=>b.disabled=true)}
@@ -846,7 +906,7 @@ $("#blockedUsersBtn").onclick=()=>alert("Engellenen kullanıcılar listesi ve en
   const oldAppendStickerBubble=appendStickerBubble;
   appendStickerBubble=function(...args){const result=oldAppendStickerBubble(...args);save();return result};
   document.addEventListener("click",e=>{
-    if(e.target.closest("[data-job],[data-buy],#workBtn")) setTimeout(save,0);
+    if(e.target.closest("[data-job],[data-buy],#workBtn,#missionCenter")) setTimeout(save,0);
   });
   window.addEventListener("pagehide",save);
   window.addEventListener("beforeunload",save);
