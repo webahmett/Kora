@@ -899,6 +899,7 @@ $("#blockedUsersBtn").onclick=()=>alert("Engellenen kullanıcılar listesi ve en
       if(job){$("jobStatus").textContent="Seçili meslek: "+job.name+" · Görev ödülü "+job.pay+" K₡";$("workBtn").disabled=false;document.querySelectorAll("[data-job]").forEach(b=>b.textContent=b.dataset.job===job.name?"Seçildi":"Seç")}
       if(home){$("homeStatus").textContent="Sahip olduğun ev: "+(home==="home"?"Başlangıç dairesi":"Bahçeli ev");document.querySelectorAll('[data-buy="home"],[data-buy="villa"]').forEach(b=>b.disabled=true)}
       if(car){$("carStatus").textContent="Garajındaki araç: "+(car==="car"?"Şehir otomobili":"Spor otomobil");document.querySelectorAll('[data-buy="car"],[data-buy="sport"]').forEach(b=>b.disabled=true)}
+      missionRender();
     }
   }catch(err){console.warn("Kora yerel kayıtları yüklenemedi.",err)}
   const oldAppendBubble=appendBubble;
