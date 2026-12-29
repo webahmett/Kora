@@ -580,14 +580,32 @@ body[data-theme="dark"] #app .topbar{background:#1b2230f2}body[data-theme="dark"
 </div>
 </section>
 <script>
-const $=s=>document.querySelector(s);let signup=false,user={name:"Misafir",email:"",avatar:"🧑🏻‍🚀",storyIdentity:"avatar",profilePhoto:""};
+const $=s=>document.querySelector(s);
+const KORA_SESSION_KEY="kora.session.v1";
+let signup=false,user={name:"Misafir",email:"",avatar:"🧑🏻‍🚀",storyIdentity:"avatar",profilePhoto:""};
+function saveKoraSession(){
+ try{
+  const safeUser={name:String(user.name||"Misafir"),email:String(user.email||""),avatar:String(user.avatar||"🧑🏻‍🚀"),storyIdentity:user.storyIdentity==="photo"?"photo":"avatar",profilePhoto:typeof user.profilePhoto==="string"?user.profilePhoto:""};
+  localStorage.setItem(KORA_SESSION_KEY,JSON.stringify({version:1,signedIn:true,user:safeUser,savedAt:Date.now()}));
+ }catch(_){console.warn("Kora oturumu bu cihazda saklanamadı.")}
+}
+function clearKoraSession(){try{localStorage.removeItem(KORA_SESSION_KEY)}catch(_){}}
+function restoreKoraSession(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(KORA_SESSION_KEY)||"null");
+  if(!saved||saved.version!==1||saved.signedIn!==true||!saved.user||!saved.user.email)return false;
+  user={...user,...saved.user};
+  enterApp();
+  return true;
+ }catch(_){clearKoraSession();return false}
+}
 const authForm=$("#authForm");
 $("#switchMode").onclick=()=>{signup=!signup;$("#authKicker").textContent=signup?"KORA'YA KATIL":"YENİDEN MERHABA";$("#authTitle").textContent=signup?"Hesabını oluştur.":"Hoş geldin.";$("#authSub").textContent=signup?"E-posta ve kullanıcı adınla Kora'ya katıl.":"Hesabına giriş yap ve kaldığın yerden devam et.";$("#usernameField").classList.toggle("hidden",!signup);$("#username").required=signup;$("#username").autocomplete=signup?"username":"off";$("#password").autocomplete=signup?"new-password":"current-password";$("#submitAuth").innerHTML=signup?'Hesap oluştur <span aria-hidden="true">↗</span>':'Giriş yap <span aria-hidden="true">↗</span>';$("#switchText").textContent=signup?"Zaten Kora hesabın var mı?":"Henüz Kora hesabın yok mu?";$("#switchMode").textContent=signup?"Giriş yap":"Hesap oluştur";$("#authFeedback").textContent=""};
 
 $("#passwordToggle").onclick=()=>{const p=$("#password"),show=p.type==="password";p.type=show?"text":"password";$("#passwordToggle").textContent=show?"Gizle":"Göster";$("#passwordToggle").setAttribute("aria-label",show?"Şifreyi gizle":"Şifreyi göster")};
 $("#forgotPassword").onclick=()=>{$("#authFeedback").textContent="Şifre sıfırlama, gerçek hesap altyapısı bağlandığında etkinleşecek."};
 authForm.onsubmit=e=>{e.preventDefault();const email=$("#email").value.trim(),pass=$("#password").value;if(!email||pass.length<6){$("#authFeedback").textContent="Lütfen geçerli e-posta ve en az 6 karakterli demo şifre gir.";return}const isNew=signup;user.email=email;user.name=isNew?($("#username").value.trim()||email.split("@")[0]):(email.split("@")[0]||"Misafir");if(isNew){startOnboarding()}else{enterApp()}};
-function enterApp(){$("#auth").classList.add("hidden");$("#onboarding").classList.add("hidden");$("#productTour").classList.add("hidden");$("#app").classList.remove("hidden");$("#topName").textContent=user.name;$("#hello").textContent="Merhaba, "+user.name+"." ;$("#homeHello").textContent="Merhaba, "+user.name+".";$("#profileName").textContent=user.name;$("#profileEmail").textContent=user.email;syncAvatar();showTab("home");window.KoraRewards?.onLogin()}
+function enterApp(){saveKoraSession();$("#auth").classList.add("hidden");$("#onboarding").classList.add("hidden");$("#productTour").classList.add("hidden");$("#app").classList.remove("hidden");$("#topName").textContent=user.name;$("#hello").textContent="Merhaba, "+user.name+"." ;$("#homeHello").textContent="Merhaba, "+user.name+".";$("#profileName").textContent=user.name;$("#profileEmail").textContent=user.email;syncAvatar();showTab("home");window.KoraRewards?.onLogin()}
 let onboardingStep=0;const selectedInterests=new Set(["Sohbet","Sanal dünyalar"]);
 function startOnboarding(){$("#auth").classList.add("hidden");$("#app").classList.add("hidden");$("#productTour").classList.add("hidden");$("#onboarding").classList.remove("hidden");$("#onboardName").value=user.name;onboardingStep=0;renderOnboarding()}
 function renderOnboarding(){document.querySelectorAll(".onboard-step").forEach((s,i)=>s.classList.toggle("active",i===onboardingStep));document.querySelectorAll("#onboardDots i").forEach((d,i)=>d.classList.toggle("active",i===onboardingStep));$("#onboardProgress").style.width=((onboardingStep+1)/5*100)+"%";$("#onboardBack").style.visibility=onboardingStep===0?"hidden":"visible";$("#onboardNext").innerHTML=onboardingStep===4?'Kora\'ya başla <span>↗</span>':'Devam et <span>↗</span>';$("#onboardSkip").textContent=onboardingStep===4?"Şimdi başla":"Şimdilik geç";$("#finishAvatar").textContent=user.avatar;$("#finishMessage").textContent=user.name+", Kora dünyan hazır. Keşfetmeye başlayabilirsin."}
@@ -595,7 +613,7 @@ function nextOnboarding(){if(onboardingStep===1){const name=$("#onboardName").va
 $("#onboardNext").onclick=nextOnboarding;$("#onboardBack").onclick=()=>{if(onboardingStep>0){onboardingStep--;renderOnboarding()}};$("#onboardSkip").onclick=()=>startProductTour();
 document.querySelectorAll("#onboardAvatarOptions button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#onboardAvatarOptions button").forEach(x=>x.classList.toggle("selected",x===b));user.avatar=b.textContent;$("#onboardAvatarPreview").textContent=user.avatar;$("#finishAvatar").textContent=user.avatar});
 document.querySelectorAll(".interest-card").forEach(b=>b.onclick=()=>{const key=b.dataset.interest;if(selectedInterests.has(key)){selectedInterests.delete(key);b.classList.remove("selected")}else{selectedInterests.add(key);b.classList.add("selected")}});
-$("#logout").onclick=()=>{$("#app").classList.add("hidden");$("#productTour").classList.add("hidden");$("#onboarding").classList.add("hidden");$("#auth").classList.remove("hidden");authForm.reset()};
+$("#logout").onclick=()=>{clearKoraSession();$("#app").classList.add("hidden");$("#productTour").classList.add("hidden");$("#onboarding").classList.add("hidden");$("#auth").classList.remove("hidden");authForm.reset()};
 
 const tourSlides=[
 {icon:"⌂",floatA:"Keşfet",floatB:"Kora City",title:"Ana Sayfa",desc:"Hikâyeleri, sosyal akışı, hızlı sohbetleri ve öne çıkan Kora dünyalarını burada bir arada görürsün.",where:"Sol menü / uygulama ana ekranı · Ana Sayfa",tip:"Dünyaların tamamına sol menüdeki Dünyalar bölümünden ulaşabilirsin."},
@@ -1076,6 +1094,7 @@ const themeButton=document.createElement("button");themeButton.className="ghost 
   window.addEventListener("pagehide",save);
   window.addEventListener("beforeunload",save);
 })();
+if(!restoreKoraSession()){/* İlk giriş veya çıkış yapılmış: giriş ekranını göster. */}
 </script>
 <script>
 /* Progressive Web App: installable shell and offline revisit support. */
