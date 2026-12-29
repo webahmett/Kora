@@ -274,6 +274,72 @@ html.kora-game-active #games:fullscreen{position:fixed!important;inset:0!importa
 @media (orientation:portrait) and (max-width:760px){html.kora-game-active #games{overflow-y:auto!important}html.kora-game-active #games .arcade-shell{grid-template-columns:1fr!important;height:auto!important}html.kora-game-active #games .arcade-tabs{grid-template-columns:repeat(3,minmax(0,1fr))!important}html.kora-game-active #games .arcade-stage{height:auto!important}html.kora-game-active #games .arcade-viewport{height:48dvh!important;min-height:220px!important;flex:none!important}}
 
 </style>
+<style>
+
+/* Kora navigation refresh */
+#app .topbar{position:sticky!important;inset:auto!important;width:100%!important;height:68px!important;min-height:68px!important;padding:0 18px!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:16px!important;border-right:0!important;border-bottom:1px solid var(--line)!important;background:var(--paper)!important;z-index:30!important}
+#app .topbar .brand{display:flex!important;padding:0!important;margin:0!important;font-size:23px!important}
+#app .topbar .nav{display:none!important}
+#app .topbar .userchip{margin:0 0 0 auto!important;padding:0!important;border:0!important;flex-wrap:nowrap!important}
+.menu-toggle{width:42px;height:42px;border:1px solid var(--line);border-radius:13px;background:var(--paper);display:grid;align-content:center;justify-items:center;gap:5px;flex:0 0 auto}
+.menu-toggle span{width:18px;height:2px;border-radius:2px;background:var(--ink);display:block}
+#app .wrap{max-width:1440px!important;margin:0 auto!important;padding:28px clamp(14px,3vw,42px) 112px!important}
+.bottom-nav{position:fixed!important;z-index:45!important;left:50%!important;bottom:calc(9px + env(safe-area-inset-bottom))!important;transform:translateX(-50%)!important;width:min(620px,calc(100% - 22px))!important;height:68px!important;padding:6px 8px!important;display:flex!important;align-items:center!important;justify-content:space-around!important;gap:4px!important;border:1px solid var(--line)!important;border-radius:21px!important;background:color-mix(in srgb,var(--paper) 94%,transparent)!important;box-shadow:0 12px 38px #17233b20!important;backdrop-filter:blur(18px)!important}
+.bottom-nav button{position:relative!important;display:flex!important;flex:1!important;min-width:0!important;max-width:none!important;height:100%!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;padding:5px 2px!important;border:0!important;border-radius:14px!important;background:transparent!important;color:var(--muted)!important;font-size:10px!important;font-weight:700!important;white-space:nowrap!important}
+.bottom-nav button.active{background:var(--soft)!important;color:var(--blue)!important}
+.bottom-nav .nav-icon{width:auto!important;font-size:20px!important;line-height:1.15!important}
+.drawer-scrim{position:fixed;inset:0;background:#10182770;backdrop-filter:blur(3px);z-index:60;opacity:0;pointer-events:none;transition:opacity .22s}
+.app-drawer{position:fixed;z-index:61;inset:0 auto 0 0;width:min(310px,86vw);padding:20px 16px;display:flex;flex-direction:column;gap:7px;background:var(--paper);border-right:1px solid var(--line);box-shadow:20px 0 60px #10182720;transform:translateX(-105%);transition:transform .25s ease;overflow-y:auto}
+body.drawer-open .drawer-scrim{opacity:1;pointer-events:auto}
+body.drawer-open .app-drawer{transform:translateX(0)}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 22px}
+.drawer-head .brand{display:flex;align-items:center;gap:9px;font-size:24px;font-weight:800}
+.drawer-head button{width:36px;height:36px;border:1px solid var(--line);border-radius:11px;background:var(--paper);color:var(--ink);font-size:24px}
+.drawer-caption{margin:17px 9px 4px;color:var(--muted);font-size:10px;font-weight:850;letter-spacing:.14em}
+.drawer-link{display:flex;align-items:center;gap:13px;width:100%;padding:12px 13px;border:0;border-radius:13px;background:transparent;color:var(--ink);font-size:14px;font-weight:700;text-align:left}
+.drawer-link span{width:25px;text-align:center;font-size:18px}
+.drawer-link:active,.drawer-link:hover{background:var(--soft);color:var(--blue)}
+.drawer-foot{margin-top:auto;padding:18px 8px 4px;color:var(--muted);font-size:11px}
+.global-search-panel{max-width:850px}
+.global-search{display:flex;align-items:center;gap:10px;padding:5px 12px;border:1px solid var(--line);border-radius:15px;background:var(--bg)}
+.global-search>span{font-size:23px;color:var(--muted)}
+.global-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);padding:11px 0}
+.global-search button{width:30px;height:30px;border:0;border-radius:50%;background:var(--soft);color:var(--muted);font-size:20px}
+.search-chips{display:flex;gap:8px;overflow-x:auto;padding:15px 0}
+.search-chip{border:1px solid var(--line);border-radius:20px;padding:8px 13px;background:var(--paper);color:var(--muted);font-size:12px;font-weight:700;white-space:nowrap}
+.search-chip.active{background:var(--blue);border-color:var(--blue);color:white}
+.global-search-results{display:grid;gap:8px;min-height:130px}
+.search-empty{display:grid;justify-items:center;gap:7px;padding:32px 12px;color:var(--muted);text-align:center}
+.search-empty>span{font-size:28px;color:var(--blue)}
+.search-empty b{color:var(--ink)}
+.search-empty small{font-size:12px}
+.search-result{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--paper);text-align:left;color:var(--ink)}
+.search-result-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:var(--soft);font-size:21px;flex:0 0 auto}
+.search-result-copy{display:grid;gap:3px;min-width:0}
+.search-result-copy b{font-size:13px}
+.search-result-copy small{font-size:11px;color:var(--muted)}
+#missionWorldPanel{position:absolute;z-index:8;right:14px;top:72px;width:min(430px,calc(100% - 28px));max-height:calc(100% - 150px);overflow:auto;border-radius:18px;background:var(--paper);box-shadow:0 18px 60px #0d1b2e65;color:var(--ink);padding:12px}
+#missionWorldPanel .mission-center{margin:0!important;padding:12px!important;border:0!important;box-shadow:none!important}
+#missionWorldPanel .mission-heading{gap:8px}
+#missionWorldPanel .mission-heading h3{font-size:18px}
+#missionWorldPanel .mission-list{grid-template-columns:1fr}
+#missionWorldPanel .mission-card{padding:10px}
+#missionWorldPanel .mission-note{display:none}
+.world3d-task-button{position:absolute;right:0;top:42px;pointer-events:auto;border:1px solid #ffffff8c;border-radius:12px;background:#172b49d9;color:#fff;padding:10px 13px;font-size:12px;font-weight:800;box-shadow:0 6px 20px #0c1c3150}
+.world3d-task-button.active{background:#e4b85f;color:#17243a}
+@media(max-width:760px){
+ #app .topbar{height:60px!important;min-height:60px!important;padding:0 12px!important}
+ #app .topbar .userchip .username{display:none!important}
+ #app .topbar .userchip .ghost{padding:6px 8px!important;font-size:10px!important}
+ #app .topbar .userchip .mini-avatar{width:30px!important;height:30px!important}
+ #app .wrap{padding:22px 12px 108px!important}
+ .bottom-nav{height:64px!important;bottom:calc(6px + env(safe-area-inset-bottom))!important;width:calc(100% - 16px)!important}
+ .bottom-nav button{font-size:9px!important}
+ #missionWorldPanel{top:64px;right:8px;width:calc(100% - 16px);max-height:calc(100% - 130px)}
+ .world3d-task-button{top:40px;padding:8px 10px}
+}
+
+</style>
 </head>
 <body>
 <section id="auth" class="auth-screen">
@@ -336,8 +402,30 @@ html.kora-game-active #games:fullscreen{position:fixed!important;inset:0!importa
  <p class="tour-foot">Kora · Aynı ekranda iki farklı dünya.</p>
 </section>
 <section id="app" class="hidden">
-<header class="topbar"><div class="brand"><span class="rings"></span>Kora</div><nav class="nav"><button class="active" data-tab="home"><span class="nav-icon">⌂</span><span>Ana Sayfa</span></button><button data-tab="worlds"><span class="nav-icon">✧</span><span>Dünyalar</span></button><button data-tab="chat"><span class="nav-icon">✉</span><span>Sohbet</span></button><button data-tab="friends"><span class="nav-icon">♧</span><span>Arkadaşlar</span></button><button data-tab="notifications"><span class="nav-icon">♢</span><span>Bildirimler</span><span id="notificationCount" class="nav-count">2</span></button><button data-tab="games"><span class="nav-icon">▣</span><span>Oyunlar</span></button><button data-tab="life"><span class="nav-icon">⌁</span><span>Yaşam</span></button><button data-tab="rewards"><span class="nav-icon">✦</span><span>Ödüller</span></button><button data-tab="profile"><span class="nav-icon">◉</span><span>Profil</span></button></nav><div class="userchip"><span class="mini-avatar" id="topAvatar">🧑🏻‍🚀</span><span class="username" id="topName">Misafir</span><button class="ghost" id="logout">Çıkış</button></div></header>
+<header class="topbar"><button class="menu-toggle" id="menuToggle" type="button" aria-label="Menüyü aç" aria-expanded="false"><span></span><span></span><span></span></button><div class="brand"><span class="rings"></span>Kora</div><nav class="nav"></nav><div class="userchip"><span class="mini-avatar" id="topAvatar">🧑🏻‍🚀</span><span class="username" id="topName">Misafir</span><button class="ghost" id="logout">Çıkış</button></div></header>
+<div class="drawer-scrim" id="drawerScrim"></div>
+<aside class="app-drawer" id="appDrawer" aria-label="Ana menü" aria-hidden="true">
+ <div class="drawer-head"><span class="brand"><span class="rings"></span>Kora</span><button type="button" id="drawerClose" aria-label="Menüyü kapat">×</button></div>
+ <div class="drawer-caption">KEŞFET</div>
+ <button class="drawer-link" type="button" data-tab="worlds"><span>🌆</span> 3D Şehir Haritası</button>
+ <button class="drawer-link" type="button" data-tab="games"><span>🎮</span> Oyunlar</button>
+ <button class="drawer-link" type="button" data-tab="life"><span>🏡</span> Kora Life</button>
+ <div class="drawer-caption">KORA</div>
+ <button class="drawer-link" type="button" data-tab="chat"><span>💬</span> Sohbetler</button>
+ <button class="drawer-link" type="button" data-tab="notifications"><span>🔔</span> Bildirimler</button>
+ <button class="drawer-link" type="button" data-tab="rewards"><span>🏆</span> Ödül Merkezi</button>
+ <div class="drawer-caption">HESAP</div>
+ <button class="drawer-link" type="button" data-tab="profile" data-settings="true"><span>⚙️</span> Ayarlar</button>
+ <button class="drawer-link" type="button" id="drawerLogout"><span>↪</span> Çıkış yap</button>
+ <p class="drawer-foot">Aynı ekranda iki farklı dünya.</p>
+</aside>
 <main class="wrap">
+<section class="section" id="search">
+ <div class="welcome"><div><div class="eyebrow">KORA DISCOVER</div><h1>Keşfet ve ara.</h1><p>Kişileri, paylaşımları ve Kora alanlarını bul.</p></div></div>
+ <div class="panel global-search-panel"><label class="global-search"><span>⌕</span><input id="globalSearchInput" type="search" placeholder="Kora'da ara..." autocomplete="off"><button type="button" id="clearGlobalSearch" aria-label="Aramayı temizle">×</button></label>
+ <div class="search-chips"><button type="button" class="search-chip active" data-search-filter="all">Tümü</button><button type="button" class="search-chip" data-search-filter="people">Kişiler</button><button type="button" class="search-chip" data-search-filter="posts">Gönderiler</button><button type="button" class="search-chip" data-search-filter="places">Dünyalar</button></div>
+ <div id="globalSearchResults" class="global-search-results"><div class="search-empty"><span>✧</span><b>Kora'da keşfetmeye başla</b><small>Bir isim, gönderi veya alan ara.</small></div></div></div>
+ </section>
 <section class="section active" id="home">
  <div class="welcome"><div><div class="eyebrow">KORA · SENİN ALANIN</div><h1 id="homeHello">Merhaba, dünyana hoş geldin.</h1><p>Arkadaşlarınla bağlantıda kal, yeni dünyalar keşfet.</p></div><span class="ghost">✦ Kora deneyimi</span></div>
  <div class="social-grid">
@@ -409,13 +497,7 @@ html.kora-game-active #games:fullscreen{position:fixed!important;inset:0!importa
 <div class="life-item"><span class="emoji">🏎️</span><div class="details"><b>Spor otomobil</b><small>6.500 K₡</small></div><button data-buy="sport" data-price="6500">Satın al</button></div>
 </div><p class="garage-note" id="carStatus">Garajın şimdilik boş.</p></div>
 </div>
- <div class="panel mission-center" id="missionCenter">
-  <div class="mission-heading"><div><div class="eyebrow">KORA LIFE · ŞEHİR HİKÂYELERİ</div><h3>Görev panosu</h3><p class="muted">Şehirde iz bırak. Görevleri sırayla tamamla, Kora parası ve XP kazan.</p></div><div class="mission-rank"><b id="missionLevel">SEVİYE 1</b><small><span id="missionXp">0</span> XP</small></div></div>
-  <div class="mission-active hidden" id="missionActive" aria-live="polite"></div>
-  <div class="mission-filters"><span>ŞEHİR GÖREVLERİ</span><small id="missionCount">0 / 5 tamamlandı</small></div>
-  <div class="mission-list" id="missionList"></div>
-  <div class="mission-note">Görev ilerlemesi bu cihazda saklanır. Bu sürümde görev hedefleri görev panosundan ilerletilir; 3D şehir içi karakterler, harita işaretleri ve otomatik hedef algılama sonraki entegrasyon aşamasıdır.</div>
- </div>
+
  <div class="panel pet-section" id="petCompanions">
   <div class="pet-head"><div><div class="eyebrow">KORA LIFE · DOSTLARIN</div><h3>Evcil hayvanların</h3><div class="muted">Bir dost sahiplen, adını belirle ve avatarınla birlikte gezdir.</div></div><span class="ghost">🐾 Kişisel dostun</span></div>
   <div class="pet-grid" id="petGrid"></div>
@@ -573,7 +655,12 @@ html.kora-game-active #games:fullscreen{position:fixed!important;inset:0!importa
  <p class="prototype-note">Bu ödül merkezi şu aşamada tek cihazda çalışan HTML prototipidir. Bakiye, görev ve çark verileri sunucuda doğrulanmadığı için gerçek hesaplar arasında eşitlenmez; gerçek ekonomi yayından önce sunucuya taşınmalıdır.</p>
 </section>
 
-</main>
+</main><nav class="bottom-nav nav" aria-label="Alt menü">
+ <button class="active" type="button" data-tab="home"><span class="nav-icon">▤</span><span>Gönderiler</span></button>
+ <button type="button" data-tab="search"><span class="nav-icon">⌕</span><span>Arama</span></button>
+ <button type="button" data-tab="friends"><span class="nav-icon">♧</span><span>Arkadaşlar</span></button>
+ <button type="button" data-tab="profile"><span class="nav-icon">◉</span><span>Profil</span></button>
+</nav>
 <div class="small-modal hidden story-composer-modal" id="storyComposer" role="dialog" aria-modal="true" aria-label="Hikâye oluştur">
  <div class="story-composer panel">
   <div class="composer-head"><div><span class="eyebrow">KORA MOMENTS</span><h2>Yeni hikâye</h2></div><button type="button" class="story-close-light" id="composerClose" aria-label="Kapat">×</button></div>
@@ -655,6 +742,51 @@ function finishProductTour(){enterApp()}
 $("#tourNext").onclick=()=>{if(tourStep<tourSlides.length-1){tourStep++;renderTour()}else{finishProductTour()}};
 $("#tourBack").onclick=()=>{if(tourStep>0){tourStep--;renderTour()}};
 $("#tourSkip").onclick=finishProductTour;
+
+
+// Kora navigation: compact bottom bar + slide-out tools.
+(()=>{
+ const drawer=document.getElementById("appDrawer"),scrim=document.getElementById("drawerScrim"),toggle=document.getElementById("menuToggle");
+ const close=()=>{document.body.classList.remove("drawer-open");toggle?.setAttribute("aria-expanded","false");drawer?.setAttribute("aria-hidden","true")};
+ const open=()=>{document.body.classList.add("drawer-open");toggle?.setAttribute("aria-expanded","true");drawer?.setAttribute("aria-hidden","false")};
+ toggle?.addEventListener("click",()=>document.body.classList.contains("drawer-open")?close():open());
+ document.getElementById("drawerClose")?.addEventListener("click",close);
+ scrim?.addEventListener("click",close);
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+ drawer?.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{close();if(b.dataset.settings==="true")setTimeout(()=>document.getElementById("profilePreferences")?.scrollIntoView({behavior:"smooth",block:"start"}),120)}));
+ document.getElementById("drawerLogout")?.addEventListener("click",()=>document.getElementById("logout")?.click());
+ const input=document.getElementById("globalSearchInput"),results=document.getElementById("globalSearchResults"),clear=document.getElementById("clearGlobalSearch");
+ let filter="all";
+ const catalog=[
+  {type:"people",icon:"👩🏻",title:"Ece Yılmaz",meta:"@eceyilmaz · Kora üyesi"},
+  {type:"people",icon:"🧑🏽",title:"Mert Kaya",meta:"@mertk · Kora üyesi"},
+  {type:"people",icon:"🧑🏼",title:"Deniz Aras",meta:"@deniz · Kora üyesi"},
+  {type:"people",icon:"🧑🏻",title:"Arda",meta:"@arda.play · Kora üyesi"},
+  {type:"posts",icon:"✦",title:"İki farklı dünya, tek bir Kora.",meta:"Kora Ekibi · Gönderi"},
+  {type:"posts",icon:"🌿",title:"Bugün yeni yerler keşfetmek için harika bir gün.",meta:"Ece · Gönderi"},
+  {type:"posts",icon:"🎮",title:"Kora City'de görüşürüz! Yeni oyun alanını denemeliyiz.",meta:"Mert · Gönderi"},
+  {type:"places",icon:"🌆",title:"Kora City",meta:"3D şehir haritası"},
+  {type:"places",icon:"🏡",title:"Kora Life",meta:"Evler, araçlar ve meslekler"},
+  {type:"places",icon:"🎮",title:"Oyun Meydanı",meta:"Kora Kart, Rush ve Memory"}
+ ];
+ const render=()=>{
+  if(!results||!input)return;
+  const q=input.value.trim().toLocaleLowerCase("tr");
+  if(!q){results.innerHTML='<div class="search-empty"><span>✧</span><b>Kora\'da keşfetmeye başla</b><small>Bir isim, gönderi veya alan ara.</small></div>';return}
+  const found=catalog.filter(x=>(filter==="all"||x.type===filter)&&(x.title+" "+x.meta).toLocaleLowerCase("tr").includes(q));
+  if(!found.length){results.innerHTML='<div class="search-empty"><span>⌕</span><b>Sonuç bulunamadı</b><small>Başka bir kelimeyle tekrar dene.</small></div>';return}
+  results.innerHTML=found.map(x=>'<button class="search-result" type="button" data-result-type="'+x.type+'" data-result-title="'+x.title.replace(/"/g,"&quot;")+'"><span class="search-result-icon">'+x.icon+'</span><span class="search-result-copy"><b>'+x.title+'</b><small>'+x.meta+'</small></span></button>').join("");
+ };
+ input?.addEventListener("input",render);
+ clear?.addEventListener("click",()=>{input.value="";render();input.focus()});
+ document.querySelectorAll("[data-search-filter]").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.searchFilter;document.querySelectorAll("[data-search-filter]").forEach(x=>x.classList.toggle("active",x===b));render()}));
+ results?.addEventListener("click",e=>{
+  const b=e.target.closest("[data-result-type]");if(!b)return;
+  if(b.dataset.resultType==="people")document.querySelector('[data-tab="friends"]')?.click();
+  else if(b.dataset.resultType==="places")document.querySelector('[data-tab="worlds"]')?.click();
+  else document.querySelector('[data-tab="home"]')?.click();
+ });
+})();
 
 function showTab(tab){document.querySelectorAll(".section").forEach(x=>x.classList.toggle("active",x.id===tab));document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x.dataset.tab===tab));if(tab==="games")startGame()}
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>showTab(b.dataset.go));
