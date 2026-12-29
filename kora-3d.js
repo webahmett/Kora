@@ -6,8 +6,8 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   if (!host || host.dataset.kora3dReady) return;
   host.dataset.kora3dReady = "1";
   host.classList.add("kora-3d-city");
-  host.innerHTML = '<canvas id="koraCity3D" aria-label="Gezilebilir Kora City 3D dünyası"></canvas><div class="world3d-hud"><div class="world3d-title"><b>KORA CITY</b><span>● CANLI 3D DÜNYA</span></div><div class="world3d-location" id="world3dLocation">Merkez Meydanı</div><label class="world3d-character">HAZIR KARAKTER <select id="world3dCharacter" aria-label="Hazır karakter seç"><option value="0">Mavi Gezgin</option><option value="1">Pembe Kaykaycı</option><option value="2">Yeşil Kaşif</option><option value="3">Altın Sprinter</option></select></label><div class="world3d-help">WASD / ok tuşlarıyla yürü · Sürükleyerek kamerayı çevir · Noktalara dokun</div><div class="world3d-controls"><button data-world-control="forward">↑</button><div><button data-world-control="left">←</button><button data-world-control="back">↓</button><button data-world-control="right">→</button></div></div></div>';
-  const canvas = document.getElementById("koraCity3D");
+  host.innerHTML = '<canvas id="koraCity3D" aria-label="Gezilebilir Kora City 3D dünyası"></canvas><div class="world3d-hud"><div class="world3d-title"><b>KORA CITY</b><span>● CANLI 3D DÜNYA</span></div><div class="world3d-location" id="world3dLocation">Merkez Meydanı</div><button type="button" class="world3d-task-button" id="world3dTaskButton">📋 Şehir görevleri</button><label class="world3d-character">HAZIR KARAKTER <select id="world3dCharacter" aria-label="Hazır karakter seç"><option value="0">Mavi Gezgin</option><option value="1">Pembe Kaykaycı</option><option value="2">Yeşil Kaşif</option><option value="3">Altın Sprinter</option></select></label><div class="world3d-help">WASD / ok tuşlarıyla yürü · Sürükleyerek kamerayı çevir · Noktalara dokun</div><div class="world3d-controls"><button data-world-control="forward">↑</button><div><button data-world-control="left">←</button><button data-world-control="back">↓</button><button data-world-control="right">→</button></div></div></div><div id="missionWorldPanel" class="hidden"><div id="missionWorldMount"></div></div></div>';
+  const missionCenter=document.getElementById("missionCenter");\n  const missionMount=document.getElementById("missionWorldMount");\n  const missionPanel=document.getElementById("missionWorldPanel");\n  const taskButton=document.getElementById("world3dTaskButton");\n  if(missionCenter&&missionMount)missionMount.appendChild(missionCenter);\n  const toggleMissions=(force)=>{if(!missionPanel)return;const open=typeof force==="boolean"?force:missionPanel.classList.contains("hidden");missionPanel.classList.toggle("hidden",!open);taskButton?.classList.toggle("active",open)};\n  taskButton?.addEventListener("click",()=>toggleMissions());\n  const canvas = document.getElementById("koraCity3D");
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0xb7c9dc);
   scene.fog = new THREE.Fog(0xb7c9dc, 42, 150);
@@ -54,7 +54,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   building(-28,30,14,13,9,0xc5d8cf,"Keşif Bahçesi");
   building(29,30,14,13,13,0xd8c6c8,"Avatar Stüdyosu");
   building(-66,-4,16,18,20,0xc0ccd9,"Konut Bölgesi");
-  building(66,4,17,18,23,0xc6d1df,"İş Merkezi");
+  building(66,4,17,18,23,0xc6d1df,"Görev Merkezi");
   // Trees, street lamps, benches, water feature.
   for(let x=-82;x<=82;x+=14)for(let z=-82;z<=82;z+=28){
     if(Math.abs(x)<16||Math.abs(z)<16)continue;
@@ -114,7 +114,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
     {name:"Avatar Stüdyosu",x:29,z:30,tab:"profile",desc:"Avatarını düzenle"},
     {name:"Oyun Meydanı",x:0,z:-62,tab:"games",desc:"Üç oyundan birini seç"},
     {name:"Konut Bölgesi",x:-66,z:-4,tab:"life",desc:"Ev ve yaşam alanları"},
-    {name:"İş Merkezi",x:66,z:4,tab:"life",desc:"Meslek ve görevler"}
+    {name:"Görev Merkezi",x:66,z:4,tab:"life",desc:"Şehir görevlerini burada al",task:true}
   ];
   const markers=[];
   spots.forEach((s,i)=>{
@@ -125,7 +125,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   });
   const keys=new Set();let heading=0,camYaw=0,drag=false,lastX=0,lastY=0,camPitch=.22,walk=0;
   const ray=new THREE.Raycaster(),pointer=new THREE.Vector2();
-  function activateSpot(s){const el=document.getElementById("world3dLocation");if(el)el.textContent=s.name+" · "+s.desc;const btn=document.querySelector('[data-tab="'+s.tab+'"]');if(btn)btn.click()}
+  function activateSpot(s){const el=document.getElementById("world3dLocation");if(el)el.textContent=s.name+" · "+s.desc;if(s.task){toggleMissions(true);return}const btn=document.querySelector('[data-tab="'+s.tab+'"]');if(btn)btn.click()}
   canvas.addEventListener("pointerdown",e=>{drag=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});
   canvas.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;camYaw-=dx*.004;camPitch=THREE.MathUtils.clamp(camPitch+dy*.002,-.05,.7)});
   canvas.addEventListener("pointerup",e=>{if(!drag)return;drag=false;pointer.x=e.offsetX/canvas.clientWidth*2-1;pointer.y=-(e.offsetY/canvas.clientHeight)*2+1;ray.setFromCamera(pointer,camera);const found=ray.intersectObjects(markers,false)[0];if(found)activateSpot(found.object.userData.spot)});
