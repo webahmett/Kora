@@ -11,10 +11,10 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   scene.fog = new THREE.Fog(0xb9cbe0, 28, 125);
   const camera = new THREE.PerspectiveCamera(58, 1, 0.1, 220);
   camera.position.set(0, 4.6, 8.8);
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: "high-performance" });
   const clock = new THREE.Clock();
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.8));
-  renderer.shadowMap.enabled = true;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
+  renderer.shadowMap.enabled = false;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -23,7 +23,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   scene.add(new THREE.HemisphereLight(0xeaf3ff, 0x65758a, 2.1));
   const sun = new THREE.DirectionalLight(0xfff2dc, 2.5);
   sun.position.set(-8, 16, 10);
-  sun.castShadow = true;
+  sun.castShadow = false;
   sun.shadow.mapSize.set(1024, 1024);
   scene.add(sun);
 
@@ -257,8 +257,8 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
       }
     }
   }
-  function moveLeft(){lane=Math.max(-1,lane-1)}
-  function moveRight(){lane=Math.min(1,lane+1)}
+  function moveLeft(){const limit=activeMode==="kart"?4.5:1;lane=Math.max(-limit,lane-(activeMode==="kart"?1.8:1))}
+  function moveRight(){const limit=activeMode==="kart"?4.5:1;lane=Math.min(limit,lane+(activeMode==="kart"?1.8:1))}
   function jump(){if(activeMode==="rush"&&jumpY<.05)jumpV=8.8}
   function bindControls(){
     window.addEventListener("keydown",e=>{
@@ -280,7 +280,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   $("arcadeAgain").addEventListener("click",()=>{resetMode();startGame()});
   $("arcadeReset").addEventListener("click",()=>{resetMode()});
   $("arcadePause").addEventListener("click",()=>{if(activeMode==="memory")return;if(!running){if(paused){paused=false;running=true;$("arcadePause").textContent="Ⅱ Duraklat"}return}paused=true;running=false;$("arcadePause").textContent="▶ Devam"});
-  window.addEventListener("blur",()=>{if(running){running=false;paused=true;$("arcadePause").textContent="▶ Devam"}});
+  window.addEventListener("blur",()=>{keys.clear();if(running){running=false;paused=true;$("arcadePause").textContent="▶ Devam"}});
   function resize(){
     const w=canvas.clientWidth||640,h=canvas.clientHeight||400;
     renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
@@ -294,11 +294,9 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
       elapsed+=dt;setTime();
       if(activeMode==="kart"){
         const accelerating=keys.has("arrowup")||keys.has("w");
-        speed=THREE.MathUtils.damp(speed,accelerating?18:7,2.3,dt);
-        if(keys.has("arrowleft")||keys.has("a"))lane-=dt*1.15;
-        if(keys.has("arrowright")||keys.has("d"))lane+=dt*1.15;
+        speed=THREE.MathUtils.damp(speed,accelerating?18:7,4.8,dt);
         lane=THREE.MathUtils.clamp(lane,-4.5,4.5);
-        distance+=speed*dt;player.position.x=THREE.MathUtils.damp(player.position.x,lane,.12,dt);player.position.z=0;
+        distance+=speed*dt;player.position.x=THREE.MathUtils.damp(player.position.x,lane,9,dt);player.position.z=0;
         // Keep the kart on the moving straight track while scrolling scenery toward it.
         world.position.z=distance%180;
         if(kartModel)kartModel.rotation.z=THREE.MathUtils.damp(kartModel.rotation.z,-(lane-player.position.x)*.1,.2,dt);
@@ -307,7 +305,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
       }else{
         elapsed+=0;
         distance+=dt*13;
-        player.position.x=THREE.MathUtils.damp(player.position.x,lane*2.9,.18,dt);
+        player.position.x=THREE.MathUtils.damp(player.position.x,lane*2.9,9,dt);
         jumpV-=20*dt;jumpY=Math.max(0,jumpY+jumpV*dt);if(jumpY===0)jumpV=0;
         player.position.y=jumpY;
         if(avatarModel){const limbs=avatarModel.userData.limbs;limbs[0].rotation.x=Math.sin(elapsed*13)*.55;limbs[1].rotation.x=-Math.sin(elapsed*13)*.55;limbs[2].rotation.x=-Math.sin(elapsed*13)*.42;limbs[3].rotation.x=Math.sin(elapsed*13)*.42}
@@ -324,10 +322,10 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
         obstacles=obstacles.filter(o=>{if(o.position.z>12){world.remove(o);return false}return true});
         if(distance>115){finishRun(true)}
       }
-      camera.position.x=THREE.MathUtils.damp(camera.position.x,player.position.x*.48,.12,dt);
+      camera.position.x=THREE.MathUtils.damp(camera.position.x,player.position.x*.48,5.5,dt);
       camera.lookAt(player.position.x*.35,1.15,-5);
     }
-    renderer.render(scene,camera);
+    if($("games").classList.contains("active")) renderer.render(scene,camera);
   }
   chooseMode("kart");animate();
 })();
