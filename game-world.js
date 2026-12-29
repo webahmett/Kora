@@ -137,7 +137,55 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
     else{cylinder(.15,.65,1.25,mats.cone,0,.62,0,g);box(.9,.12,.18,mats.white,0,.6,.22,g)}
     g.position.set((Math.floor(Math.random()*3)-1)*2.9,0,z);world.add(g);obstacles.push(g);
   }
+  let gameFullscreenActive = false;
+  async function enterGameOrientation(){
+    const games=$("games");
+    if(!games || !games.classList.contains("active")) return;
+    document.documentElement.classList.add("kora-game-active");
+    // Fullscreen is required by many mobile browsers before they allow orientation locking.
+    try{
+      if(!document.fullscreenElement && games.requestFullscreen){
+        await games.requestFullscreen({navigationUI:"hide"});
+        gameFullscreenActive=!!document.fullscreenElement;
+      }
+    }catch(_){/* Some browsers only allow orientation lock in an installed app. */}
+    try{
+      if(screen.orientation && typeof screen.orientation.lock==="function"){
+        await screen.orientation.lock("landscape");
+      }
+    }catch(_){
+      // Unsupported browsers can still be used by turning the device sideways.
+    }
+  }
+  function leaveGameOrientation(){
+    document.documentElement.classList.remove("kora-game-active");
+    try{if(screen.orientation && typeof screen.orientation.unlock==="function")screen.orientation.unlock()}catch(_){}
+    if(document.fullscreenElement && document.exitFullscreen){
+      document.exitFullscreen().catch(()=>{});
+    }
+    gameFullscreenActive=false;
+  }
+  document.addEventListener("fullscreenchange",()=>{
+    if(gameFullscreenActive && !document.fullscreenElement){
+      gameFullscreenActive=false;
+      document.documentElement.classList.remove("kora-game-active");
+      try{screen.orientation?.unlock?.()}catch(_){}
+      if(running){running=false;paused=true;$("arcadePause").textContent="▶ Devam"}
+    }
+  });
+  const gamesSection=$("games");
+  if(gamesSection){
+    new MutationObserver(()=>{
+      if(!gamesSection.classList.contains("active"))leaveGameOrientation();
+    }).observe(gamesSection,{attributes:true,attributeFilter:["class"]});
+  }
+  $("arcadeExit")?.addEventListener("click",()=>{
+    leaveGameOrientation();
+    document.querySelector('[data-tab="home"]')?.click();
+  });
+
   function resetMode(){
+    leaveGameOrientation();
     running=false;paused=false;elapsed=0;setTime();setScore(0);speed=0;lane=0;jumpY=0;jumpV=0;distance=0;hits=0;lastSpawn=0;
     $("arcadeResult").classList.add("hidden");$("arcadeStart").classList.remove("hidden");$("arcadePause").textContent="Ⅱ Duraklat";
     $("memoryOverlay").classList.toggle("hidden",activeMode!=="memory");
@@ -171,6 +219,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
     resetMode();
   }
   function startGame(){
+    void enterGameOrientation();
     if(activeMode==="memory"){$("arcadeStart").classList.add("hidden");return}
     resetRunState();running=true;paused=false;$("arcadeStart").classList.add("hidden");$("arcadeResult").classList.add("hidden");$("arcadePause").textContent="Ⅱ Duraklat";
   }
