@@ -508,7 +508,7 @@ body[data-theme="dark"] #app .topbar{background:#1b2230f2}body[data-theme="dark"
   <div class="panel"><h3>Arkadaşlık istekleri</h3><div class="muted">Sana gönderilen istekler</div><div id="friendRequests" class="social-list">
    <div class="social-person request-person"><span class="chat-avatar">A</span><div><b>Arda</b><small>@arda.play · Yeni istek</small></div><button class="accept-action" data-request="accept">Kabul</button><button class="subtle-action" data-request="ignore">Yoksay</button></div>
    <div class="social-person request-person"><span class="chat-avatar avatar-green">S</span><div><b>Selin</b><small>@selin.art · Yeni istek</small></div><button class="accept-action" data-request="accept">Kabul</button><button class="subtle-action" data-request="ignore">Yoksay</button></div>
-  </div></div>
+  </div><hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><h3>Gönderdiğim istekler</h3><div id="sentRequests" class="social-list"></div></div>
  </div>
  <p class="prototype-note">Arkadaşlar ve istekler bu prototipte örnek veridir; gerçek kullanıcı araması ve çevrim içi eşitleme henüz bağlı değildir.</p>
 </section>
@@ -878,20 +878,89 @@ $("#closeCall").onclick=closeCall;$("#endCall").onclick=closeCall;$("#muteCall")
 const themeButton=document.createElement("button");themeButton.className="ghost theme-toggle";themeButton.id="themeToggle";themeButton.textContent="☾";themeButton.title="Temayı değiştir";$(".userchip").insertBefore(themeButton,$("#logout"));themeButton.onclick=()=>{const dark=document.body.dataset.theme!=="dark";document.body.dataset.theme=dark?"dark":"light";themeButton.textContent=dark?"☀":"☾"};
 
 
-/* Kora friends, notifications and privacy interaction prototype */
-const friendNames=["Ece","Mert","Deniz"];
-function refreshFriendCount(){const el=$("#friendCount");if(el)el.textContent=$("#friendList").querySelectorAll(".social-person").length+" arkadaş"}
-$("#friendAddForm").addEventListener("submit",e=>{e.preventDefault();const input=$("#friendUsername"),name=input.value.trim().replace(/^@/,"");if(!name)return;const row=document.createElement("div");row.className="social-person";const avatar=document.createElement("span");avatar.className="chat-avatar";avatar.textContent=name.slice(0,1).toLocaleUpperCase("tr-TR");const info=document.createElement("div");const title=document.createElement("b");title.textContent=name;const meta=document.createElement("small");meta.textContent="@"+name.toLocaleLowerCase("tr-TR")+" · İstek gönderildi";info.append(title,meta);const state=document.createElement("span");state.className="read-label";state.textContent="Bekliyor";row.append(avatar,info,state);$("#friendList").prepend(row);input.value="";refreshFriendCount();alert("Arkadaşlık isteği prototipte oluşturuldu. Gerçek gönderim henüz bağlı değil.")});
-$("#friendRequests").addEventListener("click",e=>{const btn=e.target.closest("[data-request]");if(!btn)return;const row=btn.closest(".social-person");if(btn.dataset.request==="accept"){const name=row.querySelector("b").textContent;const newRow=document.createElement("div");newRow.className="social-person";const av=document.createElement("span");av.className="chat-avatar";av.textContent=name.slice(0,1);const info=document.createElement("div");const title=document.createElement("b");title.textContent=name;const meta=document.createElement("small");meta.textContent="@"+name.toLocaleLowerCase("tr-TR")+" · Arkadaşın";info.append(title,meta);const label=document.createElement("span");label.className="read-label";label.textContent="Arkadaş";newRow.append(av,info,label);$("#friendList").prepend(newRow);refreshFriendCount()}row.remove()});
-$("#friendList").addEventListener("click",e=>{const btn=e.target.closest("[data-friend-action]");if(!btn)return;showTab("chat");const key=btn.dataset.friend.toLocaleLowerCase("tr-TR");const known={ece:"ece",mert:"mert",deniz:"deniz"};if(known[key])renderConversation(known[key]);else alert("Bu kişi için gerçek sohbet henüz mevcut değil.")});
-function refreshNotifications(){const unread=$("#notificationList").querySelectorAll('[data-unread="true"]').length;$("#unreadLabel").textContent=unread+" okunmamış";$("#notificationCount").textContent=unread;$("#notificationCount").classList.toggle("hidden",unread===0)}
-$("#notificationList").addEventListener("click",e=>{const btn=e.target.closest("[data-notification-read]");if(!btn)return;const item=btn.closest(".notification-item");item.dataset.unread="false";item.classList.remove("unread");btn.replaceWith(Object.assign(document.createElement("span"),{className:"read-label",textContent:"Okundu"}));refreshNotifications()});
-$("#markAllRead").onclick=()=>{$("#notificationList").querySelectorAll(".notification-item").forEach(item=>{item.dataset.unread="false";item.classList.remove("unread");const btn=item.querySelector("[data-notification-read]");if(btn)btn.replaceWith(Object.assign(document.createElement("span"),{className:"read-label",textContent:"Okundu"}))});refreshNotifications()};
-refreshFriendCount();refreshNotifications();
 
-// Profile visibility and safety controls (local preview only)
-["profileVisible","onlineVisible","allowRequests"].forEach(id=>$("#"+id).addEventListener("change",()=>{$("#privacyFeedback").textContent="Ayar güncellendi. Bu tercih henüz sunucuya kaydedilmiyor."}));
-$("#blockedUsersBtn").onclick=()=>alert("Engellenen kullanıcılar listesi ve engelleme işlemi, gerçek hesap altyapısı bağlandığında etkinleşecek.");
+/* Kora Social local prototype v2 — device-local, not a live network service. */
+(()=>{
+ "use strict";
+ const KEY="kora.social.local.v2";
+ const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(_){return {}}};
+ let data=read();
+ data.sent=Array.isArray(data.sent)?data.sent:[];
+ data.notifications=Array.isArray(data.notifications)?data.notifications:[
+  {id:"welcome-friend",icon:"👥",title:"Kora sosyal alanına hoş geldin.",detail:"Kora · başlangıç",unread:true},
+  {id:"welcome-chat",icon:"💬",title:"Sohbetlerini buradan yönetebilirsin.",detail:"Sohbet · başlangıç",unread:true}
+ ];
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(data))}catch(_){const note=document.querySelector(".prototype-note");if(note)note.textContent="Cihaz depolaması kullanılamıyor; bazı sosyal değişiklikler saklanamayabilir."}};
+ const $=id=>document.getElementById(id);
+ const escapeText=value=>String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ function refreshFriendCount(){const el=$("friendCount");if(el)el.textContent=$("friendList").querySelectorAll(".social-person").length+" arkadaş"}
+ function renderSent(){
+  let host=$("sentRequests");
+  if(!host)return;
+  host.replaceChildren();
+  if(!data.sent.length){const p=document.createElement("p");p.className="muted";p.textContent="Gönderilmiş bekleyen isteğin yok.";host.append(p);return}
+  data.sent.forEach((entry,index)=>{const row=document.createElement("div");row.className="social-person";const av=document.createElement("span");av.className="chat-avatar";av.textContent=entry.name.slice(0,1).toLocaleUpperCase("tr-TR");const info=document.createElement("div");const b=document.createElement("b");b.textContent=entry.name;const small=document.createElement("small");small.textContent="@"+entry.name.toLocaleLowerCase("tr-TR")+" · Bu cihazda oluşturuldu";info.append(b,small);const cancel=document.createElement("button");cancel.className="subtle-action";cancel.textContent="İptal";cancel.addEventListener("click",()=>{data.sent.splice(index,1);save();renderSent()});row.append(av,info,cancel);host.append(row)});
+ }
+ function renderNotifications(){
+  const host=$("notificationList");if(!host)return;host.replaceChildren();
+  data.notifications.forEach(item=>{const row=document.createElement("article");row.className="notification-item"+(item.unread?" unread":"");row.dataset.unread=item.unread?"true":"false";const icon=document.createElement("span");icon.className="notification-icon";icon.textContent=item.icon||"•";const body=document.createElement("div");const title=document.createElement("b");title.textContent=item.title;const detail=document.createElement("small");detail.textContent=item.detail;body.append(title,detail);row.append(icon,body);if(item.unread){const btn=document.createElement("button");btn.className="subtle-action";btn.textContent="Okundu";btn.addEventListener("click",()=>{item.unread=false;save();renderNotifications()});row.append(btn)}else{const read=document.createElement("span");read.className="read-label";read.textContent="Okundu";row.append(read)}host.append(row)});
+  const count=data.notifications.filter(x=>x.unread).length;
+  if($("unreadLabel"))$("unreadLabel").textContent=count+" okunmamış";
+  if($("notificationCount")){$("notificationCount").textContent=count;$("notificationCount").classList.toggle("hidden",count===0)}
+ }
+ function notify(icon,title,detail){data.notifications.unshift({id:"n-"+Date.now()+"-"+Math.random().toString(36).slice(2,6),icon,title,detail,unread:true});data.notifications=data.notifications.slice(0,50);save();renderNotifications()}
+ const addForm=$("friendAddForm");
+ if(addForm)addForm.addEventListener("submit",e=>{
+  e.preventDefault();const input=$("friendUsername");const raw=input.value.trim().replace(/^@/,"");const name=raw.replace(/[^\p{L}\p{N}_.-]/gu,"").slice(0,24);
+  if(name.length<2){input.setCustomValidity("En az 2 karakter gir.");input.reportValidity();input.setCustomValidity("");return}
+  const exists=[...$("friendList").querySelectorAll(".social-person b")].some(x=>x.textContent.toLocaleLowerCase("tr-TR")===name.toLocaleLowerCase("tr-TR"))||data.sent.some(x=>x.name.toLocaleLowerCase("tr-TR")===name.toLocaleLowerCase("tr-TR"));
+  if(exists){alert("Bu isim zaten arkadaş listende veya bekleyen isteklerinde.");return}
+  data.sent.unshift({name,createdAt:Date.now()});input.value="";save();renderSent();notify("👥","@"+name+" için arkadaşlık isteği taslağı oluşturuldu.","Yerel prototip · şimdi");
+  alert("İstek bu cihazda kaydedildi. Gerçek kullanıcıya gönderilmedi; bunun için hesap ve sunucu bağlantısı gerekiyor.");
+ });
+ const requests=$("friendRequests");
+ if(requests)requests.addEventListener("click",e=>{
+  const btn=e.target.closest("[data-request]");if(!btn)return;const row=btn.closest(".social-person");if(!row)return;
+  const name=row.querySelector("b")?.textContent||"Kullanıcı";
+  if(btn.dataset.request==="accept"){
+   const item=document.createElement("div");item.className="social-person";const av=document.createElement("span");av.className="chat-avatar";av.textContent=name.slice(0,1);const info=document.createElement("div");const b=document.createElement("b");b.textContent=name;const sm=document.createElement("small");sm.textContent="Yerel örnek arkadaş";info.append(b,sm);const label=document.createElement("span");label.className="read-label";label.textContent="Arkadaş";item.append(av,info,label);$("friendList").prepend(item);notify("👥",name+" arkadaş listene eklendi.","Arkadaşlık · şimdi");
+  }else{notify("👥",name+" isteği yoksayıldı.","Arkadaşlık · şimdi")}
+  row.remove();refreshFriendCount();
+ });
+ if($("friendList"))$("friendList").addEventListener("click",e=>{
+  const btn=e.target.closest("[data-friend-action]");if(!btn)return;const name=btn.dataset.friend||"";
+  const known={ece:"ece",mert:"mert",deniz:"deniz"};
+  if(known[name.toLocaleLowerCase("tr-TR")]){showTab("chat");renderConversation(known[name.toLocaleLowerCase("tr-TR")])}
+  else alert("Bu kişi için sohbet hesabı henüz oluşturulmadı.");
+ });
+ if($("markAllRead"))$("markAllRead").addEventListener("click",()=>{data.notifications.forEach(n=>n.unread=false);save();renderNotifications()});
+ const search=$("chatSearch");
+ if(search)search.addEventListener("input",()=>{const q=search.value.toLocaleLowerCase("tr-TR");document.querySelectorAll("#chatList .chat-person").forEach(row=>row.classList.toggle("hidden",!row.textContent.toLocaleLowerCase("tr-TR").includes(q)))});
+ document.querySelectorAll(".chat-filters [data-filter]").forEach(btn=>btn.addEventListener("click",()=>{
+  document.querySelectorAll(".chat-filters [data-filter]").forEach(x=>x.classList.toggle("active",x===btn));
+  document.querySelectorAll("#chatList .chat-person").forEach(row=>{const filter=btn.dataset.filter;row.classList.toggle("hidden",filter==="groups"&&row.dataset.kind!=="group")});
+ }));
+ const oldAppend=window.appendBubble;
+ // Persist chat history in the current browser profile; it is not shared with other accounts.
+ if(typeof appendBubble==="function"&&!appendBubble.__koraPersisted){
+  const original=appendBubble;
+  appendBubble=function(direction,text,time,shouldSave=true){
+   original(direction,text,time,shouldSave);
+   if(shouldSave&&typeof demoChats!=="undefined"){try{const all={};Object.keys(demoChats).forEach(key=>all[key]=demoChats[key].messages);localStorage.setItem("kora.chat.history.v1",JSON.stringify(all))}catch(_){}}
+  };
+  appendBubble.__koraPersisted=true;
+ }
+ try{
+  const history=JSON.parse(localStorage.getItem("kora.chat.history.v1")||"{}");
+  if(typeof demoChats!=="undefined")Object.keys(history).forEach(key=>{if(demoChats[key]&&Array.isArray(history[key]))demoChats[key].messages=history[key].filter(m=>Array.isArray(m)&&m.length>=3).slice(-300)});
+ }catch(_){}
+ const note=document.querySelector("#friends .prototype-note");
+ if(note)note.textContent="Arkadaşlar, istekler ve bildirimler bu cihazda saklanan prototip verileridir. Gerçek kullanıcı araması ve eşitleme için sunucu bağlantısı gerekir.";
+ const chatNote=document.querySelector(".chat-demo-note");
+ if(chatNote)chatNote.textContent="Mesaj geçmişi bu tarayıcıda saklanır. Diğer kullanıcılarla gerçek mesajlaşma henüz bağlı değildir.";
+ renderSent();renderNotifications();refreshFriendCount();save();
+})();
+
 </script>
 
 <script>
