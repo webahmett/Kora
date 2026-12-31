@@ -2131,6 +2131,7 @@ body.kora-new-year #koraHolidayTree{display:block}
  $("closeCall")?.addEventListener("click",()=>end(true));
  $("muteCall")?.addEventListener("click",()=>{if(!localStream)return;const track=localStream.getAudioTracks()[0];if(track){track.enabled=!track.enabled;$("muteCall").dataset.muted=String(!track.enabled);$("muteCall").querySelector("small").textContent=track.enabled?"Mikrofon":"Sessiz"}});
  $("cameraCall")?.addEventListener("click",()=>{if(!localStream)return;const track=localStream.getVideoTracks()[0];if(track){track.enabled=!track.enabled;$("cameraCall").dataset.off=String(!track.enabled);$("cameraCall").querySelector("small").textContent=track.enabled?"Kamera":"Kamera kapalı"}});
+ $("voiceCallBtn").disabled=false;$("videoCallBtn").disabled=false;
  $("incomingCallBtn")?.classList.add("hidden");
 })();
 </script>
