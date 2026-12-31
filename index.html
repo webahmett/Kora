@@ -382,7 +382,7 @@ body.drawer-open .app-drawer{transform:translateX(0)}
    <p class="auth-feedback" id="authFeedback" role="status" aria-live="polite"></p>
    <button class="primary auth-submit" id="submitAuth">Giriş yap <span aria-hidden="true">↗</span></button>
    <div class="switch"><span id="switchText">Henüz Kora hesabın yok mu?</span> <button type="button" id="switchMode">Hesap oluştur</button></div>
-   <p class="fine">Bu bir arayüz prototipidir. Gerçek hesap ve şifre sıfırlama altyapısı henüz bağlı değildir. Gerçek şifreni kullanma.</p>
+   <p class="fine">Kora hesabın Supabase ile korunur. Şifreni kimseyle paylaşma.</p>
   </form></div>
  </div>
 </section>
@@ -729,32 +729,51 @@ body.drawer-open .app-drawer{transform:translateX(0)}
  </div>
 </div>
 </section>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+const KORA_SUPABASE_URL="https://kgaarlcoiwijlcjbxmzi.supabase.co";
+const KORA_SUPABASE_KEY="sb_publishable_8ojbvUxUZTXbU7MKl3N6ow_yrhIa7gO";
+const koraSupabase=window.supabase.createClient(KORA_SUPABASE_URL,KORA_SUPABASE_KEY);
 const $=s=>document.querySelector(s);
-const KORA_SESSION_KEY="kora.session.v1";
 let signup=false,user={name:"Misafir",email:"",avatar:"🧑🏻‍🚀",storyIdentity:"avatar",profilePhoto:""};
-function saveKoraSession(){
+function saveKoraSession(){/* Supabase Auth securely persists the real session. */}
+async function clearKoraSession(){await koraSupabase.auth.signOut();}
+async function restoreKoraSession(){
  try{
-  const safeUser={name:String(user.name||"Misafir"),email:String(user.email||""),avatar:String(user.avatar||"🧑🏻‍🚀"),storyIdentity:user.storyIdentity==="photo"?"photo":"avatar",profilePhoto:typeof user.profilePhoto==="string"?user.profilePhoto:""};
-  localStorage.setItem(KORA_SESSION_KEY,JSON.stringify({version:1,signedIn:true,user:safeUser,savedAt:Date.now()}));
- }catch(_){console.warn("Kora oturumu bu cihazda saklanamadı.")}
-}
-function clearKoraSession(){try{localStorage.removeItem(KORA_SESSION_KEY)}catch(_){}}
-function restoreKoraSession(){
- try{
-  const saved=JSON.parse(localStorage.getItem(KORA_SESSION_KEY)||"null");
-  if(!saved||saved.version!==1||saved.signedIn!==true||!saved.user||!saved.user.email)return false;
-  user={...user,...saved.user};
-  enterApp();
-  return true;
- }catch(_){clearKoraSession();return false}
+  const {data:{session},error}=await koraSupabase.auth.getSession();
+  if(error) throw error;
+  if(!session) return false;
+  const meta=session.user.user_metadata||{};
+  user={...user,email:session.user.email||"",name:meta.display_name||meta.username||(session.user.email||"").split("@")[0]};
+  enterApp();return true;
+ }catch(err){console.error("Kora oturumu alınamadı:",err);return false}
 }
 const authForm=$("#authForm");
 $("#switchMode").onclick=()=>{signup=!signup;$("#authKicker").textContent=signup?"KORA'YA KATIL":"YENİDEN MERHABA";$("#authTitle").textContent=signup?"Hesabını oluştur.":"Hoş geldin.";$("#authSub").textContent=signup?"E-posta ve kullanıcı adınla Kora'ya katıl.":"Hesabına giriş yap ve kaldığın yerden devam et.";$("#usernameField").classList.toggle("hidden",!signup);$("#username").required=signup;$("#username").autocomplete=signup?"username":"off";$("#password").autocomplete=signup?"new-password":"current-password";$("#submitAuth").innerHTML=signup?'Hesap oluştur <span aria-hidden="true">↗</span>':'Giriş yap <span aria-hidden="true">↗</span>';$("#switchText").textContent=signup?"Zaten Kora hesabın var mı?":"Henüz Kora hesabın yok mu?";$("#switchMode").textContent=signup?"Giriş yap":"Hesap oluştur";$("#authFeedback").textContent=""};
 
 $("#passwordToggle").onclick=()=>{const p=$("#password"),show=p.type==="password";p.type=show?"text":"password";$("#passwordToggle").textContent=show?"Gizle":"Göster";$("#passwordToggle").setAttribute("aria-label",show?"Şifreyi gizle":"Şifreyi göster")};
-$("#forgotPassword").onclick=()=>{$("#authFeedback").textContent="Şifre sıfırlama, gerçek hesap altyapısı bağlandığında etkinleşecek."};
-authForm.onsubmit=e=>{e.preventDefault();const email=$("#email").value.trim(),pass=$("#password").value;if(!email||pass.length<6){$("#authFeedback").textContent="Lütfen geçerli e-posta ve en az 6 karakterli demo şifre gir.";return}const isNew=signup;user.email=email;user.name=isNew?($("#username").value.trim()||email.split("@")[0]):(email.split("@")[0]||"Misafir");if(isNew){startOnboarding()}else{enterApp()}};
+$("#forgotPassword").onclick=async()=>{const email=$("#email").value.trim();if(!email){$("#authFeedback").textContent="Önce e-posta adresini yaz.";return}const {error}=await koraSupabase.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname});$("#authFeedback").textContent=error?(error.message||"Sıfırlama e-postası gönderilemedi."):"Şifre sıfırlama bağlantısı için e-postanı kontrol et.";};
+authForm.onsubmit=async e=>{
+ e.preventDefault();const email=$("#email").value.trim(),pass=$("#password").value,username=$("#username").value.trim().toLowerCase();
+ const feedback=$("#authFeedback"),submit=$("#submitAuth");
+ if(!email||pass.length<8){feedback.textContent="Geçerli e-posta ve en az 8 karakterli şifre gir.";return}
+ if(signup&&!/^[a-z0-9_]{3,24}$/.test(username)){feedback.textContent="Kullanıcı adı 3-24 karakter olmalı; küçük harf, rakam ve alt çizgi kullan.";return}
+ submit.disabled=true;feedback.textContent="Güvenli bağlantı kuruluyor…";
+ try{
+  if(signup){
+   const {data,error}=await koraSupabase.auth.signUp({email,password:pass,options:{data:{username,display_name:username},emailRedirectTo:window.location.origin+window.location.pathname}});
+   if(error)throw error;user.email=email;user.name=username;
+   if(data.session){feedback.textContent="Hesabın oluşturuldu.";startOnboarding()}
+   else feedback.textContent="Kayıt isteğin alındı. E-postana gelen doğrulama bağlantısını aç; ardından giriş yap.";
+  }else{
+   const {data,error}=await koraSupabase.auth.signInWithPassword({email,password:pass});
+   if(error)throw error;const meta=data.user.user_metadata||{};
+   user.email=data.user.email||email;user.name=meta.display_name||meta.username||email.split("@")[0];enterApp();
+  }
+ }catch(err){const msg=String(err.message||"").toLowerCase();
+  feedback.textContent=msg.includes("invalid login")?"E-posta veya şifre hatalı.":msg.includes("already registered")?"Bu e-posta ile zaten hesap var. Giriş yapmayı dene.":msg.includes("duplicate")||msg.includes("unique")?"Bu kullanıcı adı alınmış. Başka bir ad dene.":(err.message||"İşlem tamamlanamadı. Bilgilerini kontrol edip tekrar dene.");
+ }finally{submit.disabled=false}
+};
 function enterApp(){saveKoraSession();$("#auth").classList.add("hidden");$("#onboarding").classList.add("hidden");$("#productTour").classList.add("hidden");$("#app").classList.remove("hidden");$("#topName").textContent=user.name;$("#hello").textContent="Merhaba, "+user.name+"." ;$("#homeHello").textContent="Merhaba, "+user.name+".";$("#profileName").textContent=user.name;$("#profileEmail").textContent=user.email;syncAvatar();showTab("home");window.KoraRewards?.onLogin()}
 let onboardingStep=0;const selectedInterests=new Set(["Sohbet","Sanal dünyalar"]);
 function startOnboarding(){$("#auth").classList.add("hidden");$("#app").classList.add("hidden");$("#productTour").classList.add("hidden");$("#onboarding").classList.remove("hidden");$("#onboardName").value=user.name;onboardingStep=0;renderOnboarding()}
@@ -1289,7 +1308,7 @@ const themeButton=document.createElement("button");themeButton.className="ghost 
   window.addEventListener("pagehide",save);
   window.addEventListener("beforeunload",save);
 })();
-if(!restoreKoraSession()){/* İlk giriş veya çıkış yapılmış: giriş ekranını göster. */}
+restoreKoraSession();
 </script>
 <script>
 /* Progressive Web App: installable shell and offline revisit support. */
