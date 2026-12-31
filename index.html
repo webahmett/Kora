@@ -1969,3 +1969,64 @@ body.kora-new-year #koraHolidayTree{display:block}
  session().then(()=>loadFriends()).catch(()=>{});
 })();
 </script>
+
+
+<!-- KORA_PERSISTENT_STORY_INTERACTIONS -->
+<script>
+(()=> {
+ const sup=window.koraSupabase;if(!sup)return;
+ const $=id=>document.getElementById(id);
+ const getSession=async()=>{const {data:{session},error}=await sup.auth.getSession();if(error)throw error;if(!session)throw new Error("Oturum bulunamadı.");return session};
+ const say=(id,value)=>{const el=$(id);if(el)el.textContent=value};
+ const safe=(tag,cls,content)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(content!==undefined)el.textContent=content;return el};
+ async function recordView(item){
+  if(!item?.id||item.own)return;
+  try{const {user}=await getSession();const {error}=await sup.from("kora_story_views").insert({story_id:item.id,viewer_id:user.id});if(error&&error.code!=="23505")console.warn("Hikâye görüntülemesi kaydedilemedi:",error.message)}
+  catch(err){console.warn("Hikâye görüntülemesi:",err.message)}
+ }
+ document.addEventListener("click",e=>{
+  const card=e.target.closest("#storyStrip [data-story]");if(!card)return;
+  const idx=Number(card.dataset.story);
+  setTimeout(()=>{const item=window.storyItems?.[idx];if(item)recordView(item)},0);
+ },true);
+ document.addEventListener("click",async e=>{
+  const btn=e.target.closest("#storyViewer [data-reaction]");if(!btn)return;
+  e.preventDefault();e.stopImmediatePropagation();
+  const items=window.storyItems||[];
+  const item=items[window.storyIndex||0];
+  if(!item||item.own){say("storyReactionFeedback","Kendi hikâyene tepki gönderemezsin.");return}
+  try{
+   const {user}=await getSession();
+   const {error}=await sup.from("kora_story_reactions").upsert({story_id:item.id,user_id:user.id,reaction:btn.dataset.reaction,created_at:new Date().toISOString()},{onConflict:"story_id,user_id"});
+   if(error)throw error;
+   say("storyReactionFeedback","Tepkin kaydedildi: "+btn.dataset.reaction);
+  }catch(err){say("storyReactionFeedback","Tepki gönderilemedi: "+err.message)}
+ },true);
+ document.addEventListener("click",async e=>{
+  const btn=e.target.closest("#storyViewersButton");if(!btn)return;
+  e.preventDefault();e.stopImmediatePropagation();
+  const item=(window.storyItems||[])[window.storyIndex||0];if(!item?.own||!item.id)return;
+  const list=$("viewersList"),modal=$("storyViewers");if(!list||!modal)return;
+  list.replaceChildren();say("viewersSummary","Görüntüleyenler yükleniyor…");modal.classList.remove("hidden");document.body.style.overflow="hidden";
+  try{
+   const {data:views,error}=await sup.from("kora_story_views").select("viewer_id,viewed_at").eq("story_id",item.id).order("viewed_at",{ascending:false}).limit(200);
+   if(error)throw error;
+   const ids=[...new Set((views||[]).map(v=>v.viewer_id))];
+   let profiles=[];
+   if(ids.length){const result=await sup.from("profiles").select("user_id,username,display_name,avatar_url").in("user_id",ids);if(result.error)throw result.error;profiles=result.data||[]}
+   const map=new Map(profiles.map(p=>[p.user_id,p]));
+   say("viewersSummary",(views||[]).length+" görüntüleme · "+(item.name||"Hikâyen"));
+   if(!views?.length)list.append(safe("p","profile-empty","Henüz görüntüleyen yok."));
+   (views||[]).forEach(v=>{
+    const p=map.get(v.viewer_id)||{};
+    const row=safe("div","social-person");
+    const avatar=safe("span","chat-avatar",(p.display_name||p.username||"K").slice(0,1).toUpperCase());
+    if(p.avatar_url){const img=safe("img");img.src=p.avatar_url;img.alt="";avatar.replaceChildren(img)}
+    const info=safe("div");info.append(safe("b","",p.display_name||p.username||"Kora kullanıcısı"),safe("small","", "@"+(p.username||"kullanici")));
+    row.append(avatar,info,safe("small","",new Date(v.viewed_at).toLocaleString("tr-TR")));list.append(row);
+   });
+  }catch(err){say("viewersSummary","Görüntüleyenler yüklenemedi: "+err.message)}
+ },true);
+ $("viewersClose")?.addEventListener("click",()=>{$("storyViewers")?.classList.add("hidden");if($("storyViewer")?.classList.contains("hidden"))document.body.style.overflow=""});
+})();
+</script>
