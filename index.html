@@ -1987,13 +1987,13 @@ body.kora-new-year #koraHolidayTree{display:block}
  document.addEventListener("click",e=>{
   const card=e.target.closest("#storyStrip [data-story]");if(!card)return;
   const idx=Number(card.dataset.story);
-  setTimeout(()=>{const item=window.storyItems?.[idx];if(item)recordView(item)},0);
+  setTimeout(()=>{const item=(typeof storyItems!=="undefined"?storyItems:[])[idx];if(item)recordView(item)},0);
  },true);
  document.addEventListener("click",async e=>{
   const btn=e.target.closest("#storyViewer [data-reaction]");if(!btn)return;
   e.preventDefault();e.stopImmediatePropagation();
-  const items=window.storyItems||[];
-  const item=items[window.storyIndex||0];
+  const items=typeof storyItems!=="undefined"?storyItems:[];
+  const item=items[typeof storyIndex!=="undefined"?storyIndex:0];
   if(!item||item.own){say("storyReactionFeedback","Kendi hikâyene tepki gönderemezsin.");return}
   try{
    const {user}=await getSession();
@@ -2005,7 +2005,7 @@ body.kora-new-year #koraHolidayTree{display:block}
  document.addEventListener("click",async e=>{
   const btn=e.target.closest("#storyViewersButton");if(!btn)return;
   e.preventDefault();e.stopImmediatePropagation();
-  const item=(window.storyItems||[])[window.storyIndex||0];if(!item?.own||!item.id)return;
+  const item=(typeof storyItems!=="undefined"?storyItems:[])[typeof storyIndex!=="undefined"?storyIndex:0];if(!item?.own||!item.id)return;
   const list=$("viewersList"),modal=$("storyViewers");if(!list||!modal)return;
   list.replaceChildren();say("viewersSummary","Görüntüleyenler yükleniyor…");modal.classList.remove("hidden");document.body.style.overflow="hidden";
   try{
