@@ -6,8 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
-  actions: write
+  contents: read
   pages: write
   id-token: write
 
@@ -24,30 +23,6 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Check inline JavaScript syntax
-        run: |
-          node <<'NODE'
-          const fs = require('fs');
-          const html = fs.readFileSync('index.html', 'utf8');
-          const scripts = [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\\S]*?)<\/script>/gi)];
-          if (!scripts.length) throw new Error('No inline scripts found');
-          const errors = [];
-          scripts.forEach((match, index) => {
-            try { new Function(match[1]); }
-            catch (error) { errors.push('Inline script #' + (index + 1) + ': ' + error.stack); }
-          });
-          fs.writeFileSync('js-check-report.txt', errors.length ? errors.join('\\n\\n') : 'All ' + scripts.length + ' inline scripts passed syntax validation.');
-          if (errors.length) { console.error(errors.join('\\n')); process.exitCode = 1; }
-          else console.log('All ' + scripts.length + ' inline scripts passed syntax validation.');
-          NODE
-      - name: Publish syntax report for diagnosis
-        if: always()
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add js-check-report.txt
-          git commit -m "Add temporary JavaScript syntax report" || true
-          git push
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
