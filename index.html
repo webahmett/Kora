@@ -1,10 +1,11 @@
 <!doctype html>
-<html lang="tr">
+<html lang="tr" class="kora-auth-checking">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f7f8fa"><meta name="description" content="Kora — Aynı ekranda iki farklı dünya.">
 <title>Kora — Aynı ekranda iki farklı dünya.</title>
 <style>
+html.kora-auth-checking #auth{visibility:hidden}
 :root{--bg:#f7f8fa;--paper:#fff;--ink:#181a1f;--muted:#68707a;--line:#e9ebef;--blue:#1b2a4a;--blue2:#344d7c;--soft:#eef2f8;--shadow:0 18px 55px #17233b12}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
 #auth{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;padding:24px;gap:24px;max-width:1440px;margin:auto}
@@ -146,22 +147,7 @@ body[data-theme="dark"] #app .topbar{background:#1b2230f2}body[data-theme="dark"
 .viewer-reaction{font-size:19px}
 @media(max-width:560px){.story-composer,.story-viewers-card{padding:18px;border-radius:20px}.story-viewers-modal,.story-composer-modal{padding:12px}}
 
-/* Avatar sticker creator */
-.avatar-studio{margin-top:22px;padding:20px;border-radius:20px;background:linear-gradient(145deg,#fff,#f6f8fc);border:1px solid var(--line)}
-.avatar-studio-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
-.avatar-studio-heading h3{margin:5px 0;font-size:20px;letter-spacing:-.03em}
-.avatar-studio-heading p{margin:0;max-width:420px}
-.avatar-studio-preview{position:relative;flex:none;width:84px;height:84px;border-radius:24px;background:linear-gradient(145deg,#eaf0fa,#d4deee);display:grid;place-items:center;font-size:42px;box-shadow:inset 0 0 0 1px #fff}
-.avatar-studio-preview span{position:absolute;right:-5px;bottom:-5px;width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:20px;box-shadow:0 4px 15px #17233b18}
-.sticker-mood-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.sticker-mood{border:1px solid var(--line);border-radius:15px;background:#fff;padding:12px 8px;display:grid;justify-items:center;gap:5px;color:var(--ink);transition:.18s}
-.sticker-mood>span{font-size:30px}.sticker-mood b{font-size:12px}.sticker-mood small{font-size:19px}
-.sticker-mood.selected{border-color:#8398bc;background:#f0f4fa;box-shadow:0 0 0 2px #8398bc22;transform:translateY(-2px)}
-.sticker-studio-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
-.sticker-studio-actions button{flex:1;min-width:140px}
-@media(max-width:560px){.avatar-studio{padding:15px}.sticker-mood-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.avatar-studio-heading{align-items:flex-start}.avatar-studio-preview{width:66px;height:66px;font-size:34px;border-radius:20px}}
-
-/* Kora animated dimensional avatar stickers */
+/* Avatar customization removed; profile identity uses an optional photo. */
 .sticker-figure{width:100%;height:100%;display:grid;place-items:center;position:relative;isolation:isolate}
 .sticker-figure svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 8px 9px #17233b20)}
 .sticker-figure .character-core{transform-origin:50% 56%;animation:avatarFloat 2.8s ease-in-out infinite}
@@ -416,14 +402,14 @@ body.drawer-open .app-drawer{transform:translateX(0)}
   </div>
   <div class="onboard-step" data-step="2">
    <div class="onboard-avatar-stage"><div class="avatar-halo"></div><div class="avatar-preview" id="onboardAvatarPreview">🧑🏻‍🚀</div></div><span class="auth-kicker">AVATAR STÜDYOSU</span><h1>İlk görünümünü<br><em>seç.</em></h1><p>Bu karakter Kora'da seni temsil edecek. Ayrıntılı 3D düzenleyici daha sonra açılabilecek.</p>
-   <div class="onboard-avatar-options" id="onboardAvatarOptions"><button type="button" class="selected">🧑🏻‍🚀</button><button type="button">🧑🏽‍🎨</button><button type="button">🧑🏼‍💻</button><button type="button">🧑🏾‍🎤</button><button type="button">🧑🏻‍🌾</button></div>
+   <p class="muted">Profil fotoğrafını hesabını oluşturduktan sonra profilinden ekleyebilirsin. Fotoğraf eklemek isteğe bağlıdır.</p>
   </div>
   <div class="onboard-step" data-step="3">
    <div class="onboard-icon">✦</div><span class="auth-kicker">İLGİ ALANLARIN</span><h1>Kora'da neleri<br><em>seversin?</em></h1><p>İlgi alanlarını seç. Bunlar başlangıç deneyimini şekillendirmek için kullanılacak.</p>
-   <div class="interest-grid"><button type="button" class="interest-card selected" data-interest="Sohbet">💬<b>Sohbet</b></button><button type="button" class="interest-card" data-interest="Oyunlar">🎮<b>Oyunlar</b></button><button type="button" class="interest-card selected" data-interest="Sanal dünyalar">🌍<b>Sanal dünyalar</b></button><button type="button" class="interest-card" data-interest="Arkadaşlar">👥<b>Arkadaşlar</b></button><button type="button" class="interest-card" data-interest="Avatar tasarımı">🎨<b>Avatar tasarımı</b></button><button type="button" class="interest-card" data-interest="Keşif">🧭<b>Keşif</b></button></div>
+   <div class="interest-grid"><button type="button" class="interest-card selected" data-interest="Sohbet">💬<b>Sohbet</b></button><button type="button" class="interest-card selected" data-interest="Sanal dünyalar">🌍<b>Sanal dünyalar</b></button><button type="button" class="interest-card" data-interest="Arkadaşlar">👥<b>Arkadaşlar</b></button><button type="button" class="interest-card" data-interest="Keşif">🧭<b>Keşif</b></button></div>
   </div>
   <div class="onboard-step" data-step="4">
-   <div class="finish-art"><div class="finish-orbit"></div><div class="finish-avatar" id="finishAvatar">🧑🏻‍🚀</div><span>✦</span></div><span class="auth-kicker">HER ŞEY HAZIR</span><h1>Bu dünya<br><em>senin.</em></h1><p id="finishMessage">Kora'ya hoş geldin. Keşfetmeye başlayabilirsin.</p>
+   <div class="finish-art"><div class="finish-orbit"></div><span>✦</span></div><span class="auth-kicker">HER ŞEY HAZIR</span><h1>Bu dünya<br><em>senin.</em></h1><p id="finishMessage">Kora'ya hoş geldin. Keşfetmeye başlayabilirsin.</p>
   </div>
   <div class="onboard-actions"><button type="button" class="onboard-back" id="onboardBack">Geri</button><button type="button" class="primary onboard-next" id="onboardNext">Devam et <span>↗</span></button></div>
   <div class="onboard-dots" id="onboardDots"><i class="active"></i><i></i><i></i><i></i><i></i></div>
@@ -587,11 +573,6 @@ body.drawer-open .app-drawer{transform:translateX(0)}
 
 <section class="section" id="profile">
  <div class="profile-topline"><div><div class="eyebrow">KORA · PROFİL</div><h1>Profil</h1></div><button type="button" class="profile-settings-trigger" id="profileSettingsToggle" aria-label="Profil ayarları" title="Ayarlar">⚙</button></div>
- <section class="panel kora-admin-panel hidden" id="koraAdminPanel" style="max-width:720px;margin:0 auto 18px">
-  <div class="social-head"><div><h3>Kora doğrulama yönetimi</h3><div class="muted">Kullanıcı ara, mavi tik ver veya kaldır.</div></div><span class="social-count">Yönetici</span></div>
-  <div class="admin-verify-search"><input id="adminUserSearch" type="search" placeholder="Kullanıcı adı ara"><button type="button" class="primary" id="adminSearchBtn">Ara</button></div>
-  <div id="adminVerifyStatus" class="muted" aria-live="polite"></div><div id="adminVerifyResults" class="admin-verify-results"></div>
- </section>
  <div class="profile-public" id="profilePublicView">
   <section class="panel profile-hero">
    <div class="profile-identity">
@@ -607,6 +588,14 @@ body.drawer-open .app-drawer{transform:translateX(0)}
   <section class="profile-posts panel"><div class="profile-section-heading"><h3 id="profilePostHeading">Gönderiler</h3><button type="button" class="ghost" id="profileAddPost">＋ Gönderi ekle</button></div><input id="profilePostUpload" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm" hidden><div id="profilePostGrid" class="profile-post-grid"><div class="profile-empty">Henüz gönderi paylaşmadın.</div></div></section>
  </div>
  <div class="profile-settings-view hidden" id="profileSettingsView">
+ <section class="panel kora-admin-panel hidden" id="koraAdminPanel" style="margin-bottom:18px">
+  <div class="social-head"><div><h3>Yönetim Merkezi · Hesaplar</h3><div class="muted">Kayıtlı hesapları görüntüle, mavi tik ver veya kaldır.</div></div><span class="social-count">Yönetici</span></div>
+  <div class="admin-verify-search"><input id="adminUserSearch" type="search" placeholder="Kullanıcı adı veya görünen ad ara"><button type="button" class="primary" id="adminSearchBtn">Ara</button></div>
+  <div id="adminVerifyStatus" class="muted" aria-live="polite">Hesaplar yükleniyor…</div><div id="adminVerifyResults" class="admin-verify-results"></div>
+  <button type="button" class="ghost admin-load-more" id="adminLoadMore">Daha fazla hesap yükle</button>
+  <p class="muted">Bu listede e-posta adresleri ve şifreler gösterilmez. Mavi tik işlemleri yalnızca yetkili yönetici hesabından yapılabilir.</p>
+ </section>
+
   <div class="profile-settings-heading"><button type="button" class="ghost" id="profileSettingsBack">← Profile dön</button><h2 id="profileSettingsTitle">Profil ayarları</h2></div>
   <section class="panel profile-settings" id="koraAccountsPanel" style="margin-bottom:16px">
     <h3>Hesaplar</h3><p class="muted">Kora'da kayıtlı hesapların arasında hızlı geçiş yap. Güvenlik için şifreler kaydedilmez.</p>
@@ -632,11 +621,7 @@ body.drawer-open .app-drawer{transform:translateX(0)}
     <hr class="profile-divider"><h3 id="profileAppearanceHeading">Görünüm</h3>
     <label class="privacy-row"><span><b>Uygulama teması</b><small>Cihaz ayarını takip et veya tema seç.</small></span><select id="koraThemeChoice" class="profile-select"><option value="system">Cihaz ayarı</option><option value="light">Açık tema</option><option value="dark">Koyu tema</option></select></label>
     <hr class="profile-divider"><h3 id="profileLanguageHeading">Dil</h3><label class="privacy-row"><span><b>Uygulama dili</b><small>Türkçe ilk sırada, diğer diller alfabetik.</small></span><select id="koraLanguageChoice" class="profile-select"></select></label>
-    <hr class="profile-divider"><h3>Hikâye görünümü</h3>
-    <div class="story-identity-options">
-     <label class="story-identity-option selected" id="storyAvatarOption"><input type="radio" name="storyIdentity" value="avatar" checked><span class="identity-preview identity-avatar">A</span><span><b>Baş harfim</b><small>Hikâyelerinde baş harfin gösterilir.</small></span></label>
-     <label class="story-identity-option" id="storyPhotoOption"><input type="radio" name="storyIdentity" value="photo"><span class="identity-preview identity-photo">◉</span><span><b>Profil fotoğrafım</b><small>Hikâyelerinde profil fotoğrafın gösterilir.</small></span></label>
-    </div><div id="photoIdentityPreview" class="identity-preview">＋</div><input id="profilePhotoInput" type="file" accept="image/*" hidden><p class="muted" id="storyIdentityFeedback"></p>
+    <hr class="profile-divider"><h3>Hikâye görünümü</h3><p class="muted">Profil fotoğrafın hikâyelerinde otomatik kullanılır. Fotoğraf eklemediğinde adının baş harfi görünür.</p>
    </section>
   </div>
  </div>
@@ -726,27 +711,35 @@ const KORA_SUPABASE_URL="https://kgaarlcoiwijlcjbxmzi.supabase.co";
 const KORA_SUPABASE_KEY="sb_publishable_8ojbvUxUZTXbU7MKl3N6ow_yrhIa7gO";
 const koraSupabase=window.supabase.createClient(KORA_SUPABASE_URL,KORA_SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:window.localStorage,storageKey:"sb-kgaarlcoiwijlcjbxmzi-auth-token"}});window.koraSupabase=koraSupabase;
 const $=s=>document.querySelector(s);
-let signup=false,user={name:"Misafir",email:"",avatar:"🧑🏻‍🚀",storyIdentity:"avatar",profilePhoto:""};
+let signup=false,user={name:"Misafir",email:"",profilePhoto:""};
 function saveKoraSession(){/* Supabase Auth securely persists the real session. */}
 async function clearKoraSession(){await koraSupabase.auth.signOut();}
 let koraEnteredUserId="";
+function rememberKoraAccount(email,name){
+ if(!email)return;
+ try{const key="kora.saved.accounts.v1",list=JSON.parse(localStorage.getItem(key)||"[]").filter(x=>x.email!==email);list.unshift({email,label:name||email.split("@")[0]});localStorage.setItem(key,JSON.stringify(list.slice(0,5)))}catch(err){console.warn("Hesap listesi kaydedilemedi:",err)}
+}
+async function activateKoraSession(session){
+ if(!session?.user)return false;
+ const meta=session.user.user_metadata||{};
+ user={...user,email:session.user.email||"",name:meta.display_name||meta.username||(session.user.email||"").split("@")[0]};
+ rememberKoraAccount(user.email,user.name);
+ if(koraEnteredUserId!==session.user.id){koraEnteredUserId=session.user.id;enterApp()}
+ return true;
+}
 async function restoreKoraSession(){
  try{
   let session=null,lastError=null;
   for(let attempt=0;attempt<5;attempt++){
-   const result=await koraSupabase.auth.getSession();
-   if(result.error)lastError=result.error;
-   session=result.data?.session||null;
-   if(session)break;
-   if(attempt<4)await new Promise(resolve=>setTimeout(resolve,350*(attempt+1)));
+   const result=await koraSupabase.auth.getSession();if(result.error)lastError=result.error;
+   session=result.data?.session||null;if(session)break;
+   if(attempt<4)await new Promise(resolve=>setTimeout(resolve,300*(attempt+1)));
   }
-  if(!session){if(lastError)console.warn("Kora oturumu kontrolü:",lastError.message);return false;}
-  const meta=session.user.user_metadata||{};
-  user={...user,email:session.user.email||"",name:meta.display_name||meta.username||(session.user.email||"").split("@")[0]};
-  rememberAccount(user.email,user.name);
-  if(koraEnteredUserId!==session.user.id){koraEnteredUserId=session.user.id;enterApp();}
-  return true;
+  if(lastError&&!session)console.warn("Kora oturumu kontrolü:",lastError.message);
+  if(session)await activateKoraSession(session);
+  return !!session;
  }catch(err){console.error("Kora oturumu alınamadı:",err);return false}
+ finally{document.documentElement.classList.remove("kora-auth-checking")}
 }
 const authForm=$("#authForm");
 $("#switchMode").onclick=()=>{signup=!signup;$("#authKicker").textContent=signup?"KORA'YA KATIL":"YENİDEN MERHABA";$("#authTitle").textContent=signup?"Hesabını oluştur.":"Hoş geldin.";$("#authSub").textContent=signup?"E-posta ve kullanıcı adınla Kora'ya katıl.":"Hesabına giriş yap ve kaldığın yerden devam et.";$("#usernameField").classList.toggle("hidden",!signup);$("#username").required=signup;$("#username").autocomplete=signup?"username":"off";$("#password").autocomplete=signup?"new-password":"current-password";$("#submitAuth").innerHTML=signup?'Hesap oluştur <span aria-hidden="true">↗</span>':'Giriş yap <span aria-hidden="true">↗</span>';$("#switchText").textContent=signup?"Zaten Kora hesabın var mı?":"Henüz Kora hesabın yok mu?";$("#switchMode").textContent=signup?"Giriş yap":"Hesap oluştur";$("#authFeedback").textContent=""};
@@ -803,52 +796,54 @@ $("#profileEditForm").addEventListener("submit",async e=>{
  status.textContent="Profilin başarıyla güncellendi.";button.disabled=false;
 });
 
+let adminAccountsOffset=0,adminAccountsQuery="";
+const ADMIN_ACCOUNTS_PAGE=50;
 async function loadVerificationTools(){
  const badge=$("#profileVerifiedBadge");
  try{
-  const {data:{session}}=await koraSupabase.auth.getSession();
-  if(!session)return;
-  const {data:profile}=await koraSupabase.from("profiles").select("is_verified").eq("user_id",session.user.id).maybeSingle();
+  const {data:{session},error:sessionError}=await koraSupabase.auth.getSession();if(sessionError)throw sessionError;if(!session)return;
+  const {data:profile,error:profileError}=await koraSupabase.from("profiles").select("is_verified").eq("user_id",session.user.id).maybeSingle();if(profileError)throw profileError;
   if(badge)badge.hidden=!profile?.is_verified;
-  const {data:isAdmin,error}=await koraSupabase.rpc("kora_is_admin");
-  if(!error&&isAdmin)$("#koraAdminPanel")?.classList.remove("hidden");
- }catch(err){console.warn("Doğrulama bilgisi alınamadı:",err)}
+  const {data:isAdmin,error}=await koraSupabase.rpc("kora_is_admin");if(error)throw error;
+  if(isAdmin){$("#koraAdminPanel")?.classList.remove("hidden");await searchVerificationUsers(true)}else $("#koraAdminPanel")?.classList.add("hidden");
+ }catch(err){console.warn("Hesap yönetimi yüklenemedi:",err)}
 }
-async function searchVerificationUsers(){
- const q=$("#adminUserSearch").value.trim();
- const status=$("#adminVerifyStatus"),results=$("#adminVerifyResults");
- if(q.length<2){status.textContent="En az 2 karakter yaz.";results.replaceChildren();return}
- status.textContent="Hesaplar aranıyor…";results.replaceChildren();
- const {data,error}=await koraSupabase.rpc("kora_admin_search_profiles",{search_text:q});
- if(error){status.textContent="Arama yapılamadı: "+error.message;return}
- if(!data?.length){status.textContent="Eşleşen hesap bulunamadı.";return}
- status.textContent=data.length+" hesap bulundu.";
- data.forEach(profile=>{
+async function searchVerificationUsers(reset=true){
+ const input=$("#adminUserSearch"),status=$("#adminVerifyStatus"),results=$("#adminVerifyResults"),more=$("#adminLoadMore");if(!input||!status||!results)return;
+ if(reset){adminAccountsOffset=0;adminAccountsQuery=input.value.trim();results.replaceChildren()}
+ status.textContent="Hesaplar yükleniyor…";if(more)more.disabled=true;
+ const {data,error}=await koraSupabase.rpc("kora_admin_list_profiles",{search_text:adminAccountsQuery,page_offset:adminAccountsOffset,page_size:ADMIN_ACCOUNTS_PAGE});
+ if(error){status.textContent="Hesaplar alınamadı: "+error.message;if(more)more.disabled=false;return}
+ const rows=data||[];
+ if(reset&&!rows.length){status.textContent="Eşleşen hesap bulunamadı.";if(more)more.hidden=true;return}
+ rows.forEach(profile=>{
   const row=document.createElement("div");row.className="admin-verify-row";
-  const info=document.createElement("div");
-  const name=document.createElement("b");name.textContent=profile.display_name||profile.username;
-  const handle=document.createElement("small");handle.textContent="@"+profile.username;
-  info.append(name,handle);
+  const info=document.createElement("div"),name=document.createElement("b"),handle=document.createElement("small");
+  name.textContent=profile.display_name||profile.username||"Kora kullanıcısı";
+  handle.textContent="@"+(profile.username||"kullanici")+(profile.is_verified?" · ✓ Mavi tikli":" · Doğrulanmamış");info.append(name,handle);
   const action=document.createElement("button");action.type="button";action.className=profile.is_verified?"ghost":"primary";action.textContent=profile.is_verified?"Mavi tiki kaldır":"Mavi tik ver";
   action.addEventListener("click",async()=>{
-   action.disabled=true;status.textContent="Güncelleniyor…";
+   action.disabled=true;status.textContent="Mavi tik durumu güncelleniyor…";
    const {error:changeError}=await koraSupabase.rpc("kora_admin_set_verified",{target_user_id:profile.user_id,make_verified:!profile.is_verified});
    if(changeError){status.textContent="İşlem başarısız: "+changeError.message;action.disabled=false;return}
-   await searchVerificationUsers();
-   if(profile.user_id===(await koraSupabase.auth.getUser()).data.user?.id)$("#profileVerifiedBadge").hidden=profile.is_verified;
+   await searchVerificationUsers(true);
+   const {data:{user:current}}=await koraSupabase.auth.getUser();if(profile.user_id===current?.id)$("#profileVerifiedBadge").hidden=profile.is_verified;
   });
   row.append(info,action);results.append(row);
  });
+ adminAccountsOffset+=rows.length;status.textContent=adminAccountsOffset+" hesap gösteriliyor"+(adminAccountsQuery?" · arama sonucu":"");
+ if(more){more.hidden=rows.length<ADMIN_ACCOUNTS_PAGE;more.disabled=false}
 }
-$("#adminSearchBtn").addEventListener("click",searchVerificationUsers);
-$("#adminUserSearch").addEventListener("keydown",e=>{if(e.key==="Enter")searchVerificationUsers()});
+$("#adminSearchBtn")?.addEventListener("click",()=>searchVerificationUsers(true));
+$("#adminUserSearch")?.addEventListener("keydown",e=>{if(e.key==="Enter")searchVerificationUsers(true)});
+$("#adminLoadMore")?.addEventListener("click",()=>searchVerificationUsers(false));
+
 
 let onboardingStep=0;const selectedInterests=new Set(["Sohbet","Sanal dünyalar"]);
 function startOnboarding(){$("#auth").classList.add("hidden");$("#app").classList.add("hidden");$("#productTour").classList.add("hidden");$("#onboarding").classList.remove("hidden");$("#onboardName").value=user.name;onboardingStep=0;renderOnboarding()}
-function renderOnboarding(){document.querySelectorAll(".onboard-step").forEach((s,i)=>s.classList.toggle("active",i===onboardingStep));document.querySelectorAll("#onboardDots i").forEach((d,i)=>d.classList.toggle("active",i===onboardingStep));$("#onboardProgress").style.width=((onboardingStep+1)/5*100)+"%";$("#onboardBack").style.visibility=onboardingStep===0?"hidden":"visible";$("#onboardNext").innerHTML=onboardingStep===4?'Kora\'ya başla <span>↗</span>':'Devam et <span>↗</span>';$("#onboardSkip").textContent=onboardingStep===4?"Şimdi başla":"Şimdilik geç";$("#finishAvatar").textContent=user.avatar;$("#finishMessage").textContent=user.name+", Kora dünyan hazır. Keşfetmeye başlayabilirsin."}
+function renderOnboarding(){document.querySelectorAll(".onboard-step").forEach((s,i)=>s.classList.toggle("active",i===onboardingStep));document.querySelectorAll("#onboardDots i").forEach((d,i)=>d.classList.toggle("active",i===onboardingStep));$("#onboardProgress").style.width=((onboardingStep+1)/5*100)+"%";$("#onboardBack").style.visibility=onboardingStep===0?"hidden":"visible";$("#onboardNext").innerHTML=onboardingStep===4?'Kora\'ya başla <span>↗</span>':'Devam et <span>↗</span>';$("#onboardSkip").textContent=onboardingStep===4?"Şimdi başla":"Şimdilik geç";$("#finishMessage").textContent=user.name+", Kora dünyan hazır. Keşfetmeye başlayabilirsin."}
 function nextOnboarding(){if(onboardingStep===1){const name=$("#onboardName").value.trim();if(!/^[a-zA-Z0-9_.]{3,20}$/.test(name)){alert("Kullanıcı adı 3-20 karakter olmalı; harf, rakam, nokta ve alt çizgi kullanabilirsin.");return}user.name=name}if(onboardingStep<4){onboardingStep++;renderOnboarding()}else{startProductTour()}}
 $("#onboardNext").onclick=nextOnboarding;$("#onboardBack").onclick=()=>{if(onboardingStep>0){onboardingStep--;renderOnboarding()}};$("#onboardSkip").onclick=()=>startProductTour();
-document.querySelectorAll("#onboardAvatarOptions button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#onboardAvatarOptions button").forEach(x=>x.classList.toggle("selected",x===b));user.avatar=b.textContent;$("#onboardAvatarPreview").textContent=user.avatar;$("#finishAvatar").textContent=user.avatar});
 document.querySelectorAll(".interest-card").forEach(b=>b.onclick=()=>{const key=b.dataset.interest;if(selectedInterests.has(key)){selectedInterests.delete(key);b.classList.remove("selected")}else{selectedInterests.add(key);b.classList.add("selected")}});
 $("#logout").onclick=()=>{clearKoraSession();$("#app").classList.add("hidden");$("#productTour").classList.add("hidden");$("#onboarding").classList.add("hidden");$("#auth").classList.remove("hidden");authForm.reset()};
 
@@ -904,23 +899,7 @@ $("#tourSkip").onclick=finishProductTour;
 
 function showTab(tab){document.querySelectorAll(".section").forEach(x=>{const active=x.id===tab;x.classList.toggle("active",active);if(active)x.style.display="block";else x.style.removeProperty("display")});document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x.dataset.tab===tab));if(tab==="games")startGame()}
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>showTab(b.dataset.go));
-function syncAvatar(){$("#topAvatar").textContent=user.avatar;$("#cityAvatar").textContent=user.avatar;$("#profileAvatar").textContent=user.avatar;document.querySelectorAll(".avatar-choice").forEach(b=>b.classList.toggle("selected",b.textContent===user.avatar));if(typeof activeSticker!=="undefined")renderStickerStudio()}
-function wireAvatars(id){document.querySelectorAll(id+" .avatar-choice").forEach(b=>b.onclick=()=>{user.avatar=b.textContent;syncAvatar()})}wireAvatars("#avatarChoices");wireAvatars("#profileChoices");
-function updateStoryIdentityUI(){
- const photo=user.storyIdentity==="photo";
- $("#storyAvatarOption").classList.toggle("selected",!photo);$("#storyPhotoOption").classList.toggle("selected",photo);
- $("#storyIdentityFeedback").textContent=photo?(user.profilePhoto?"Hikâyelerinde profil fotoğrafın gösterilecek.":"Henüz profil fotoğrafı seçmedin. Fotoğraf ekleyene kadar avatarın kullanılacak."):"Hikâyelerinde Kora avatarın gösterilecek.";
- const preview=$("#photoIdentityPreview");preview.innerHTML="";
- if(user.profilePhoto){const img=document.createElement("img");img.src=user.profilePhoto;img.alt="Profil fotoğrafı önizlemesi";preview.append(img)}else{preview.textContent="＋"}
-}
-document.querySelectorAll('input[name="storyIdentity"]').forEach(input=>input.addEventListener("change",()=>{user.storyIdentity=input.value;updateStoryIdentityUI()}));
-$("#profilePhotoInput").addEventListener("change",e=>{
- const file=e.target.files&&e.target.files[0];if(!file)return;
- if(!file.type.startsWith("image/")){$("#storyIdentityFeedback").textContent="Lütfen bir görsel dosyası seç.";return}
- if(file.size>5*1024*1024){$("#storyIdentityFeedback").textContent="Fotoğraf en fazla 5 MB olabilir.";e.target.value="";return}
- const reader=new FileReader();reader.onload=()=>{user.profilePhoto=String(reader.result);updateStoryIdentityUI();if(user.storyIdentity==="photo")$("#storyIdentityFeedback").textContent="Fotoğrafın seçildi. Yeni hikâyelerinde bu fotoğraf görünecek."};reader.readAsDataURL(file);
-});
-updateStoryIdentityUI();
+function syncAvatar(){const initial=(user.name||"K").trim().charAt(0).toLocaleUpperCase("tr-TR");["#topAvatar","#profileAvatar","#cityAvatar"].forEach(sel=>{const el=$(sel);if(el)el.textContent=initial})}
 let storyItems=[],storyIndex=0,storyMediaDraft=null,storyMediaUrl="",storyReactions={},storyViewers={};
 function renderStory(index){
  if(!storyItems.length)return;
@@ -959,13 +938,13 @@ $("#storyMediaInput").addEventListener("change",e=>{
 $("#storyCaption").addEventListener("input",()=>{$("#publishStory").disabled=!storyMediaDraft&&!$("#storyCaption").value.trim()});
 $("#publishStory").onclick=()=>{
  const caption=$("#storyCaption").value.trim();if(!storyMediaDraft&&!caption)return;
- const identity=user.storyIdentity==="photo"&&user.profilePhoto?"photo":"avatar";
+ const identity=user.profilePhoto?"photo":"initial";
  const mediaUrl=storyMediaUrl,mediaType=storyMediaDraft&&storyMediaDraft.type.startsWith("video/")?"video":"image";
- const item={name:user.name,avatar:user.avatar,time:"Az önce",text:caption,tone:0,own:true,storyIdentity:identity,photo:identity==="photo"?user.profilePhoto:"",mediaUrl:mediaUrl||"",mediaType};
+ const item={name:user.name,avatar:(user.name||"K").trim().charAt(0).toLocaleUpperCase("tr-TR"),time:"Az önce",text:caption,tone:0,own:true,storyIdentity:identity,photo:identity==="photo"?user.profilePhoto:"",mediaUrl:mediaUrl||"",mediaType};
  storyItems.push(item);const index=storyItems.length-1;
  const card=document.createElement("button");card.type="button";card.className="story-card";card.dataset.story=String(index);
  const tile=document.createElement("span");tile.className="story-tile story-own";
- if(mediaUrl&&mediaType==="image"){const img=document.createElement("img");img.src=mediaUrl;img.alt="";tile.append(img)}else if(mediaUrl){tile.textContent="▶"}else tile.textContent=identity==="photo"?"📷":user.avatar;
+ if(mediaUrl&&mediaType==="image"){const img=document.createElement("img");img.src=mediaUrl;img.alt="";tile.append(img)}else if(mediaUrl){tile.textContent="▶"}else tile.textContent=identity==="photo"?"📷":(user.name||"K").trim().charAt(0).toLocaleUpperCase("tr-TR");
  const name=document.createElement("b");name.textContent=user.name;card.append(tile,name);$("#storyStrip").append(card);
  storyMediaDraft=null;storyMediaUrl="";$("#storyComposer").classList.add("hidden");document.body.style.overflow="";openStory(index);
 };
@@ -987,12 +966,12 @@ $("#storyClose").onclick=closeStory;$("#storyViewer").addEventListener("click",e
 $("#storyPrev").onclick=()=>renderStory(storyIndex-1);$("#storyNext").onclick=()=>renderStory(storyIndex+1);
 document.addEventListener("keydown",e=>{if($("#storyViewer").classList.contains("hidden"))return;if(e.key==="Escape")closeStory();if(e.key==="ArrowLeft")renderStory(storyIndex-1);if(e.key==="ArrowRight")renderStory(storyIndex+1)});
 function addOwnStory(text){
- const identity=user.storyIdentity==="photo"&&user.profilePhoto?"photo":"avatar";
- const item={name:user.name,avatar:user.avatar,time:"Az önce",text,tone:0,own:true,storyIdentity:identity,photo:identity==="photo"?user.profilePhoto:""};
+ const identity=user.profilePhoto?"photo":"initial";
+ const item={name:user.name,avatar:(user.name||"K").trim().charAt(0).toLocaleUpperCase("tr-TR"),time:"Az önce",text,tone:0,own:true,storyIdentity:identity,photo:identity==="photo"?user.profilePhoto:""};
  storyItems.push(item);
  const card=document.createElement("button");card.type="button";card.className="story-card";card.dataset.story=String(storyItems.length-1);
  const tile=document.createElement("span");tile.className="story-tile story-own";
- if(identity==="photo"){const img=document.createElement("img");img.src=user.profilePhoto;img.alt="";tile.append(img)}else{tile.textContent=user.avatar}
+ if(identity==="photo"){const img=document.createElement("img");img.src=user.profilePhoto;img.alt="";tile.append(img)}else{tile.textContent=(user.name||"K").trim().charAt(0).toLocaleUpperCase("tr-TR")}
  const name=document.createElement("b");name.textContent=user.name;
  card.append(tile,name);$("#storyStrip").append(card);
 }
@@ -1352,8 +1331,11 @@ const themeButton=document.createElement("button");themeButton.className="ghost 
   window.addEventListener("pagehide",save);
   window.addEventListener("beforeunload",save);
 })();
-koraSupabase.auth.onAuthStateChange((event,session)=>{if(session&&event!=="SIGNED_OUT"){const meta=session.user.user_metadata||{};user={...user,email:session.user.email||"",name:meta.display_name||meta.username||(session.user.email||"").split("@")[0]};if(koraEnteredUserId!==session.user.id){koraEnteredUserId=session.user.id;rememberAccount(user.email,user.name);enterApp();}}else if(event==="SIGNED_OUT"){koraEnteredUserId="";}});
-restoreKoraSession().then(restored=>{if(!restored)console.info("Kora: kayıtlı oturum bulunamadı; giriş ekranı gösteriliyor.");}).catch(err=>console.error("Kora başlangıç oturumu hatası:",err));
+koraSupabase.auth.onAuthStateChange((event,session)=>{
+ if(event==="SIGNED_OUT"){koraEnteredUserId="";return}
+ if(session)setTimeout(()=>activateKoraSession(session).catch(err=>console.error("Kora oturumu açılamadı:",err)),0);
+});
+restoreKoraSession().then(restored=>{if(!restored)console.info("Kora: kayıtlı oturum bulunamadı; giriş ekranı gösteriliyor.");}).catch(err=>{document.documentElement.classList.remove("kora-auth-checking");console.error("Kora başlangıç oturumu hatası:",err)});
 </script>
 <script>
 /* Progressive Web App: installable shell and offline revisit support. */
@@ -1444,7 +1426,7 @@ if("serviceWorker" in navigator && location.protocol!=="file:"){
 .kora-verified-badge[hidden]{display:none!important}
 .admin-verify-search{display:flex;gap:9px;margin:14px 0}
 .admin-verify-search input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--surface);color:var(--text)}
-.admin-verify-results{display:grid;gap:9px;margin-top:12px}
+.admin-verify-results{display:grid;gap:9px;margin-top:12px}.admin-load-more{margin:12px 0}.admin-load-more[hidden]{display:none!important}
 .admin-verify-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:13px}
 .admin-verify-row>div{display:grid;gap:3px;min-width:0}.admin-verify-row small{color:var(--muted)}
 @media(max-width:480px){.admin-verify-row{align-items:flex-start;flex-direction:column}.admin-verify-row button{width:100%}}
@@ -1593,7 +1575,7 @@ if("serviceWorker" in navigator && location.protocol!=="file:"){
  async function session(){const {data:{session}}=await sup.auth.getSession();if(!session)throw new Error("Oturum bulunamadı.");return session}
  function mediaUrl(path){return sup.storage.from("kora-media").getPublicUrl(path).data.publicUrl}
  async function upload(file,folder){const u=await session();if(file.size>20*1024*1024)throw new Error("Dosya en fazla 20 MB olabilir.");if(!/^image\/(jpeg|png|webp|gif)$|^video\/(mp4|webm|quicktime)$/.test(file.type))throw new Error("Desteklenmeyen dosya biçimi.");const ext=(file.name.split(".").pop()||"bin").toLowerCase().replace(/[^a-z0-9]/g,"");const path=u.user.id+"/"+folder+"/"+crypto.randomUUID()+"."+ext;const {error}=await sup.storage.from("kora-media").upload(path,file,{upsert:false,contentType:file.type});if(error)throw error;return path}
- function showAvatar(url){const box=$("profileAvatar");box.replaceChildren();if(url){const im=document.createElement("img");im.src=url;im.alt="Profil fotoğrafı";box.append(im)}else box.textContent=(user.name||"K").trim().charAt(0).toLocaleUpperCase("tr-TR");}
+  function showAvatar(url){const initial=(user.name||"K").trim().charAt(0).toLocaleUpperCase("tr-TR");["profileAvatar","topAvatar"].forEach(id=>{const box=$("#"+id);if(!box)return;box.replaceChildren();if(url){const im=document.createElement("img");im.src=url;im.alt="Profil fotoğrafı";box.append(im)}else box.textContent=initial});const city=$("#cityAvatar");if(city)city.textContent=initial;}
  $("profilePhotoUpload").addEventListener("change",async e=>{const file=e.target.files?.[0];if(!file)return;try{const u=await session(),path=await upload(file,"avatars");const {error}=await sup.from("profiles").update({avatar_url:mediaUrl(path),updated_at:new Date().toISOString()}).eq("user_id",u.user.id);if(error)throw error;user.profilePhoto=mediaUrl(path);showAvatar(user.profilePhoto);$("topAvatar").innerHTML='<img src="'+user.profilePhoto+'" alt="">';$("privacyFeedback").textContent="Profil fotoğrafın güncellendi."}catch(err){$("privacyFeedback").textContent="Fotoğraf yüklenemedi: "+err.message}finally{e.target.value=""}});
  async function loadProfile(){
   const u=await session();const {data:p,error}=await sup.from("profiles").select("username,display_name,bio,avatar_url,is_private,is_verified").eq("user_id",u.user.id).maybeSingle();if(error)throw error;
