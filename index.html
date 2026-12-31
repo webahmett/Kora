@@ -1678,7 +1678,7 @@ body.kora-new-year .kora-holiday-tree{display:block}
  $("profileEditOpen")?.addEventListener("click",openSettings);
  document.querySelectorAll('[data-tab="profile"]').forEach(btn=>btn.addEventListener("click",closeSettings));
  const settings=document.querySelector("#profileSettingsView .profile-settings-grid");
- if(settings&&!$("koraAccountBox")){
+ if(settings&&!$("koraAccountBox")&&!$("koraAccountsPanel")){
   const box=document.createElement("section");box.className="panel kora-account-box";box.id="koraAccountBox";
   box.innerHTML='<h3>Hesaplarım</h3><p class="muted">Bu cihazda kullandığın hesaplar arasında hızlı geçiş yap. Güvenlik için şifreler kaydedilmez.</p><div class="kora-account-list" id="koraAccountList"></div><button class="primary" type="button" id="koraAddAccount">＋ Başka hesap ekle</button><p class="muted" id="koraAccountFeedback" aria-live="polite"></p>';
   settings.append(box);
@@ -1686,7 +1686,7 @@ body.kora-new-year .kora-holiday-tree{display:block}
  const readAccounts=()=>{try{return JSON.parse(localStorage.getItem("kora.saved.accounts.v1")||"[]")}catch(_){return[]}};
  const writeAccounts=a=>{try{localStorage.setItem("kora.saved.accounts.v1",JSON.stringify(a.slice(0,5)))}catch(_){}};
  const renderAccounts=async()=>{
-  const list=$("koraAccountList");if(!list)return;
+  const list=$("koraAccountList")||$("koraSavedAccounts");if(!list)return;
   const {data:{session}}=await koraSupabase.auth.getSession();
   let accounts=readAccounts();
   if(session?.user?.email&&!accounts.some(a=>a.email===session.user.email)){accounts.unshift({email:session.user.email,label:session.user.user_metadata?.display_name||session.user.email.split("@")[0]});writeAccounts(accounts)}
@@ -1852,7 +1852,7 @@ body.kora-new-year #koraHolidayTree{display:block}
   });
  }
  async function openConversation(item,myId){
-  selectedConversation=item.conv.id;section.classList.add("chat-has-selection");
+  selectedConversation=item.conv.id;window.koraSelectedConversation=item.conv.id;section.classList.add("chat-has-selection");
   const name=item.conv.kind==="group"?(item.conv.title||"Grup sohbeti"):(item.profile?.display_name||item.profile?.username||"Kora kullanıcısı");
   $("#conversationName").textContent=name;
   $("#conversationAvatar").textContent=name.slice(0,1).toLocaleUpperCase("tr-TR");
@@ -1879,5 +1879,93 @@ body.kora-new-year #koraHolidayTree{display:block}
  }
  document.querySelectorAll('[data-tab="chat"],[data-go="chat"]').forEach(btn=>btn.addEventListener("click",()=>{section.classList.remove("chat-has-selection");loadRecentChats().catch(console.error)}));
  loadRecentChats().catch(console.error);
+})();
+</script>
+
+
+<!-- KORA_REAL_CHAT_AND_FRIENDS -->
+<script>
+(()=> {
+ const sup=window.koraSupabase;if(!sup)return;
+ const $=id=>document.getElementById(id);
+ const stamp=v=>v?new Date(v).toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"}):"";
+ let currentUser=null,activeChannel=null;
+ const say=(el,msg)=>{if(el)el.textContent=msg};
+ async function session(){const {data:{session},error}=await sup.auth.getSession();if(error)throw error;if(!session)throw new Error("Önce Kora hesabına giriş yap.");currentUser=session.user;return session}
+ function bubble(m){const area=$("messageArea");if(!area)return;const empty=area.querySelector(".profile-empty");if(empty)empty.remove();const row=document.createElement("div");row.className="message-row "+(m.sender_id===currentUser?.id?"outgoing":"incoming");const wrap=document.createElement("div");wrap.className="bubble-wrap";const body=document.createElement("div");body.className="message-bubble";body.textContent=m.body;const meta=document.createElement("small");meta.textContent=stamp(m.created_at);wrap.append(body,meta);row.append(wrap);area.append(row);area.scrollTop=area.scrollHeight}
+ async function refreshMessages(id){
+  const {data,error}=await sup.from("messages").select("id,body,sender_id,created_at").eq("conversation_id",id).order("created_at",{ascending:true}).limit(150);
+  const area=$("messageArea");if(!area)return;area.replaceChildren();
+  if(error){say(area,"Mesajlar yüklenemedi.");console.error(error);return}
+  if(!data?.length){const p=document.createElement("p");p.className="profile-empty";p.textContent="Bu sohbette henüz mesaj yok. İlk mesajı sen gönder.";area.append(p);return}
+  data.forEach(bubble);area.scrollTop=area.scrollHeight;
+ }
+ function subscribe(id){
+  if(activeChannel)sup.removeChannel(activeChannel);
+  activeChannel=sup.channel("kora-chat-"+id).on("postgres_changes",{event:"INSERT",schema:"public",table:"messages",filter:"conversation_id=eq."+id},payload=>{
+   if(payload.new.sender_id!==currentUser?.id)bubble(payload.new);
+  }).subscribe();
+ }
+ const form=$("messageForm");
+ form?.addEventListener("submit",async e=>{
+  e.preventDefault();e.stopImmediatePropagation();
+  const input=$("messageInput"),body=input?.value.trim();if(!body)return;
+  const button=form.querySelector('[type="submit"]');if(button)button.disabled=true;
+  try{
+   const u=await session(),id=window.koraSelectedConversation;
+   if(!id)throw new Error("Önce bir sohbet açmalısın.");
+   const {data,error}=await sup.from("messages").insert({conversation_id:id,sender_id:u.user.id,body}).select("id,body,sender_id,created_at").single();
+   if(error)throw error;
+   bubble(data);input.value="";window.koraLoadRecentChats?.();
+  }catch(err){say(document.querySelector(".chat-demo-note"),"Mesaj gönderilemedi: "+err.message)}
+  finally{if(button)button.disabled=false;input?.focus()}
+ },true);
+ const originalOpen=window.koraSelectedConversation;
+ // Refresh the currently open thread when the user switches between conversations.
+ document.addEventListener("click",e=>{
+  const row=e.target.closest("#chatList [data-conversation]");if(!row)return;
+  const id=row.dataset.conversation;window.koraSelectedConversation=id;
+  session().then(()=>{refreshMessages(id);subscribe(id)}).catch(console.error);
+ });
+ sup.auth.onAuthStateChange((event,s)=>{if(s?.user){currentUser=s.user}else{currentUser=null;if(activeChannel){sup.removeChannel(activeChannel);activeChannel=null}}});
+ async function loadFriends(){
+  const u=await session();
+  const [{data:links,error},{data:incoming,error:requestError}]=await Promise.all([
+   sup.from("friendships").select("user_a,user_b,created_at").or("user_a.eq."+u.user.id+",user_b.eq."+u.user.id),
+   sup.from("friend_requests").select("id,sender_id,created_at").eq("recipient_id",u.user.id).eq("status","pending").order("created_at",{ascending:false})
+  ]);
+  const list=$("friendList"),requests=$("friendRequests");if(error)throw error;if(requestError)throw requestError;
+  const ids=[...new Set((links||[]).map(x=>x.user_a===u.user.id?x.user_b:x.user_a))];
+  const requestIds=[...new Set((incoming||[]).map(x=>x.sender_id))];
+  const all=[...new Set([...ids,...requestIds])];let profiles=[];
+  if(all.length){const result=await sup.from("profiles").select("user_id,username,display_name,avatar_url").in("user_id",all);if(result.error)throw result.error;profiles=result.data||[]}
+  const byId=new Map(profiles.map(p=>[p.user_id,p]));
+  if(list){list.replaceChildren();if(!ids.length){const p=document.createElement("p");p.className="profile-empty";p.textContent="Henüz arkadaşın yok. Kullanıcı adıyla arkadaş bulabilirsin.";list.append(p)}
+   ids.forEach(id=>{const p=byId.get(id);if(!p)return;const row=document.createElement("div");row.className="social-person";const av=document.createElement("span");av.className="chat-avatar";av.textContent=(p.display_name||p.username||"K").slice(0,1).toUpperCase();const info=document.createElement("div");const b=document.createElement("b");b.textContent=p.display_name||p.username;const sm=document.createElement("small");sm.textContent="@"+p.username;info.append(b,sm);const btn=document.createElement("button");btn.type="button";btn.className="subtle-action";btn.textContent="Mesaj gönder";btn.addEventListener("click",async()=>{try{const {data:convId,error}=await sup.rpc("create_direct_conversation",{peer_user_id:id});if(error)throw error;await window.koraLoadRecentChats?.();const chatRow=document.querySelector('#chatList [data-conversation="'+convId+'"]');if(chatRow)chatRow.click();else{const {data:conv}=await sup.from("conversations").select("id,kind,title,created_at").eq("id",convId).single();const {data:members}=await sup.from("conversation_members").select("user_id").eq("conversation_id",convId);const item={conv,profile:p,other:{user_id:id}};document.querySelector('[data-tab="chat"]')?.click();setTimeout(()=>{const el=document.querySelector('#chatList [data-conversation="'+convId+'"]');el?.click()},300)}}catch(err){alert("Sohbet açılamadı: "+err.message)}});row.append(av,info,btn);list.append(row)})
+  }
+  if(requests){requests.replaceChildren();if(!incoming?.length){const p=document.createElement("p");p.className="profile-empty";p.textContent="Bekleyen arkadaşlık isteğin yok.";requests.append(p)}
+   (incoming||[]).forEach(r=>{const p=byId.get(r.sender_id);if(!p)return;const row=document.createElement("div");row.className="social-person request-person";const av=document.createElement("span");av.className="chat-avatar";av.textContent=(p.display_name||p.username||"K").slice(0,1).toUpperCase();const info=document.createElement("div");const b=document.createElement("b");b.textContent=p.display_name||p.username;const sm=document.createElement("small");sm.textContent="@"+p.username+" · arkadaşlık isteği";info.append(b,sm);const accept=document.createElement("button");accept.type="button";accept.className="accept-action";accept.textContent="Kabul et";const decline=document.createElement("button");decline.type="button";decline.className="subtle-action";decline.textContent="Reddet";async function respond(status){accept.disabled=decline.disabled=true;const {error}=await sup.from("friend_requests").update({status,updated_at:new Date().toISOString()}).eq("id",r.id);if(error){alert(error.message);accept.disabled=decline.disabled=false;return}await loadFriends()}accept.addEventListener("click",()=>respond("accepted"));decline.addEventListener("click",()=>respond("declined"));row.append(av,info,accept,decline);requests.append(row)})
+  }
+  const count=$("friendCount");if(count)count.textContent=String(ids.length);
+ }
+ const add=$("friendAddForm");
+ add?.addEventListener("submit",async e=>{
+  e.preventDefault();e.stopImmediatePropagation();const input=$("friendUsername"),raw=input?.value.trim().replace(/^@/,"").toLowerCase();if(!raw)return;
+  const status=$("friendAddFeedback")||$("friendCount");
+  try{const u=await session();if(raw===u.user.user_metadata?.username){say(status,"Kendine arkadaşlık isteği gönderemezsin.");return}
+   const {data:target,error}=await sup.from("profiles").select("user_id,username").eq("username",raw).maybeSingle();if(error)throw error;if(!target){say(status,"Bu kullanıcı adı bulunamadı.");return}if(target.user_id===u.user.id)throw new Error("Kendine istek gönderemezsin.");
+   const {data:existing}=await sup.from("friend_requests").select("id,status,sender_id,recipient_id").or("and(sender_id.eq."+u.user.id+",recipient_id.eq."+target.user_id+"),and(sender_id.eq."+target.user_id+",recipient_id.eq."+u.user.id+")").limit(1);
+   if(existing?.length)throw new Error("Bu kişiyle zaten bekleyen veya tamamlanmış bir isteğin var.");
+   const {error:insertError}=await sup.from("friend_requests").insert({sender_id:u.user.id,recipient_id:target.user_id,status:"pending"});if(insertError)throw insertError;
+   input.value="";say(status,"Arkadaşlık isteği gönderildi.");await loadFriends();
+  }catch(err){say(status,"İstek gönderilemedi: "+err.message)}
+ },true);
+ $("koraSignOut")?.addEventListener("click",async()=>{await sup.auth.signOut();location.reload()});
+ document.querySelectorAll('[data-tab="friends"]').forEach(b=>b.addEventListener("click",()=>loadFriends().catch(err=>console.warn("Arkadaşlar:",err))));
+ $("friendList")?.addEventListener("click",()=>{});
+ const firstChatList=document.querySelector("#chatList");
+ if(firstChatList){const observer=new MutationObserver(()=>{document.querySelectorAll("#chatList [data-conversation]").forEach(row=>{if(row.dataset.koraRealtimeBound)return;row.dataset.koraRealtimeBound="1";row.addEventListener("click",()=>{const id=row.dataset.conversation;window.koraSelectedConversation=id;session().then(()=>{refreshMessages(id);subscribe(id)}).catch(console.error)})})});observer.observe(firstChatList,{childList:true,subtree:true})}
+ document.querySelectorAll('[data-tab="chat"]').forEach(b=>b.addEventListener("click",()=>window.koraLoadRecentChats?.()));
+ session().then(()=>loadFriends()).catch(()=>{});
 })();
 </script>
