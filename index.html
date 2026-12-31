@@ -401,7 +401,7 @@ body.drawer-open .app-drawer{transform:translateX(0)}
    <label class="onboard-label" for="onboardName">Kullanıcı adı</label><input class="onboard-input" id="onboardName" maxlength="20" autocomplete="username" placeholder="kullaniciadi"><small class="onboard-hint">Daha sonra profilinden değiştirebilirsin.</small>
   </div>
   <div class="onboard-step" data-step="2">
-   <div class="onboard-avatar-stage"><div class="avatar-halo"></div><div class="avatar-preview" id="onboardAvatarPreview">🧑🏻‍🚀</div></div><span class="auth-kicker">AVATAR STÜDYOSU</span><h1>İlk görünümünü<br><em>seç.</em></h1><p>Bu karakter Kora'da seni temsil edecek. Ayrıntılı 3D düzenleyici daha sonra açılabilecek.</p>
+    <div class="onboard-icon">◉</div><span class="auth-kicker">PROFİL FOTOĞRAFI</span><h1>Profilini<br><em>kişiselleştir.</em></h1><p>İstersen profil fotoğrafını hesabını oluşturduktan sonra ekleyebilirsin. Fotoğraf yüklediğinde profilinde ve hikâyelerinde otomatik görünür.</p>
    <p class="muted">Profil fotoğrafını hesabını oluşturduktan sonra profilinden ekleyebilirsin. Fotoğraf eklemek isteğe bağlıdır.</p>
   </div>
   <div class="onboard-step" data-step="3">
@@ -486,7 +486,7 @@ body.drawer-open .app-drawer{transform:translateX(0)}
   <div class="mission-list" id="missionList"></div>
   <div class="mission-note">Görev ilerlemesi bu cihazda saklanır. Bu sürümde görev hedefleri görev panosundan ilerletilir; Görev noktalarına 3D şehir haritasındaki işaretlerden ulaşabilirsin.</div>
  </div>
-<div class="muted">3D şehirde hareket et, görev işaretlerine dokun ve şehir içindeki alanları keşfet.</div></div><div><div class="panel"><h3>Avatarın</h3><div class="muted">Seni temsil eden karakteri seç.</div><div class="avatar-row" id="avatarChoices"><button class="avatar-choice selected">🧑🏻‍🚀</button><button class="avatar-choice">🧑🏽‍🎨</button><button class="avatar-choice">🧑🏼‍💻</button><button class="avatar-choice">🧑🏾‍🎤</button></div><div class="muted">Seçimin bu cihazdaki prototip oturumunda saklanır.</div></div><div class="panel" style="margin-top:18px"><h3>Hızlı erişim</h3><div class="actions"><button class="action" data-go="games"><span>🧩</span><b>Kora Memory</b><small class="muted">Hafıza oyunu</small></button><button class="action" data-go="profile"><span>✨</span><b>Profilin</b><small class="muted">Avatar ve durum</small></button></div></div></div></div><div class="panel" style="margin-top:20px"><h3>Durum akışı</h3><div class="muted">Küçük bir not bırak. Bu prototipte yalnızca bu oturumda görünür.</div><div class="status-input"><input id="statusText" maxlength="120" placeholder="Bugün dünyanda neler oluyor?"><button id="postStatus">Paylaş</button></div><div id="statusList"><div class="status"><strong>Kora Ekibi · şimdi</strong><p>Kora City'nin ilk adımına hoş geldin! ✨</p></div></div></div></section>
+<div class="muted">3D şehirde hareket et, görev işaretlerine dokun ve şehir içindeki alanları keşfet.</div></div><div><div class="panel"><h3>Hızlı erişim</h3><div class="actions"><button class="action" data-go="games"><span>🧩</span><b>Kora Memory</b><small class="muted">Hafıza oyunu</small></button><button class="action" data-go="profile"><span>✨</span><b>Profilin</b><small class="muted">Fotoğraf ve durum</small></button></div></div></div></div><div class="panel" style="margin-top:20px"><h3>Durum akışı</h3><div class="muted">Küçük bir not bırak. Bu prototipte yalnızca bu oturumda görünür.</div><div class="status-input"><input id="statusText" maxlength="120" placeholder="Bugün dünyanda neler oluyor?"><button id="postStatus">Paylaş</button></div><div id="statusList"><div class="status"><strong>Kora Ekibi · şimdi</strong><p>Kora City'nin ilk adımına hoş geldin! ✨</p></div></div></div></section>
  <section class="section" id="games">
   <div class="welcome"><div><div class="eyebrow">KORA ARCADE · 02</div><h1>Oyun meydanı.</h1><p>Kora City'den üç farklı maceraya geç. Her oyunda kendi rekorunu oluştur.</p></div><span class="ghost">3 oyun · Tek avatar</span></div>
   <div class="arcade-shell">
@@ -756,12 +756,12 @@ authForm.onsubmit=async e=>{
   if(signup){
    const {data,error}=await koraSupabase.auth.signUp({email,password:pass,options:{data:{username,display_name:username},emailRedirectTo:window.location.origin+window.location.pathname}});
    if(error)throw error;user.email=email;user.name=username;
-   if(data.session){rememberAccount(data.session.user.email||email,username);feedback.textContent="Hesabın oluşturuldu.";startOnboarding()}
+   if(data.session){koraEnteredUserId=data.session.user.id;rememberKoraAccount(data.session.user.email||email,username);feedback.textContent="Hesabın oluşturuldu.";startOnboarding()}
    else feedback.textContent="Kayıt isteğin alındı. E-postana gelen doğrulama bağlantısını aç; ardından giriş yap.";
   }else{
    const {data,error}=await koraSupabase.auth.signInWithPassword({email,password:pass});
    if(error)throw error;const meta=data.user.user_metadata||{};
-   user.email=data.user.email||email;user.name=meta.display_name||meta.username||email.split("@")[0];enterApp();
+   await activateKoraSession(data.session);
   }
  }catch(err){const msg=String(err.message||"").toLowerCase();
   feedback.textContent=msg.includes("invalid login")?"E-posta veya şifre hatalı.":msg.includes("already registered")?"Bu e-posta ile zaten hesap var. Giriş yapmayı dene.":msg.includes("duplicate")||msg.includes("unique")?"Bu kullanıcı adı alınmış. Başka bir ad dene.":(err.message||"İşlem tamamlanamadı. Bilgilerini kontrol edip tekrar dene.");
@@ -911,7 +911,7 @@ function renderStory(index){
  $("#storyReactionFeedback").textContent="";
 
  stage.className="story-stage"+(item.tone===1?" story-tone-1":item.tone===2?" story-tone-2":item.own?" story-tone-own":"");
- const usePhoto=item.own&&item.storyIdentity==="photo"&&item.photo;
+ const usePhoto=item.own&&item.photo;
  const authorAvatar=$("#storyAuthorAvatar");authorAvatar.innerHTML="";
  if(usePhoto){const img=document.createElement("img");img.src=item.photo;img.alt=item.name+" profil fotoğrafı";authorAvatar.append(img)}else{authorAvatar.textContent=item.avatar}
  $("#storyAuthor").textContent=item.name;$("#storyTime").textContent=item.time;$("#storyText").textContent=item.text;$("#storyCounter").textContent=(storyIndex+1)+" / "+storyItems.length;
@@ -984,7 +984,7 @@ $("#restart").onclick=startGame;startGame();
 $("#raceBtn").onclick=()=>{const t=(18+Math.random()*22).toFixed(2);$("#raceMessage").textContent="🏁 Tur tamamlandı! Süren: "+t+" saniye. Kişisel rekorunu geliştirmeye çalış.";};
 let cash=5000,job=null,home=null,car=null,missionProgress={completed:[],active:null,step:0,xp:0};
 const money=()=>$("#cash").textContent=cash.toLocaleString("tr-TR");
-function setLifeAvatar(){if($("#lifeAvatar")){$("#lifeAvatar").textContent=user.avatar;$("#mapAvatar").textContent=user.avatar}}
+function setLifeAvatar(){if($("#lifeAvatar")){$("#lifeAvatar").textContent=(user.name||"K").trim().charAt(0).toLocaleUpperCase("tr-TR");$("#mapAvatar").textContent=(user.name||"K").trim().charAt(0).toLocaleUpperCase("tr-TR")}}
 const originalEnterApp=enterApp;
 enterApp=function(){originalEnterApp();setLifeAvatar()};
 document.querySelectorAll("[data-job]").forEach(b=>b.onclick=()=>{job={name:b.dataset.job,pay:Number(b.dataset.pay)};$("#jobStatus").textContent="Seçili meslek: "+job.name+" · Görev ödülü "+job.pay+" K₡";$("#workBtn").disabled=false;document.querySelectorAll("[data-job]").forEach(x=>x.textContent=x===b?"Seçildi":"Seç")});
@@ -1074,40 +1074,10 @@ const stickerCatalog=[
  {id:"love",name:"Sevgi",mood:"💖",label:"💕"},
  {id:"cool",name:"Havalı",mood:"😎",label:"🕶️"}
 ];
-let activeSticker=stickerCatalog[0];
-let stickerRenderId=0;
-function stickerArtwork(moodId,sizeClass=""){
- const uid="koraSticker"+(++stickerRenderId);
- const cfg=stickerCatalog.find(x=>x.id===moodId)||stickerCatalog[0];
- const palette=["#8ea9d5","#9a8bc8","#72a99a","#d39a79"];
- const color=palette[Math.max(0,["🧑🏻‍🚀","🧑🏽‍🎨","🧑🏼‍💻","🧑🏾‍🎤"].indexOf(user.avatar))]||palette[0];
- const eyes=moodId==="surprised"?'<ellipse cx="43" cy="51" rx="3.6" ry="5"/><ellipse cx="61" cy="51" rx="3.6" ry="5"/>':moodId==="sad"?'<path d="M40 51q4 -5 8 0M56 51q4 -5 8 0" fill="none" stroke="#27334a" stroke-width="2.8" stroke-linecap="round"/>':moodId==="cool"?'<path d="M37 48h14l-1 7H39zM54 48h14l-1 7H56z" fill="#172744"/><path d="M51 51h4" stroke="#172744" stroke-width="2"/>':'<ellipse cx="43" cy="51" rx="2.8" ry="3.8" fill="#27334a"/><ellipse cx="61" cy="51" rx="2.8" ry="3.8" fill="#27334a"/>';
- const mouth=moodId==="sad"?'<path d="M45 68q7 -8 14 0" fill="none" stroke="#a85e69" stroke-width="2.7" stroke-linecap="round"/>':moodId==="surprised"?'<ellipse cx="52" cy="66" rx="4" ry="5" fill="#a85e69"/>':'<path d="M44 63q8 10 16 0" fill="none" stroke="#a85e69" stroke-width="2.7" stroke-linecap="round"/>';
- const accessory=moodId==="love"?'<path d="M73 22c-7 -8 -17 2 0 14 17 -12 7 -22 0 -14" fill="#ef8ba9"/>':moodId==="clap"?'<path d="M18 49l-5 -7m8 1l-2 -9m48 15l5 -7m-8 1l2 -9" stroke="#e7ad53" stroke-width="4" stroke-linecap="round"/>':moodId==="wave"?'<path d="M78 47q15 -13 11 -24" stroke="#dca77d" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M85 20l5 -7m-1 10l8 -3" stroke="#dca77d" stroke-width="3" stroke-linecap="round"/>':moodId==="dance"?'<path d="M20 74l-9 -7m68 8l10 -9" stroke="#dca77d" stroke-width="7" stroke-linecap="round"/>':moodId==="happy"?'<path d="M79 20l3 -7m5 13l7 -2" stroke="#e6b34f" stroke-width="3" stroke-linecap="round"/>':'';
- return '<div class="sticker-figure '+sizeClass+'" data-mood="'+cfg.id+'"><svg viewBox="0 0 104 112" role="img" aria-label="'+cfg.name+' avatar sticker"><defs><linearGradient id="'+uid+'helmet" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".48" stop-color="'+color+'"/><stop offset="1" stop-color="#344b73"/></linearGradient><linearGradient id="'+uid+'suit" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#bac8dc"/></linearGradient><radialGradient id="'+uid+'glass"><stop stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="'+color+'" stop-opacity=".2"/></radialGradient></defs><ellipse cx="52" cy="103" rx="28" ry="5" fill="#263a5b" opacity=".13"/><g class="character-core">'+accessory+'<path d="M24 107q0 -29 28 -29t28 29" fill="url(#'+uid+'suit)" stroke="#8799b5" stroke-width="2"/><path d="M39 88l13 10 13 -10" fill="none" stroke="#9aaac2" stroke-width="3"/><rect x="44" y="79" width="16" height="12" rx="6" fill="#dca77d"/><circle cx="52" cy="51" r="31" fill="url(#'+uid+'helmet)" stroke="#7186a7" stroke-width="2.5"/><circle cx="52" cy="51" r="24" fill="url(#'+uid+'glass)" stroke="#ffffff" stroke-opacity=".9" stroke-width="2"/><path d="M35 38q12 -13 28 -6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>'+eyes+mouth+'<circle cx="31" cy="57" r="3" fill="#f3a2a8" opacity=".75"/><circle cx="73" cy="57" r="3" fill="#f3a2a8" opacity=".75"/><rect x="18" y="47" width="7" height="15" rx="3" fill="#d7e0ee" stroke="#8295b3"/><rect x="79" y="47" width="7" height="15" rx="3" fill="#d7e0ee" stroke="#8295b3"/></g></svg></div>';
-}
-function renderStickerStudio(){
- $("#stickerAvatarPreview").innerHTML=stickerArtwork(activeSticker.id)+'<span id="stickerMoodPreview">'+activeSticker.label+'</span>';
- document.querySelectorAll(".sticker-mood").forEach(btn=>{
-  btn.classList.toggle("selected",btn.dataset.sticker===activeSticker.id);
-  btn.querySelector("span").innerHTML=stickerArtwork(btn.dataset.sticker);
- });
- $("#stickerMoodPreview").textContent=activeSticker.label;
-}
-function appendStickerBubble(moodId,time){
- const row=document.createElement("div");row.className="message-row outgoing";
- const wrap=document.createElement("div");wrap.className="bubble-wrap";
- const bubble=document.createElement("div");bubble.className="message-bubble sticker-message-bubble";bubble.innerHTML=stickerArtwork(moodId);
- const meta=document.createElement("small");meta.textContent=time+" · Sticker";
- wrap.append(bubble,meta);row.append(wrap);$("#messageArea").append(row);$("#messageArea").scrollTop=$("#messageArea").scrollHeight;
- if(demoChats[activeChat])demoChats[activeChat].messages.push(["out","[Avatar sticker: "+moodId+"]",time]);
-}
-document.querySelectorAll(".sticker-mood").forEach(btn=>btn.addEventListener("click",()=>{
- activeSticker=stickerCatalog.find(x=>x.id===btn.dataset.sticker)||stickerCatalog[0];
- renderStickerStudio();$("#stickerStudioFeedback").textContent=activeSticker.name+" ifadesi seçildi.";
+$("#stickerStudioFeedback").textContent=activeSticker.name+" ifadesi seçildi.";
 }));
 $("#sendStickerChat").onclick=()=>{
- const stickerText=user.avatar+" "+activeSticker.name+" "+activeSticker.mood;
+ const stickerText=(user.name||"K").trim().charAt(0).toLocaleUpperCase("tr-TR")+" "+activeSticker.name+" "+activeSticker.mood;
  appendStickerBubble(activeSticker.id,new Date().toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"}));
  $("#stickerStudioFeedback").textContent=activeSticker.name+" sticker'ı açık sohbete eklendi (demo).";
  showTab("chat");
@@ -1115,7 +1085,7 @@ $("#sendStickerChat").onclick=()=>{
 $("#useStickerStory").onclick=()=>{
  const viewer=$("#storyViewer");
  if(viewer.classList.contains("hidden")){showTab("home");openStory(0)}
- $("#storyReactionFeedback").textContent=user.avatar+" "+activeSticker.mood+" "+activeSticker.label+" · Sticker tepkisi seçildi (demo)";
+ $("#storyReactionFeedback").textContent=(user.name||"K").trim().charAt(0).toLocaleUpperCase("tr-TR")+" "+activeSticker.mood+" "+activeSticker.label+" · Sticker tepkisi seçildi (demo)";
  $("#stickerStudioFeedback").textContent="Sticker hikâye tepkisi olarak seçildi (demo).";
 };
 renderStickerStudio();
@@ -1604,8 +1574,8 @@ if("serviceWorker" in navigator && location.protocol!=="file:"){
  $("profileShareButton").onclick=()=>{const url=location.href.split("#")[0]+"#profile";if(navigator.share)navigator.share({title:"Kora profilim",url}).catch(()=>{});else navigator.clipboard?.writeText(url)};
  $("onlineVisible").addEventListener("change",e=>localStorage.setItem("kora.onlineVisible",String(e.target.checked)));
  $("allowRequests").addEventListener("change",e=>localStorage.setItem("kora.allowRequests",String(e.target.checked)));
- const storyPhoto=$("storyPhotoOption");if(storyPhoto)storyPhoto.querySelector("input").addEventListener("change",()=>{user.storyIdentity="photo";updateStoryIdentityUI()});
- $("storyAvatarOption").querySelector("input").addEventListener("change",()=>{user.storyIdentity="avatar";updateStoryIdentityUI()});
+ const storyPhoto=$("storyPhotoOption");if(storyPhoto)storyPhoto.querySelector("input").addEventListener("change",()=>{"photo"="photo";updateStoryIdentityUI()});
+ $("storyAvatarOption").querySelector("input").addEventListener("change",()=>{"photo"="avatar";updateStoryIdentityUI()});
  $("profilePrivate").checked=false;
 
  async function loadStories(){
