@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   actions: write
   pages: write
   id-token: write
@@ -40,12 +40,14 @@ jobs:
           if (errors.length) { console.error(errors.join('\\n')); process.exitCode = 1; }
           else console.log('All ' + scripts.length + ' inline scripts passed syntax validation.');
           NODE
-      - name: Upload syntax report
+      - name: Publish syntax report for diagnosis
         if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: kora-js-check-report
-          path: js-check-report.txt
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add js-check-report.txt
+          git commit -m "Add temporary JavaScript syntax report" || true
+          git push
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
