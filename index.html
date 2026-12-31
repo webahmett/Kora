@@ -429,13 +429,9 @@ body.drawer-open .app-drawer{transform:translateX(0)}
 <aside class="app-drawer" id="appDrawer" aria-label="Ana menü" aria-hidden="true">
  <div class="drawer-head"><span class="brand"><span class="rings"></span>Kora</span><button type="button" id="drawerClose" aria-label="Menüyü kapat">×</button></div>
  <div class="drawer-caption">KEŞFET</div>
- <button class="drawer-link" type="button" data-tab="worlds"><span>🌆</span> 3D Şehir Haritası</button>
- <button class="drawer-link" type="button" data-tab="games"><span>🎮</span> Oyunlar</button>
- <button class="drawer-link" type="button" data-tab="life"><span>🏡</span> Kora Life</button>
- <div class="drawer-caption">KORA</div>
+  <div class="drawer-caption">KORA</div>
  <button class="drawer-link" type="button" data-tab="chat"><span>💬</span> Sohbetler</button>
  <button class="drawer-link" type="button" data-tab="notifications"><span>🔔</span> Bildirimler</button>
- <button class="drawer-link" type="button" data-tab="rewards"><span>🏆</span> Ödül Merkezi</button>
  <div class="drawer-caption">HESAP</div>
  <button class="drawer-link" type="button" data-tab="profile" data-settings="true"><span>⚙️</span> Ayarlar</button>
  <button class="drawer-link" type="button" id="drawerLogout"><span>↪</span> Çıkış yap</button>
@@ -545,18 +541,14 @@ body.drawer-open .app-drawer{transform:translateX(0)}
   <div class="garage-note">Bu bölüm prototipte cihazında saklanan evcil hayvan seçimi ve etkileşimleridir. Gerçek 3D hayvan davranışları ve çok oyunculu dünyada diğer oyunculara görünmesi oyun altyapısı aşamasında geliştirilecek.</div>
  </div></section>\n
 <section class="section" id="chat">
- <div class="welcome"><div><div class="eyebrow">KORA CONNECT · 04</div><h1>Sohbetlerin.</h1><p>Arkadaşlarınla aynı yerde buluş.</p></div><button class="ghost" id="newChatBtn">＋ Yeni sohbet</button></div>
+ <div class="welcome"><div><div class="eyebrow">KORA · SOHBET</div><h1>Sohbetlerin.</h1><p>Bağlantıların ve konuşmaların burada.</p></div><button class="ghost" id="newChatBtn">＋ Yeni sohbet</button></div>
+ <div class="panel" style="margin-bottom:18px"><div class="social-head"><div><h3>Hikâyeler</h3><div class="muted">Paylaşıldıkça burada görünecek.</div></div></div><div class="story-strip" id="storyStrip"><button class="story-card story-add" type="button" id="addStoryButton"><span class="story-tile story-add-tile"><span>＋</span></span><b>Hikâye ekle</b></button></div></div>
  <div class="chat-shell">
   <aside class="chat-sidebar panel">
    <div class="chat-sidebar-head"><div><h3>Mesajlar</h3><div class="muted">Kora bağlantı merkezi</div></div><button class="icon-button" id="newGroupBtn" aria-label="Yeni grup">＋</button></div>
    <label class="chat-search"><span>⌕</span><input id="chatSearch" placeholder="Sohbetlerde ara..."></label>
    <div class="chat-filters"><button class="filter-chip active" data-filter="all">Tümü</button><button class="filter-chip" data-filter="unread">Okunmamış</button><button class="filter-chip" data-filter="groups">Gruplar</button></div>
-   <div id="chatList" class="chat-list">
-    <button class="chat-person active" data-chat="ece" data-kind="person"><span class="chat-avatar">E</span><span class="chat-person-copy"><b>Ece</b><small>Avatarın çok güzel olmuş! ✨</small></span><time>12:42</time></button>
-    <button class="chat-person" data-chat="mert" data-kind="person"><span class="chat-avatar avatar-lilac">M</span><span class="chat-person-copy"><b>Mert</b><small>Akşam oyuna girelim mi?</small></span><time>11:30</time></button>
-    <button class="chat-person" data-chat="kora" data-kind="group"><span class="chat-avatar avatar-gold">K</span><span class="chat-person-copy"><b>Kora Ekibi</b><small>Yeni dünya güncellemesi!</small></span><time>Dün</time></button>
-    <button class="chat-person" data-chat="deniz" data-kind="person"><span class="chat-avatar avatar-green">D</span><span class="chat-person-copy"><b>Deniz</b><small>Sonra konuşuruz 👋</small></span><time>Pzt</time></button>
-   </div>
+   <div id="chatList" class="chat-list"></div>
    <div class="chat-side-note">Örnek sohbetler · Gerçek kullanıcıya bağlı değil</div>
   </aside>
   <section class="conversation panel">
@@ -694,7 +686,7 @@ body.drawer-open .app-drawer{transform:translateX(0)}
 </section>
 
 </main><nav class="bottom-nav nav" aria-label="Alt menü">
- <button class="active" type="button" data-tab="home"><span class="nav-icon">▤</span><span>Gönderiler</span></button>
+ <button class="active" type="button" data-tab="chat"><span class="nav-icon">💬</span><span>Sohbet</span></button>
  <button type="button" data-tab="search"><span class="nav-icon">⌕</span><span>Arama</span></button>
  <button type="button" data-tab="friends"><span class="nav-icon">♧</span><span>Arkadaşlar</span></button>
  <button type="button" data-tab="profile"><span class="nav-icon">◉</span><span>Profil</span></button>
@@ -774,7 +766,7 @@ authForm.onsubmit=async e=>{
   feedback.textContent=msg.includes("invalid login")?"E-posta veya şifre hatalı.":msg.includes("already registered")?"Bu e-posta ile zaten hesap var. Giriş yapmayı dene.":msg.includes("duplicate")||msg.includes("unique")?"Bu kullanıcı adı alınmış. Başka bir ad dene.":(err.message||"İşlem tamamlanamadı. Bilgilerini kontrol edip tekrar dene.");
  }finally{submit.disabled=false}
 };
-function enterApp(){saveKoraSession();$("#auth").classList.add("hidden");$("#onboarding").classList.add("hidden");$("#productTour").classList.add("hidden");$("#app").classList.remove("hidden");$("#topName").textContent=user.name;$("#hello").textContent="Merhaba, "+user.name+"." ;$("#homeHello").textContent="Merhaba, "+user.name+".";$("#profileName").textContent=user.name;$("#profileEmail").textContent=user.email;syncAvatar();showTab("home");window.KoraRewards?.onLogin()}
+function enterApp(){saveKoraSession();$("#auth").classList.add("hidden");$("#onboarding").classList.add("hidden");$("#productTour").classList.add("hidden");$("#app").classList.remove("hidden");$("#topName").textContent=user.name;$("#hello").textContent="Merhaba, "+user.name+"." ;$("#homeHello").textContent="Merhaba, "+user.name+".";$("#profileName").textContent=user.name;$("#profileEmail").textContent=user.email;syncAvatar();showTab("chat")}
 let onboardingStep=0;const selectedInterests=new Set(["Sohbet","Sanal dünyalar"]);
 function startOnboarding(){$("#auth").classList.add("hidden");$("#app").classList.add("hidden");$("#productTour").classList.add("hidden");$("#onboarding").classList.remove("hidden");$("#onboardName").value=user.name;onboardingStep=0;renderOnboarding()}
 function renderOnboarding(){document.querySelectorAll(".onboard-step").forEach((s,i)=>s.classList.toggle("active",i===onboardingStep));document.querySelectorAll("#onboardDots i").forEach((d,i)=>d.classList.toggle("active",i===onboardingStep));$("#onboardProgress").style.width=((onboardingStep+1)/5*100)+"%";$("#onboardBack").style.visibility=onboardingStep===0?"hidden":"visible";$("#onboardNext").innerHTML=onboardingStep===4?'Kora\'ya başla <span>↗</span>':'Devam et <span>↗</span>';$("#onboardSkip").textContent=onboardingStep===4?"Şimdi başla":"Şimdilik geç";$("#finishAvatar").textContent=user.avatar;$("#finishMessage").textContent=user.name+", Kora dünyan hazır. Keşfetmeye başlayabilirsin."}
@@ -864,16 +856,7 @@ $("#profilePhotoInput").addEventListener("change",e=>{
  const reader=new FileReader();reader.onload=()=>{user.profilePhoto=String(reader.result);updateStoryIdentityUI();if(user.storyIdentity==="photo")$("#storyIdentityFeedback").textContent="Fotoğrafın seçildi. Yeni hikâyelerinde bu fotoğraf görünecek."};reader.readAsDataURL(file);
 });
 updateStoryIdentityUI();
-const demoStories=[
- {name:"Ece",avatar:"E",time:"Şimdi",text:"Bugün yeni yerler keşfetmek için harika bir gün. ✨",tone:0},
- {name:"Mert",avatar:"M",time:"2 sa önce",text:"Kora City'de görüşürüz! Yeni oyun alanını denemeliyiz. 🎮",tone:1},
- {name:"Deniz",avatar:"D",time:"Bugün",text:"Biraz mola, biraz doğa… 🌿",tone:2}
-];
-let storyItems=demoStories.slice(),storyIndex=0,storyMediaDraft=null,storyMediaUrl="",storyReactions={},storyViewers={
- 0:[{name:"Mert",avatar:"🧑🏽‍🎨",time:"Az önce",reaction:"🔥"},{name:"Deniz",avatar:"🧑🏼‍💻",time:"12 dk önce",reaction:"👏"}],
- 1:[{name:"Ece",avatar:"🧑🏻‍🚀",time:"25 dk önce",reaction:"❤️"}],
- 2:[{name:"Ece",avatar:"🧑🏻‍🚀",time:"Bugün",reaction:"😍"}]
-};
+let storyItems=[],storyIndex=0,storyMediaDraft=null,storyMediaUrl="",storyReactions={},storyViewers={};
 function renderStory(index){
  if(!storyItems.length)return;
  storyIndex=(index+storyItems.length)%storyItems.length;
@@ -1016,13 +999,8 @@ syncAvatar=function(){oldSyncAvatar();setLifeAvatar()};
 
 
 /* Kora chat and call visual prototype */
-const demoChats={
- ece:{name:"Ece",avatar:"E",presence:"Kora'da · örnek kişi",kind:"person",messages:[["in","Selam! Kora'da avatarını gördüm. ✨","12:40"],["out","Teşekkürler! Yeni düzenledim.","12:41"],["in","Avatarın çok güzel olmuş! 🌟","12:42"]]},
- mert:{name:"Mert",avatar:"M",presence:"Son görülme: az önce · örnek kişi",kind:"person",messages:[["in","Akşam oyuna girelim mi?","11:30"]]},
- kora:{name:"Kora Ekibi",avatar:"K",presence:"Grup · 8 örnek üye",kind:"group",messages:[["in","Kora Ekibi","Dün"],["in","Yeni dünya güncellemesi!","Dün"]]},
- deniz:{name:"Deniz",avatar:"D",presence:"Son görülme: dün · örnek kişi",kind:"person",messages:[["in","Sonra konuşuruz 👋","Pzt"]]}
-};
-let activeChat="ece", callInterval=null, callSeconds=0, muted=false, speaker=false, camera=true;
+const demoChats={};
+let activeChat="", callInterval=null, callSeconds=0, muted=false, speaker=false, camera=true;
 function renderConversation(key){
  const data=demoChats[key]; if(!data)return; activeChat=key;
  document.querySelectorAll(".chat-person").forEach(b=>b.classList.toggle("active",b.dataset.chat===key));
@@ -1370,3 +1348,26 @@ if("serviceWorker" in navigator && location.protocol!=="file:"){
 })();
 </script>
 </body></html>
+<style>
+/* Social-only Kora interface */
+#home,#worlds,#games,#life,#rewards{display:none!important}
+#appDrawer [data-tab="worlds"],#appDrawer [data-tab="games"],#appDrawer [data-tab="life"],#appDrawer [data-tab="rewards"]{display:none!important}
+.gece-promo,.home-world-heading,.home-world-grid,.game-island,.pet-section{display:none!important}
+.bottom-nav [data-tab="home"]{display:none!important}
+#chat.section{display:block}
+#chat.section:not(.active){display:none!important}
+.chat-side-note{display:none!important}
+</style>
+<script>
+(()=> {
+ const $=id=>document.getElementById(id);
+ document.querySelectorAll('#appDrawer [data-tab="worlds"],#appDrawer [data-tab="games"],#appDrawer [data-tab="life"],#appDrawer [data-tab="rewards"]').forEach(x=>x.remove());
+ document.querySelectorAll('[data-go="worlds"],[data-go="games"],[data-go="life"],[data-tab="worlds"],[data-tab="games"],[data-tab="life"],[data-tab="rewards"]').forEach(x=>x.remove());
+ const list=$("chatList");if(list)list.replaceChildren();
+ const strip=$("storyStrip");if(strip)strip.querySelectorAll("[data-story]").forEach(x=>x.remove());
+ const area=$("messageArea");if(area){area.replaceChildren();const empty=document.createElement("div");empty.className="muted";empty.textContent="Bir sohbet seçtiğinde mesajların burada görünecek.";area.append(empty)}
+ const input=$("messageInput");if(input)input.disabled=true;
+ const send=$("messageForm")?.querySelector('button[type="submit"]');if(send)send.disabled=true;
+ document.querySelectorAll(".prototype-note,.chat-demo-note,.call-demo-note").forEach(x=>{if(/demo|prototip|örnek/i.test(x.textContent))x.remove()});
+})();
+</script>
