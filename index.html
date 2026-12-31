@@ -576,9 +576,9 @@ body.drawer-open .app-drawer{transform:translateX(0)}
  <div class="call-overlay hidden" id="callOverlay">
   <div class="call-card">
    <div class="call-topline"><span class="rings"></span><b>Kora araması</b><button class="icon-button" id="closeCall" aria-label="Kapat">×</button></div>
-   <div class="call-profile"><div class="call-avatar" id="callAvatar">E</div><h2 id="callName">Ece</h2><p id="callStatus">Aranıyor...</p><span id="callTimer" class="call-timer"></span></div>
+   <div class="call-profile"><div class="call-avatar" id="callAvatar">E</div><h2 id="callName">Kora kullanıcısı</h2><p id="callStatus">Aranıyor...</p><span id="callTimer" class="call-timer"></span></div>
    <div class="call-controls" id="activeCallControls"><button class="call-control" id="muteCall"><span>♩</span><small>Mikrofon</small></button><button class="call-control" id="speakerCall"><span>◖</span><small>Hoparlör</small></button><button class="call-control" id="cameraCall"><span>▣</span><small>Kamera</small></button><button class="call-control end-call" id="endCall"><span>☎</span><small>Kapat</small></button></div><div class="call-controls hidden" id="incomingCallControls"><button class="call-control end-call" id="declineIncoming"><span>☎</span><small>Reddet</small></button><button class="call-control answer-call" id="answerIncoming"><span>☎</span><small>Yanıtla</small></button></div>
-   <div class="call-demo-note">Arama ekranı önizlemesi · Gerçek ses/video bağlantısı henüz etkin değil.</div>
+   <div class="call-demo-note">Sesli ve görüntülü arama altyapısı henüz tamamlanmadı.</div>
   </div>
  </div>
  <div class="small-modal hidden" id="chatModal"><div class="small-modal-card"><button class="icon-button modal-close" id="closeChatModal">×</button><h3 id="chatModalTitle">Yeni sohbet</h3><p class="muted" id="chatModalText">Kişi veya grup seçimi tasarım önizlemesidir.</p><label class="field"><span>Kullanıcı adı veya grup adı</span><input id="newChatName" placeholder="Örn. ahmet veya Kora Ekibi"></label><button class="primary" id="createChatConfirm">Devam et</button></div></div>
@@ -706,13 +706,13 @@ body.drawer-open .app-drawer{transform:translateX(0)}
   <div class="composer-head"><div><span class="eyebrow">KORA MOMENTS</span><h2>Görüntüleyenler</h2></div><button type="button" class="story-close-light" id="viewersClose" aria-label="Kapat">×</button></div>
   <p class="muted" id="viewersSummary">Bu hikâyeyi gören kişiler</p>
   <div id="viewersList" class="viewers-list"></div>
-  <p class="prototype-note">Görüntüleyen ve tepki bilgileri bu prototipte örnek veridir. Gerçek kullanıcılarla senkronizasyon için sunucu bağlantısı gereklidir.</p>
+  <p class="prototype-note">Hikâye görüntüleyenleri ve tepkilerinin sunucu kaydı henüz tamamlanmadı.</p>
  </div>
 </div>
 <div class="small-modal hidden story-viewer" id="storyViewer" role="dialog" aria-modal="true" aria-label="Hikâye görüntüleyici">
  <div class="story-stage" id="storyStage">
   <div class="story-progress" id="storyProgress"></div>
-  <div class="story-top"><div class="story-author"><span class="story-author-avatar" id="storyAuthorAvatar">E</span><span><b id="storyAuthor">Ece</b><small id="storyTime">Şimdi</small></span></div><button class="story-close" id="storyClose" type="button" aria-label="Hikâyeyi kapat">×</button></div>
+  <div class="story-top"><div class="story-author"><span class="story-author-avatar" id="storyAuthorAvatar">E</span><span><b id="storyAuthor">Kora kullanıcısı</b><small id="storyTime">Şimdi</small></span></div><button class="story-close" id="storyClose" type="button" aria-label="Hikâyeyi kapat">×</button></div>
   <div class="story-copy"><span class="story-kicker">KORA MOMENTS</span><p id="storyText"></p></div>
   <div class="story-controls"><button id="storyPrev" type="button" aria-label="Önceki hikâye">‹</button><button id="storyNext" type="button" aria-label="Sonraki hikâye">›</button></div>
   <div class="story-reaction-area"><div class="story-stickers" aria-label="Avatar tepkileri"><button type="button" data-reaction="🧑🏻‍🚀✨" aria-label="Avatar yıldız tepkisi">🧑🏻‍🚀✨</button><button type="button" data-reaction="🧑🏽‍🎨👏" aria-label="Avatar alkış tepkisi">🧑🏽‍🎨👏</button><button type="button" data-reaction="🧑🏼‍💻💙" aria-label="Avatar kalp tepkisi">🧑🏼‍💻💙</button></div><div class="story-emoji-reactions"><button type="button" data-reaction="❤️">❤️</button><button type="button" data-reaction="😂">😂</button><button type="button" data-reaction="🔥">🔥</button><button type="button" data-reaction="👏">👏</button><button type="button" data-reaction="😍">😍</button></div><span id="storyReactionFeedback" aria-live="polite"></span></div>
