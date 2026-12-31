@@ -593,42 +593,56 @@ body.drawer-open .app-drawer{transform:translateX(0)}
  <div class="small-modal hidden" id="chatModal"><div class="small-modal-card"><button class="icon-button modal-close" id="closeChatModal">×</button><h3 id="chatModalTitle">Yeni sohbet</h3><p class="muted" id="chatModalText">Kişi veya grup seçimi tasarım önizlemesidir.</p><label class="field"><span>Kullanıcı adı veya grup adı</span><input id="newChatName" placeholder="Örn. ahmet veya Kora Ekibi"></label><button class="primary" id="createChatConfirm">Devam et</button></div></div>
 </section>
 
+
 <section class="section" id="profile">
- <div class="welcome"><div><div class="eyebrow">KORA · HESAP</div><h1>Profilin.</h1><p>Hesap bilgilerini ve gizlilik tercihlerini yönet.</p></div></div>
- <section class="panel kora-admin-panel hidden" id="koraAdminPanel" style="max-width:720px;margin-bottom:18px">
-  <div class="social-head"><div><h3>Kora doğrulama yönetimi</h3><div class="muted">Kullanıcı adıyla hesap ara, mavi tik ver veya kaldır.</div></div><span class="social-count">Yönetici</span></div>
-  <div class="admin-verify-search"><input id="adminUserSearch" type="search" placeholder="Kullanıcı adı ara (en az 2 karakter)"><button type="button" class="primary" id="adminSearchBtn">Ara</button></div>
+ <div class="profile-topline"><div><div class="eyebrow">KORA · PROFİL</div><h1>Profil</h1></div><button type="button" class="profile-settings-trigger" id="profileSettingsToggle" aria-label="Profil ayarları" title="Ayarlar">⚙</button></div>
+ <section class="panel kora-admin-panel hidden" id="koraAdminPanel" style="max-width:720px;margin:0 auto 18px">
+  <div class="social-head"><div><h3>Kora doğrulama yönetimi</h3><div class="muted">Kullanıcı ara, mavi tik ver veya kaldır.</div></div><span class="social-count">Yönetici</span></div>
+  <div class="admin-verify-search"><input id="adminUserSearch" type="search" placeholder="Kullanıcı adı ara"><button type="button" class="primary" id="adminSearchBtn">Ara</button></div>
   <div id="adminVerifyStatus" class="muted" aria-live="polite"></div><div id="adminVerifyResults" class="admin-verify-results"></div>
  </section>
- <div class="profile-layout">
-  <section class="panel profile-card">
-   <div class="profile-card-head"><div class="profile-avatar-large" id="profileAvatar">K</div><div><h2><span id="profileName">Kullanıcı</span> <span id="profileVerifiedBadge" class="kora-verified-badge" title="Kora tarafından doğrulanmış hesap" aria-label="Doğrulanmış hesap" hidden>✓</span></h2><div class="muted" id="profileHandle">@kullanici</div><div class="muted" id="profileEmail"></div></div></div>
-   <div class="profile-bio-display" id="profileBioDisplay">Henüz bir biyografi eklenmedi.</div>
-   <form id="profileEditForm" class="profile-edit-form">
-    <h3>Profili düzenle</h3>
-    <label class="field"><span>Görünen ad</span><input id="editDisplayName" maxlength="40" required placeholder="Adın"></label>
-    <label class="field"><span>Kullanıcı adı</span><input id="editUsername" maxlength="24" minlength="3" pattern="[a-zA-Z0-9_]+" required placeholder="kullanici_adi"><small>3–24 karakter; harf, rakam ve alt çizgi.</small></label>
-    <label class="field"><span>Biyografi</span><textarea id="editBio" maxlength="160" rows="3" placeholder="Kendinden kısaca bahset…"></textarea><small>En fazla 160 karakter.</small></label>
-    <button class="primary" type="submit" id="saveProfileBtn">Değişiklikleri kaydet</button>
-    <p class="muted" id="profileEditStatus" aria-live="polite"></p>
-   </form>
-  </section>
-  <section class="panel profile-settings">
-   <h3>Gizlilik</h3>
-   <label class="privacy-row"><span><b>Özel hesap</b><small>Açıldığında profilin ve paylaşımların yalnızca onayladığın kişilerce görülebilir.</small></span><input type="checkbox" id="profilePrivate"></label>
-   <label class="privacy-row"><span><b>Çevrim içi durumunu göster</b><small>Çevrim içi görünürlüğünü yönet.</small></span><input type="checkbox" id="onlineVisible" checked></label>
-   <label class="privacy-row"><span><b>Arkadaşlık isteklerine izin ver</b><small>Diğer kullanıcılar sana istek gönderebilsin.</small></span><input type="checkbox" id="allowRequests" checked></label>
-   <div class="muted" id="privacyFeedback" aria-live="polite">Gizlilik ayarların.</div>
-   <hr class="profile-divider">
-   <h3>Görünüm</h3>
-   <label class="privacy-row"><span><b>Uygulama teması</b><small>Cihaz ayarını takip et veya tema seç.</small></span><select id="koraThemeChoice" class="profile-select"><option value="system">Cihaz ayarı</option><option value="light">Açık tema</option><option value="dark">Koyu tema</option></select></label>
-   <hr class="profile-divider">
-   <h3>Hikâye görünümü</h3><p class="muted">Hikâyelerinde adının yanında hangi görselin gösterileceğini seç.</p>
-   <div class="story-identity-options">
-    <label class="story-identity-option selected" id="storyAvatarOption"><input type="radio" name="storyIdentity" value="avatar" checked><span class="identity-preview identity-avatar">A</span><span><b>Baş harfim</b><small>Adının ilk harfi gösterilir.</small></span></label>
-    <label class="story-identity-option" id="storyPhotoOption"><input type="radio" name="storyIdentity" value="photo"><span class="identity-preview identity-photo">◉</span><span><b>Profil görselim</b><small>Profil fotoğrafı altyapısı eklendiğinde kullanılacak.</small></span></label>
+ <div class="profile-public" id="profilePublicView">
+  <section class="panel profile-hero">
+   <div class="profile-identity">
+    <button type="button" class="profile-photo-button" id="profilePhotoButton" aria-label="Profil fotoğrafını değiştir"><span id="profileAvatar">K</span><i>＋</i></button>
+    <input id="profilePhotoUpload" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+    <div class="profile-identity-text"><h2><span id="profileName">Kullanıcı</span> <span id="profileVerifiedBadge" class="kora-verified-badge" title="Doğrulanmış hesap" aria-label="Doğrulanmış hesap" hidden>✓</span></h2><div id="profileHandle" class="muted">@kullanici</div><div id="profileEmail" class="muted"></div></div>
    </div>
+   <p class="profile-bio-display" id="profileBioDisplay">Henüz bir biyografi eklenmedi.</p>
+   <div class="profile-stats"><div><b id="profilePostCount">0</b><span>Gönderi</span></div><div><b id="profileFollowerCount">0</b><span>Takipçi</span></div><div><b id="profileFollowingCount">0</b><span>Takip</span></div></div>
+   <div class="profile-actions"><button type="button" class="primary" id="profileEditOpen">Profili düzenle</button><button type="button" class="ghost" id="profileShareButton">Profili paylaş</button></div>
   </section>
+  <section class="profile-highlights panel"><div class="profile-section-heading"><h3>Öne çıkanlar</h3><button type="button" class="profile-add-highlight" id="addHighlightButton" aria-label="Öne çıkan ekle">＋</button></div><div id="profileHighlights" class="profile-highlight-list"><span class="muted">Henüz öne çıkan yok.</span></div></section>
+  <section class="profile-posts panel"><div class="profile-section-heading"><h3>Gönderiler</h3><button type="button" class="ghost" id="profileAddPost">＋ Gönderi ekle</button></div><input id="profilePostUpload" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm" hidden><div id="profilePostGrid" class="profile-post-grid"><div class="profile-empty">Henüz gönderi paylaşmadın.</div></div></section>
+ </div>
+ <div class="profile-settings-view hidden" id="profileSettingsView">
+  <div class="profile-settings-heading"><button type="button" class="ghost" id="profileSettingsBack">← Profile dön</button><h2>Profil ayarları</h2></div>
+  <div class="profile-settings-grid">
+   <section class="panel profile-settings">
+    <h3>Hesap bilgileri</h3>
+    <form id="profileEditForm" class="profile-edit-form">
+     <label class="field"><span>Görünen ad</span><input id="editDisplayName" maxlength="40" required></label>
+     <label class="field"><span>Kullanıcı adı</span><input id="editUsername" maxlength="24" minlength="3" pattern="[a-zA-Z0-9_]+" required><small>3–24 karakter; harf, rakam ve alt çizgi.</small></label>
+     <label class="field"><span>Biyografi</span><textarea id="editBio" maxlength="160" rows="3" placeholder="Kendinden kısaca bahset…"></textarea></label>
+     <button class="primary" type="submit" id="saveProfileBtn">Değişiklikleri kaydet</button><p class="muted" id="profileEditStatus" aria-live="polite"></p>
+    </form>
+   </section>
+   <section class="panel profile-settings">
+    <h3>Gizlilik</h3>
+    <label class="privacy-row"><span><b>Özel hesap</b><small>Profilini ve paylaşımlarını kimlerin görebileceğini yönet.</small></span><input type="checkbox" id="profilePrivate"></label>
+    <label class="privacy-row"><span><b>Çevrim içi durumunu göster</b></span><input type="checkbox" id="onlineVisible" checked></label>
+    <label class="privacy-row"><span><b>Arkadaşlık isteklerine izin ver</b></span><input type="checkbox" id="allowRequests" checked></label>
+    <p class="muted" id="privacyFeedback" aria-live="polite"></p>
+    <hr class="profile-divider"><h3>Görünüm</h3>
+    <label class="privacy-row"><span><b>Uygulama teması</b><small>Cihaz ayarını takip et veya tema seç.</small></span><select id="koraThemeChoice" class="profile-select"><option value="system">Cihaz ayarı</option><option value="light">Açık tema</option><option value="dark">Koyu tema</option></select></label>
+    <hr class="profile-divider"><h3>Dil</h3><label class="privacy-row"><span><b>Uygulama dili</b><small>Türkçe ilk sırada, diğer diller alfabetik.</small></span><select id="koraLanguageChoice" class="profile-select"></select></label>
+    <hr class="profile-divider"><h3>Hikâye görünümü</h3>
+    <div class="story-identity-options">
+     <label class="story-identity-option selected" id="storyAvatarOption"><input type="radio" name="storyIdentity" value="avatar" checked><span class="identity-preview identity-avatar">A</span><span><b>Baş harfim</b><small>Hikâyelerinde baş harfin gösterilir.</small></span></label>
+     <label class="story-identity-option" id="storyPhotoOption"><input type="radio" name="storyIdentity" value="photo"><span class="identity-preview identity-photo">◉</span><span><b>Profil fotoğrafım</b><small>Hikâyelerinde profil fotoğrafın gösterilir.</small></span></label>
+    </div><p class="muted" id="storyIdentityFeedback"></p>
+   </section>
+  </div>
  </div>
 </section>
 <section class="section" id="friends">
@@ -1541,3 +1555,82 @@ if("serviceWorker" in navigator && location.protocol!=="file:"){
 /* Ensure the social chat view is visible after authentication. */
 #chat.section.active{display:block!important;visibility:visible!important;opacity:1!important}
 </style>
+
+<style>
+.profile-topline{max-width:760px;margin:0 auto 18px;display:flex;align-items:center;justify-content:space-between}.profile-topline h1{margin:4px 0;font-size:30px;letter-spacing:-.05em}
+.profile-settings-trigger{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--paper);color:var(--ink);font-size:21px;cursor:pointer;box-shadow:0 4px 18px #1018280b}
+.profile-public,.profile-settings-view{max-width:760px;margin:0 auto}.profile-hero{padding:24px}.profile-identity{display:flex;align-items:center;gap:18px}.profile-photo-button{position:relative;width:100px;height:100px;flex:0 0 100px;border:0;padding:0;border-radius:50%;background:var(--soft);color:var(--ink);font-size:34px;font-weight:800;overflow:visible;cursor:pointer}.profile-photo-button>span{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;overflow:hidden}.profile-photo-button img{width:100%;height:100%;object-fit:cover}.profile-photo-button i{position:absolute;right:0;bottom:0;width:28px;height:28px;border-radius:50%;background:var(--ink);color:white;border:3px solid var(--paper);font-style:normal;display:grid;place-items:center;font-size:18px}
+.profile-identity-text h2{margin:0 0 5px;font-size:23px}.profile-bio-display{white-space:pre-wrap;margin:18px 0;color:var(--ink);line-height:1.5}.profile-stats{display:flex;justify-content:space-around;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.profile-stats div{display:grid;text-align:center;gap:3px}.profile-stats b{font-size:19px}.profile-stats span{font-size:12px;color:var(--muted)}.profile-actions{display:flex;gap:10px;margin-top:16px}.profile-actions button{flex:1}
+.profile-highlights,.profile-posts{margin-top:16px;padding:20px}.profile-section-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.profile-section-heading h3{margin:0}.profile-add-highlight{width:48px;height:48px;border:1px solid var(--line);border-radius:50%;background:var(--soft);font-size:24px;color:var(--ink);cursor:pointer}.profile-highlight-list{display:flex;gap:16px;overflow:auto}.profile-highlight-item{width:70px;flex:0 0 70px;text-align:center;font-size:12px}.profile-highlight-cover{width:66px;height:66px;border:2px solid var(--line);border-radius:50%;display:grid;place-items:center;margin:0 auto 6px;background:var(--soft);overflow:hidden}.profile-highlight-cover img{width:100%;height:100%;object-fit:cover}
+.profile-post-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}.profile-post-grid img,.profile-post-grid video{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:var(--soft)}.profile-empty{grid-column:1/-1;padding:34px 10px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}.profile-settings-heading{display:flex;align-items:center;gap:12px;margin-bottom:16px}.profile-settings-heading h2{font-size:22px;margin:0}.profile-settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.profile-settings{padding:20px;min-width:0}.profile-settings h3{margin:0 0 14px}.profile-edit-form{display:grid;gap:12px}.profile-edit-form .field{display:grid;gap:6px}.profile-edit-form input,.profile-edit-form textarea,.profile-select{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--paper);color:var(--ink);font:inherit}.profile-edit-form small,.privacy-row small{font-size:11px;color:var(--muted)}.privacy-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.privacy-row span{display:grid;gap:4px}.profile-divider{border:0;border-top:1px solid var(--line);margin:16px 0}.story-identity-options{display:grid;gap:8px}.story-identity-option{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:12px}.story-identity-option input{margin-right:2px}.identity-preview{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--soft)}
+@media(max-width:640px){.profile-hero{padding:18px}.profile-identity{gap:13px}.profile-photo-button{width:82px;height:82px;flex-basis:82px}.profile-settings-grid{grid-template-columns:1fr}.profile-posts,.profile-highlights{padding:15px}.profile-topline h1{font-size:26px}}
+</style>
+<script>
+(()=>{
+ const $=id=>document.getElementById(id),sup=window.koraSupabase;
+ if(!sup)return;
+ const LANGS=[["tr","Türkçe"],["de","Almanca"],["ar","Arapça"],["zh","Çince"],["id","Endonezce"],["fr","Fransızca"],["hi","Hintçe"],["en","İngilizce"],["es","İspanyolca"],["it","İtalyanca"],["ja","Japonca"],["ko","Korece"],["pt","Portekizce"],["ru","Rusça"],["ur","Urduca"]];
+ const T={
+ tr:{profile:"Profil",edit:"Profili düzenle",share:"Profili paylaş",posts:"Gönderiler",followers:"Takipçi",following:"Takip",highlights:"Öne çıkanlar",settings:"Profil ayarları",back:"Profile dön",account:"Hesap bilgileri",privacy:"Gizlilik",appearance:"Görünüm",language:"Dil",save:"Değişiklikleri kaydet",name:"Görünen ad",username:"Kullanıcı adı",bio:"Biyografi",private:"Özel hesap",theme:"Uygulama teması",system:"Cihaz ayarı",light:"Açık tema",dark:"Koyu tema",addPost:"＋ Gönderi ekle",empty:"Henüz gönderi paylaşmadın."},
+ en:{profile:"Profile",edit:"Edit profile",share:"Share profile",posts:"Posts",followers:"Followers",following:"Following",highlights:"Highlights",settings:"Profile settings",back:"Back to profile",account:"Account information",privacy:"Privacy",appearance:"Appearance",language:"Language",save:"Save changes",name:"Display name",username:"Username",bio:"Bio",private:"Private account",theme:"App theme",system:"Device setting",light:"Light theme",dark:"Dark theme",addPost:"＋ Add post",empty:"You haven't shared a post yet."},
+ de:{profile:"Profil",edit:"Profil bearbeiten",share:"Profil teilen",posts:"Beiträge",followers:"Follower",following:"Gefolgt",highlights:"Highlights",settings:"Profileinstellungen",back:"Zurück zum Profil",account:"Kontoinformationen",privacy:"Datenschutz",appearance:"Darstellung",language:"Sprache",save:"Änderungen speichern",name:"Anzeigename",username:"Benutzername",bio:"Biografie",private:"Privates Konto",theme:"App-Design",system:"Geräteeinstellung",light:"Helles Design",dark:"Dunkles Design",addPost:"＋ Beitrag hinzufügen",empty:"Noch keine Beiträge."},
+ es:{profile:"Perfil",edit:"Editar perfil",share:"Compartir perfil",posts:"Publicaciones",followers:"Seguidores",following:"Siguiendo",highlights:"Destacadas",settings:"Ajustes del perfil",back:"Volver al perfil",account:"Información de cuenta",privacy:"Privacidad",appearance:"Apariencia",language:"Idioma",save:"Guardar cambios",name:"Nombre visible",username:"Usuario",bio:"Biografía",private:"Cuenta privada",theme:"Tema",system:"Ajuste del dispositivo",light:"Tema claro",dark:"Tema oscuro",addPost:"＋ Añadir publicación",empty:"Aún no has publicado."},
+ fr:{profile:"Profil",edit:"Modifier le profil",share:"Partager le profil",posts:"Publications",followers:"Abonnés",following:"Abonnements",highlights:"À la une",settings:"Paramètres du profil",back:"Retour au profil",account:"Informations du compte",privacy:"Confidentialité",appearance:"Apparence",language:"Langue",save:"Enregistrer",name:"Nom affiché",username:"Nom d’utilisateur",bio:"Biographie",private:"Compte privé",theme:"Thème",system:"Réglage de l’appareil",light:"Thème clair",dark:"Thème sombre",addPost:"＋ Ajouter",empty:"Aucune publication."},
+ ar:{profile:"الملف الشخصي",edit:"تعديل الملف الشخصي",share:"مشاركة الملف",posts:"المنشورات",followers:"المتابعون",following:"يتابع",highlights:"المميزة",settings:"إعدادات الملف",back:"العودة للملف",account:"معلومات الحساب",privacy:"الخصوصية",appearance:"المظهر",language:"اللغة",save:"حفظ التغييرات",name:"الاسم المعروض",username:"اسم المستخدم",bio:"نبذة",private:"حساب خاص",theme:"المظهر",system:"إعداد الجهاز",light:"فاتح",dark:"داكن",addPost:"＋ إضافة منشور",empty:"لا توجد منشورات بعد."},
+ ru:{profile:"Профиль",edit:"Редактировать профиль",share:"Поделиться профилем",posts:"Публикации",followers:"Подписчики",following:"Подписки",highlights:"Актуальное",settings:"Настройки профиля",back:"Назад в профиль",account:"Данные аккаунта",privacy:"Конфиденциальность",appearance:"Внешний вид",language:"Язык",save:"Сохранить",name:"Отображаемое имя",username:"Имя пользователя",bio:"О себе",private:"Закрытый аккаунт",theme:"Тема",system:"Как на устройстве",light:"Светлая",dark:"Тёмная",addPost:"＋ Добавить",empty:"Публикаций пока нет."},
+ it:{profile:"Profilo",edit:"Modifica profilo",share:"Condividi profilo",posts:"Post",followers:"Follower",following:"Seguiti",highlights:"In evidenza",settings:"Impostazioni profilo",back:"Torna al profilo",account:"Informazioni account",privacy:"Privacy",appearance:"Aspetto",language:"Lingua",save:"Salva modifiche",name:"Nome visualizzato",username:"Nome utente",bio:"Biografia",private:"Account privato",theme:"Tema",system:"Impostazione dispositivo",light:"Tema chiaro",dark:"Tema scuro",addPost:"＋ Aggiungi post",empty:"Nessun post."},
+ pt:{profile:"Perfil",edit:"Editar perfil",share:"Partilhar perfil",posts:"Publicações",followers:"Seguidores",following:"A seguir",highlights:"Destaques",settings:"Definições do perfil",back:"Voltar ao perfil",account:"Informações da conta",privacy:"Privacidade",appearance:"Aparência",language:"Idioma",save:"Guardar alterações",name:"Nome de exibição",username:"Nome de utilizador",bio:"Biografia",private:"Conta privada",theme:"Tema",system:"Definição do dispositivo",light:"Tema claro",dark:"Tema escuro",addPost:"＋ Adicionar publicação",empty:"Ainda sem publicações."},
+ ja:{profile:"プロフィール",edit:"プロフィールを編集",share:"プロフィールを共有",posts:"投稿",followers:"フォロワー",following:"フォロー中",highlights:"ハイライト",settings:"プロフィール設定",back:"プロフィールに戻る",account:"アカウント情報",privacy:"プライバシー",appearance:"外観",language:"言語",save:"変更を保存",name:"表示名",username:"ユーザー名",bio:"自己紹介",private:"非公開アカウント",theme:"テーマ",system:"端末設定",light:"ライト",dark:"ダーク",addPost:"＋ 投稿を追加",empty:"投稿はまだありません。"},
+ ko:{profile:"프로필",edit:"프로필 편집",share:"프로필 공유",posts:"게시물",followers:"팔로워",following:"팔로잉",highlights:"하이라이트",settings:"프로필 설정",back:"프로필로 돌아가기",account:"계정 정보",privacy:"개인정보",appearance:"화면",language:"언어",save:"변경 사항 저장",name:"표시 이름",username:"사용자 이름",bio:"소개",private:"비공개 계정",theme:"테마",system:"기기 설정",light:"라이트",dark:"다크",addPost:"＋ 게시물 추가",empty:"게시물이 없습니다."},
+ zh:{profile:"个人主页",edit:"编辑主页",share:"分享主页",posts:"帖子",followers:"粉丝",following:"关注",highlights:"精选",settings:"主页设置",back:"返回主页",account:"账户信息",privacy:"隐私",appearance:"外观",language:"语言",save:"保存更改",name:"显示名称",username:"用户名",bio:"简介",private:"私人账户",theme:"主题",system:"跟随设备",light:"浅色",dark:"深色",addPost:"＋ 添加帖子",empty:"暂无帖子。"},
+ id:{profile:"Profil",edit:"Edit profil",share:"Bagikan profil",posts:"Postingan",followers:"Pengikut",following:"Mengikuti",highlights:"Sorotan",settings:"Pengaturan profil",back:"Kembali ke profil",account:"Informasi akun",privacy:"Privasi",appearance:"Tampilan",language:"Bahasa",save:"Simpan perubahan",name:"Nama tampilan",username:"Nama pengguna",bio:"Bio",private:"Akun privat",theme:"Tema aplikasi",system:"Pengaturan perangkat",light:"Tema terang",dark:"Tema gelap",addPost:"＋ Tambah postingan",empty:"Belum ada postingan."},
+ hi:{profile:"प्रोफ़ाइल",edit:"प्रोफ़ाइल संपादित करें",share:"प्रोफ़ाइल साझा करें",posts:"पोस्ट",followers:"फ़ॉलोअर्स",following:"फ़ॉलोइंग",highlights:"हाइलाइट्स",settings:"प्रोफ़ाइल सेटिंग",back:"प्रोफ़ाइल पर लौटें",account:"खाता जानकारी",privacy:"गोपनीयता",appearance:"दिखावट",language:"भाषा",save:"बदलाव सहेजें",name:"दिखने वाला नाम",username:"उपयोगकर्ता नाम",bio:"परिचय",private:"निजी खाता",theme:"थीम",system:"डिवाइस सेटिंग",light:"लाइट",dark:"डार्क",addPost:"＋ पोस्ट जोड़ें",empty:"अभी कोई पोस्ट नहीं।"},
+ ur:{profile:"پروفائل",edit:"پروفائل میں ترمیم",share:"پروفائل شیئر کریں",posts:"پوسٹس",followers:"فالوورز",following:"فالوونگ",highlights:"نمایاں",settings:"پروفائل کی ترتیبات",back:"پروفائل پر واپس",account:"اکاؤنٹ کی معلومات",privacy:"رازداری",appearance:"ظاہری شکل",language:"زبان",save:"تبدیلیاں محفوظ کریں",name:"ظاہر ہونے والا نام",username:"صارف نام",bio:"تعارف",private:"نجی اکاؤنٹ",theme:"تھیم",system:"ڈیوائس کی ترتیب",light:"روشن",dark:"گہرا",addPost:"＋ پوسٹ شامل کریں",empty:"ابھی کوئی پوسٹ نہیں۔"}
+ };
+ let lang=localStorage.getItem("kora.language")||"tr";
+ const sel=$("koraLanguageChoice");LANGS.forEach(([code,label])=>{const o=document.createElement("option");o.value=code;o.textContent=label;sel.append(o)});sel.value=lang;
+ function translate(){const d=T[lang]||T.tr;const set=(id,key)=>{const e=$(id);if(e)e.textContent=d[key]||T.tr[key]};set("profileTopTitle","profile");set("profileEditOpen","edit");set("profileShareButton","share");set("profilePostHeading","posts");set("profileFollowerLabel","followers");set("profileFollowingLabel","following");set("profileHighlightsHeading","highlights");set("profileSettingsTitle","settings");set("profileSettingsBack","back");set("profileAccountHeading","account");set("profilePrivacyHeading","privacy");set("profileAppearanceHeading","appearance");set("profileLanguageHeading","language");set("saveProfileBtn","save");set("editDisplayNameLabel","name");set("editUsernameLabel","username");set("editBioLabel","bio");set("profilePrivateLabel","private");set("profileAddPost","addPost");const empty=$("profilePostEmpty");if(empty)empty.textContent=d.empty}
+ sel.addEventListener("change",()=>{lang=sel.value;localStorage.setItem("kora.language",lang);translate()});
+ $("profileSettingsToggle").onclick=()=>{$("profilePublicView").classList.add("hidden");$("profileSettingsView").classList.remove("hidden")};
+ $("profileSettingsBack").onclick=()=>{$("profileSettingsView").classList.add("hidden");$("profilePublicView").classList.remove("hidden")};
+ $("profileEditOpen").onclick=()=>$("profileSettingsToggle").click();
+ $("profilePhotoButton").onclick=()=>$("profilePhotoUpload").click();
+ async function session(){const {data:{session}}=await sup.auth.getSession();if(!session)throw new Error("Oturum bulunamadı.");return session}
+ function mediaUrl(path){return sup.storage.from("kora-media").getPublicUrl(path).data.publicUrl}
+ async function upload(file,folder){const u=await session();if(file.size>20*1024*1024)throw new Error("Dosya en fazla 20 MB olabilir.");if(!/^image\/(jpeg|png|webp|gif)$|^video\/(mp4|webm|quicktime)$/.test(file.type))throw new Error("Desteklenmeyen dosya biçimi.");const ext=(file.name.split(".").pop()||"bin").toLowerCase().replace(/[^a-z0-9]/g,"");const path=u.user.id+"/"+folder+"/"+crypto.randomUUID()+"."+ext;const {error}=await sup.storage.from("kora-media").upload(path,file,{upsert:false,contentType:file.type});if(error)throw error;return path}
+ function showAvatar(url){const box=$("profileAvatar");box.replaceChildren();if(url){const im=document.createElement("img");im.src=url;im.alt="Profil fotoğrafı";box.append(im)}else box.textContent=(user.name||"K").trim().charAt(0).toLocaleUpperCase("tr-TR");}
+ $("profilePhotoUpload").addEventListener("change",async e=>{const file=e.target.files?.[0];if(!file)return;try{const u=await session(),path=await upload(file,"avatars");const {error}=await sup.from("profiles").update({avatar_url:mediaUrl(path),updated_at:new Date().toISOString()}).eq("user_id",u.user.id);if(error)throw error;user.profilePhoto=mediaUrl(path);showAvatar(user.profilePhoto);$("topAvatar").innerHTML='<img src="'+user.profilePhoto+'" alt="">';$("privacyFeedback").textContent="Profil fotoğrafın güncellendi."}catch(err){$("privacyFeedback").textContent="Fotoğraf yüklenemedi: "+err.message}finally{e.target.value=""}});
+ async function loadProfile(){
+  const u=await session();const {data:p,error}=await sup.from("profiles").select("username,display_name,bio,avatar_url,is_private,is_verified").eq("user_id",u.user.id).maybeSingle();if(error)throw error;
+  $("profileName").textContent=p?.display_name||u.user.user_metadata?.display_name||p?.username||"Kullanıcı";$("profileHandle").textContent="@"+(p?.username||"");$("profileEmail").textContent=u.user.email||"";$("profileBioDisplay").textContent=p?.bio||"";
+  $("editDisplayName").value=p?.display_name||$("profileName").textContent;$("editUsername").value=p?.username||"";$("editBio").value=p?.bio||"";$("profilePrivate").checked=!!p?.is_private;$("profileVerifiedBadge").hidden=!p?.is_verified;
+  user.profilePhoto=p?.avatar_url||"";showAvatar(user.profilePhoto);
+  const [{count:posts},{count:followers},{count:following}]=await Promise.all([
+   sup.from("kora_posts").select("*",{count:"exact",head:true}).eq("user_id",u.user.id),
+   sup.from("follows").select("*",{count:"exact",head:true}).eq("followed_id",u.user.id),
+   sup.from("follows").select("*",{count:"exact",head:true}).eq("follower_id",u.user.id)
+  ]);
+  $("profilePostCount").textContent=posts||0;$("profileFollowerCount").textContent=followers||0;$("profileFollowingCount").textContent=following||0;
+  const {data:rows}=await sup.from("kora_posts").select("id,media_path,media_type,caption,created_at").eq("user_id",u.user.id).order("created_at",{ascending:false}).limit(60);
+  const grid=$("profilePostGrid");grid.replaceChildren();
+  if(!rows?.length){const empty=document.createElement("div");empty.className="profile-empty";empty.id="profilePostEmpty";empty.textContent=(T[lang]||T.tr).empty;grid.append(empty)}
+  (rows||[]).forEach(row=>{const el=row.media_type==="video"?document.createElement("video"):document.createElement("img");el.src=mediaUrl(row.media_path);if(el.tagName==="VIDEO"){el.muted=true;el.playsInline=true}else el.alt=row.caption||"Gönderi";grid.append(el)});
+  const {data:highlights}=await sup.from("kora_highlights").select("id,title,cover_path").eq("user_id",u.user.id).order("created_at",{ascending:true});
+  const hl=$("profileHighlights");hl.replaceChildren();if(!highlights?.length){hl.textContent="Henüz öne çıkan yok."}else highlights.forEach(item=>{const el=document.createElement("div");el.className="profile-highlight-item";const cover=document.createElement("div");cover.className="profile-highlight-cover";if(item.cover_path){const img=document.createElement("img");img.src=mediaUrl(item.cover_path);cover.append(img)}else cover.textContent="✦";const title=document.createElement("span");title.textContent=item.title;el.append(cover,title);hl.append(el)});
+  translate();
+ }
+ $("profileEditForm").addEventListener("submit",async e=>{e.preventDefault();const button=$("saveProfileBtn"),status=$("profileEditStatus");button.disabled=true;status.textContent="Kaydediliyor…";try{const u=await session();const display_name=$("editDisplayName").value.trim(),username=$("editUsername").value.trim().toLowerCase(),bio=$("editBio").value.trim();if(display_name.length<2||!/^[a-z0-9_]{3,24}$/.test(username))throw new Error("Görünen ad en az 2 karakter; kullanıcı adı 3–24 karakter olmalı.");const {error}=await sup.from("profiles").update({display_name,username,bio,updated_at:new Date().toISOString()}).eq("user_id",u.user.id);if(error)throw error;await sup.auth.updateUser({data:{display_name,username}});user.name=display_name;$("topName").textContent=display_name;$("profileName").textContent=display_name;$("profileHandle").textContent="@"+username;$("profileBioDisplay").textContent=bio;status.textContent="Profilin güncellendi."}catch(err){status.textContent=err.code==="23505"?"Bu kullanıcı adı alınmış.":err.message}finally{button.disabled=false}});
+ $("profilePrivate").addEventListener("change",async e=>{try{const u=await session();const {error}=await sup.from("profiles").update({is_private:e.target.checked,updated_at:new Date().toISOString()}).eq("user_id",u.user.id);if(error)throw error;$("privacyFeedback").textContent="Gizlilik ayarın kaydedildi."}catch(err){e.target.checked=!e.target.checked;$("privacyFeedback").textContent=err.message}});
+ $("profileAddPost").onclick=()=>$("profilePostUpload").click();
+ $("profilePostUpload").addEventListener("change",async e=>{const file=e.target.files?.[0];if(!file)return;const status=$("profilePostGrid");try{const u=await session(),path=await upload(file,"posts"),type=file.type.startsWith("video/")?"video":"image";const {error}=await sup.from("kora_posts").insert({user_id:u.user.id,media_path:path,media_type:type,caption:""});if(error)throw error;await loadProfile()}catch(err){const empty=document.createElement("p");empty.className="profile-empty";empty.textContent="Gönderi yüklenemedi: "+err.message;status.prepend(empty)}finally{e.target.value=""}});
+ $("addHighlightButton").onclick=async()=>{const title=prompt("Öne çıkan başlığı (en fazla 24 karakter):");if(!title?.trim())return;try{const u=await session();const {error}=await sup.from("kora_highlights").insert({user_id:u.user.id,title:title.trim().slice(0,24)});if(error)throw error;await loadProfile()}catch(err){alert("Öne çıkan eklenemedi: "+err.message)}};
+ $("profileShareButton").onclick=()=>{const url=location.href.split("#")[0]+"#profile";if(navigator.share)navigator.share({title:"Kora profilim",url}).catch(()=>{});else navigator.clipboard?.writeText(url)};
+ $("onlineVisible").addEventListener("change",e=>localStorage.setItem("kora.onlineVisible",String(e.target.checked)));
+ $("allowRequests").addEventListener("change",e=>localStorage.setItem("kora.allowRequests",String(e.target.checked)));
+ const storyPhoto=$("storyPhotoOption");if(storyPhoto)storyPhoto.querySelector("input").addEventListener("change",()=>{user.storyIdentity="photo";updateStoryIdentityUI()});
+ $("storyAvatarOption").querySelector("input").addEventListener("change",()=>{user.storyIdentity="avatar";updateStoryIdentityUI()});
+ $("profilePrivate").checked=false;
+ loadProfile().catch(err=>console.warn("Profil yüklenemedi:",err));
+ document.querySelectorAll('[data-tab="profile"]').forEach(btn=>btn.addEventListener("click",()=>{loadProfile().catch(console.warn);$("profileSettingsView").classList.add("hidden");$("profilePublicView").classList.remove("hidden")}));
+})();
+</script>
