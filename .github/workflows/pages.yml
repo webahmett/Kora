@@ -23,6 +23,19 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Check inline JavaScript syntax
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const scripts = [...html.matchAll(/<script(?![^>]*\\bsrc=)[^>]*>([\\s\\S]*?)<\\/script>/gi)];
+          if (!scripts.length) throw new Error('No inline scripts found');
+          scripts.forEach((match, index) => {
+            try { new Function(match[1]); }
+            catch (error) { console.error('Inline script #' + (index + 1) + ':', error); process.exitCode = 1; }
+          });
+          if (!process.exitCode) console.log('All ' + scripts.length + ' inline scripts passed syntax validation.');
+          NODE
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
