@@ -2030,3 +2030,107 @@ body.kora-new-year #koraHolidayTree{display:block}
  $("viewersClose")?.addEventListener("click",()=>{$("storyViewers")?.classList.add("hidden");if($("storyViewer")?.classList.contains("hidden"))document.body.style.overflow=""});
 })();
 </script>
+
+
+<!-- KORA_WEBRTC_CALLS -->
+<style>
+#koraRemoteVideo{display:none;width:100%;max-height:34vh;object-fit:cover;border-radius:16px;background:#101722;margin:12px 0}
+#koraRemoteAudio{display:none}
+.call-card.kora-video-active #koraRemoteVideo{display:block}
+</style>
+<script>
+(()=>{
+ const sup=window.koraSupabase;if(!sup||!window.RTCPeerConnection)return;
+ const $=id=>document.getElementById(id);
+ let channel=null,channelId="",peer=null,localStream=null,remoteStream=null,callKind="audio",incomingOffer=null,iceQueue=[],isCaller=false;
+ const status=v=>{if($("callStatus"))$("callStatus").textContent=v};
+ const show=()=>{$("callOverlay")?.classList.remove("hidden");$("activeCallControls")?.classList.remove("hidden");$("incomingCallControls")?.classList.add("hidden")};
+ const send=(event,payload={})=>channel?.send({type:"broadcast",event,payload});
+ function ensureMediaElements(){
+  const card=document.querySelector(".call-card");if(!card)return;
+  if(!$("koraRemoteVideo")){const v=document.createElement("video");v.id="koraRemoteVideo";v.autoplay=true;v.playsInline=true;v.setAttribute("aria-label","Görüşmedeki kişinin videosu");card.querySelector(".call-profile")?.after(v)}
+  if(!$("koraRemoteAudio")){const a=document.createElement("audio");a.id="koraRemoteAudio";a.autoplay=true;card.append(a)}
+ }
+ function cleanup(){
+  if(peer){peer.ontrack=null;peer.onicecandidate=null;peer.close();peer=null}
+  localStream?.getTracks().forEach(t=>t.stop());localStream=null;remoteStream=null;incomingOffer=null;iceQueue=[];isCaller=false;
+  if($("koraRemoteVideo"))$("koraRemoteVideo").srcObject=null;if($("koraRemoteAudio"))$("koraRemoteAudio").srcObject=null;
+  $("callOverlay")?.classList.add("hidden");document.querySelector(".call-card")?.classList.remove("kora-video-active");
+  $("callTimer").textContent="";$("muteCall").dataset.muted="false";$("cameraCall").dataset.off="false";
+  status("Arama sona erdi.");
+ }
+ async function ensureChannel(id){
+  if(channel&&channelId===id)return;
+  if(channel){await sup.removeChannel(channel);channel=null}
+  channelId=id;
+  channel=sup.channel("kora-call-"+id,{config:{broadcast:{self:false}}})
+   .on("broadcast",{event:"offer"},async({payload})=>{
+    if(peer||incomingOffer)return;
+    incomingOffer=payload;callKind=payload.kind==="video"?"video":"audio";
+    $("callName").textContent=payload.name||"Kora kullanıcısı";$("callAvatar").textContent=(payload.name||"K").slice(0,1).toUpperCase();
+    $("callOverlay").classList.remove("hidden");$("activeCallControls").classList.add("hidden");$("incomingCallControls").classList.remove("hidden");
+    document.querySelector(".call-card")?.classList.toggle("kora-video-active",callKind==="video");
+    status(callKind==="video"?"Görüntülü arama geliyor…":"Sesli arama geliyor…");
+   })
+   .on("broadcast",{event:"answer"},async({payload})=>{
+    if(!peer||!isCaller||!payload?.sdp)return;
+    try{await peer.setRemoteDescription(new RTCSessionDescription(payload.sdp));for(const c of iceQueue)await peer.addIceCandidate(new RTCIceCandidate(c));iceQueue=[];status("Bağlandı")}
+    catch(err){status("Bağlantı kurulamadı: "+err.message)}
+   })
+   .on("broadcast",{event:"ice"},async({payload})=>{
+    if(!payload?.candidate)return;
+    if(peer?.remoteDescription){try{await peer.addIceCandidate(new RTCIceCandidate(payload.candidate))}catch(err){console.warn(err)}}
+    else iceQueue.push(payload.candidate);
+   })
+   .on("broadcast",{event:"decline"},()=>{status("Arama reddedildi.");setTimeout(cleanup,900)})
+   .on("broadcast",{event:"end"},()=>{status("Karşı taraf aramayı bitirdi.");setTimeout(cleanup,900)})
+   .subscribe();
+  await new Promise((resolve,reject)=>{const started=Date.now();const timer=setInterval(()=>{if(channel?.state==="joined"){clearInterval(timer);resolve()}else if(Date.now()-started>9000){clearInterval(timer);reject(new Error("Arama bağlantısı kurulamadı."))}},100)});
+ }
+ async function makePeer(){
+  ensureMediaElements();
+  peer=new RTCPeerConnection({iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"stun:stun1.l.google.com:19302"}]});
+  remoteStream=new MediaStream();$("koraRemoteVideo").srcObject=remoteStream;$("koraRemoteAudio").srcObject=remoteStream;
+  peer.ontrack=e=>{e.streams[0]?.getTracks().forEach(t=>remoteStream.addTrack(t));$("koraRemoteVideo").play().catch(()=>{});$("koraRemoteAudio").play().catch(()=>{});status("Görüşme devam ediyor")};
+  peer.onicecandidate=e=>{if(e.candidate)send("ice",{candidate:e.candidate.toJSON()})};
+  const constraints={audio:true,video:callKind==="video"?{width:{ideal:1280},height:{ideal:720},facingMode:"user"}:false};
+  localStream=await navigator.mediaDevices.getUserMedia(constraints);
+  localStream.getTracks().forEach(t=>peer.addTrack(t,localStream));
+ }
+ async function start(kind){
+  const id=window.koraSelectedConversation;if(!id){alert("Önce bir sohbet aç.");return}
+  if(!navigator.mediaDevices?.getUserMedia){alert("Bu cihazda güvenli medya erişimi desteklenmiyor. HTTPS üzerinden aç.");return}
+  try{
+   callKind=kind;isCaller=true;await ensureChannel(id);await makePeer();show();
+   document.querySelector(".call-card")?.classList.toggle("kora-video-active",kind==="video");
+   status("Aranıyor…");const {data:{user}}=await sup.auth.getUser();
+   const offer=await peer.createOffer();await peer.setLocalDescription(offer);
+   await send("offer",{sdp:peer.localDescription.toJSON(),kind,name:user?.user_metadata?.display_name||user?.user_metadata?.username||"Kora kullanıcısı"});
+  }catch(err){cleanup();alert("Arama başlatılamadı: "+err.message)}
+ }
+ async function answer(){
+  if(!incomingOffer)return;
+  try{
+   await makePeer();await peer.setRemoteDescription(new RTCSessionDescription(incomingOffer.sdp));
+   for(const c of iceQueue)await peer.addIceCandidate(new RTCIceCandidate(c));iceQueue=[];
+   const answer=await peer.createAnswer();await peer.setLocalDescription(answer);
+   await send("answer",{sdp:peer.localDescription.toJSON()});show();document.querySelector(".call-card")?.classList.toggle("kora-video-active",callKind==="video");status("Bağlantı kuruluyor…");
+  }catch(err){status("Aramaya katılınamadı: "+err.message);cleanup()}
+ }
+ function end(notify=true){if(notify)send("end");cleanup()}
+ const oldBind=()=>{};
+ document.addEventListener("click",e=>{
+  const row=e.target.closest("#chatList [data-conversation]");if(!row)return;
+  const id=row.dataset.conversation;ensureChannel(id).catch(err=>console.warn("Arama kanalı:",err.message));
+ },true);
+ $("voiceCallBtn")?.addEventListener("click",()=>start("audio"));
+ $("videoCallBtn")?.addEventListener("click",()=>start("video"));
+ $("answerIncoming")?.addEventListener("click",answer);
+ $("declineIncoming")?.addEventListener("click",()=>{send("decline");cleanup()});
+ $("endCall")?.addEventListener("click",()=>end(true));
+ $("closeCall")?.addEventListener("click",()=>end(true));
+ $("muteCall")?.addEventListener("click",()=>{if(!localStream)return;const track=localStream.getAudioTracks()[0];if(track){track.enabled=!track.enabled;$("muteCall").dataset.muted=String(!track.enabled);$("muteCall").querySelector("small").textContent=track.enabled?"Mikrofon":"Sessiz"}});
+ $("cameraCall")?.addEventListener("click",()=>{if(!localStream)return;const track=localStream.getVideoTracks()[0];if(track){track.enabled=!track.enabled;$("cameraCall").dataset.off=String(!track.enabled);$("cameraCall").querySelector("small").textContent=track.enabled?"Kamera":"Kamera kapalı"}});
+ $("incomingCallBtn")?.classList.add("hidden");
+})();
+</script>
