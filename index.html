@@ -475,9 +475,7 @@ body.drawer-open .app-drawer{transform:translateX(0)}
   </div>
   <div class="panel">
    <div class="social-head"><div><h3>Hızlı sohbet</h3><div class="muted">Konuşmalarına kaldığın yerden devam et</div></div><button class="subtle-action" type="button" data-go="chat">Tümü ↗</button></div>
-   <button class="home-chat" type="button" data-go="chat"><span class="chat-avatar">E</span><span><b>Ece</b><small>Selam! Kora'da avatarını gördüm. ✨</small></span><i>12:42</i></button>
-   <button class="home-chat" type="button" data-go="chat"><span class="chat-avatar avatar-lilac">M</span><span><b>Mert</b><small>Akşam oyuna girelim mi?</small></span><i>11:30</i></button>
-   <button class="home-chat" type="button" data-go="chat"><span class="chat-avatar avatar-green">K</span><span><b>Kora Ekibi</b><small>Yeni dünya güncellemesi!</small></span><i>Dün</i></button>
+   <div class="profile-empty">Henüz sohbetin yok. Yeni bağlantıların burada görünecek.</div>
    <div class="home-quick"><button type="button" data-go="friends">＋ Arkadaş bul</button><button type="button" data-go="notifications">Bildirimler</button></div>
   </div>
  </div>
@@ -872,18 +870,7 @@ $("#tourSkip").onclick=finishProductTour;
  document.getElementById("drawerLogout")?.addEventListener("click",()=>document.getElementById("logout")?.click());
  const input=document.getElementById("globalSearchInput"),results=document.getElementById("globalSearchResults"),clear=document.getElementById("clearGlobalSearch");
  let filter="all";
- const catalog=[
-  {type:"people",icon:"👩🏻",title:"Ece Yılmaz",meta:"@eceyilmaz · Kora üyesi"},
-  {type:"people",icon:"🧑🏽",title:"Mert Kaya",meta:"@mertk · Kora üyesi"},
-  {type:"people",icon:"🧑🏼",title:"Deniz Aras",meta:"@deniz · Kora üyesi"},
-  {type:"people",icon:"🧑🏻",title:"Arda",meta:"@arda.play · Kora üyesi"},
-  {type:"posts",icon:"✦",title:"İki farklı dünya, tek bir Kora.",meta:"Kora Ekibi · Gönderi"},
-  {type:"posts",icon:"🌿",title:"Bugün yeni yerler keşfetmek için harika bir gün.",meta:"Ece · Gönderi"},
-  {type:"posts",icon:"🎮",title:"Kora City'de görüşürüz! Yeni oyun alanını denemeliyiz.",meta:"Mert · Gönderi"},
-  {type:"places",icon:"🌆",title:"Kora City",meta:"3D şehir haritası"},
-  {type:"places",icon:"🏡",title:"Kora Life",meta:"Evler, araçlar ve meslekler"},
-  {type:"places",icon:"🎮",title:"Oyun Meydanı",meta:"Kora Kart, Rush ve Memory"}
- ];
+ const catalog=[];
  const render=()=>{
   if(!results||!input)return;
   const q=input.value.trim().toLocaleLowerCase("tr");
