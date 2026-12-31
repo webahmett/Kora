@@ -625,7 +625,7 @@ body.drawer-open .app-drawer{transform:translateX(0)}
    </section>
    <section class="panel profile-settings">
     <h3 id="profilePrivacyHeading">Gizlilik</h3>
-    <label class="privacy-row"><span><b id="profilePrivateLabel">Özel hesap</b><small>Profilini ve paylaşımlarını kimlerin görebileceğini yönet.</small></span><input type="checkbox" id="profilePrivate"></label>
+    <label class="privacy-row"><span><b id="profilePrivateLabel">Özel hesap</b><small>Kapalıysa profilin özel olur. Açık hesapta profilin herkese görünür.</small></span><input type="checkbox" id="profilePrivate"></label><p class="muted" id="accountVisibilityState" aria-live="polite">Hesap görünürlüğü yükleniyor…</p>
     <label class="privacy-row"><span><b>Çevrim içi durumunu göster</b></span><input type="checkbox" id="onlineVisible" checked></label>
     <label class="privacy-row"><span><b>Arkadaşlık isteklerine izin ver</b></span><input type="checkbox" id="allowRequests" checked></label>
     <p class="muted" id="privacyFeedback" aria-live="polite"></p>
@@ -724,19 +724,28 @@ body.drawer-open .app-drawer{transform:translateX(0)}
 <script>
 const KORA_SUPABASE_URL="https://kgaarlcoiwijlcjbxmzi.supabase.co";
 const KORA_SUPABASE_KEY="sb_publishable_8ojbvUxUZTXbU7MKl3N6ow_yrhIa7gO";
-const koraSupabase=window.supabase.createClient(KORA_SUPABASE_URL,KORA_SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});window.koraSupabase=koraSupabase;
+const koraSupabase=window.supabase.createClient(KORA_SUPABASE_URL,KORA_SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:window.localStorage,storageKey:"kora-auth-kgaarlcoiwijlcjbxmzi"}});window.koraSupabase=koraSupabase;
 const $=s=>document.querySelector(s);
 let signup=false,user={name:"Misafir",email:"",avatar:"🧑🏻‍🚀",storyIdentity:"avatar",profilePhoto:""};
 function saveKoraSession(){/* Supabase Auth securely persists the real session. */}
 async function clearKoraSession(){await koraSupabase.auth.signOut();}
+let koraEnteredUserId="";
 async function restoreKoraSession(){
  try{
-  const {data:{session},error}=await koraSupabase.auth.getSession();
-  if(error) throw error;
-  if(!session) return false;
+  let session=null,lastError=null;
+  for(let attempt=0;attempt<5;attempt++){
+   const result=await koraSupabase.auth.getSession();
+   if(result.error)lastError=result.error;
+   session=result.data?.session||null;
+   if(session)break;
+   if(attempt<4)await new Promise(resolve=>setTimeout(resolve,350*(attempt+1)));
+  }
+  if(!session){if(lastError)console.warn("Kora oturumu kontrolü:",lastError.message);return false;}
   const meta=session.user.user_metadata||{};
   user={...user,email:session.user.email||"",name:meta.display_name||meta.username||(session.user.email||"").split("@")[0]};
-  rememberAccount(user.email,user.name);enterApp();return true;
+  rememberAccount(user.email,user.name);
+  if(koraEnteredUserId!==session.user.id){koraEnteredUserId=session.user.id;enterApp();}
+  return true;
  }catch(err){console.error("Kora oturumu alınamadı:",err);return false}
 }
 const authForm=$("#authForm");
@@ -1343,7 +1352,8 @@ const themeButton=document.createElement("button");themeButton.className="ghost 
   window.addEventListener("pagehide",save);
   window.addEventListener("beforeunload",save);
 })();
-restoreKoraSession().then(restored=>{if(!restored)console.info('Kora: kayıtlı oturum bulunamadı; giriş ekranı gösteriliyor.');}).catch(err=>console.error('Kora başlangıç oturumu hatası:',err));
+koraSupabase.auth.onAuthStateChange((event,session)=>{if(session&&event!=="SIGNED_OUT"){const meta=session.user.user_metadata||{};user={...user,email:session.user.email||"",name:meta.display_name||meta.username||(session.user.email||"").split("@")[0]};if(koraEnteredUserId!==session.user.id){koraEnteredUserId=session.user.id;rememberAccount(user.email,user.name);enterApp();}}else if(event==="SIGNED_OUT"){koraEnteredUserId="";}});
+restoreKoraSession().then(restored=>{if(!restored)console.info("Kora: kayıtlı oturum bulunamadı; giriş ekranı gösteriliyor.");}).catch(err=>console.error("Kora başlangıç oturumu hatası:",err));
 </script>
 <script>
 /* Progressive Web App: installable shell and offline revisit support. */
@@ -1489,6 +1499,7 @@ if("serviceWorker" in navigator && location.protocol!=="file:"){
   $("profileBioDisplay").textContent=p.bio||"Henüz bir biyografi eklenmedi.";
   $("profileAvatar").textContent=(p.display_name||meta.display_name||meta.username||"K").trim().charAt(0).toLocaleUpperCase("tr-TR");
   $("profilePrivate").checked=!!p.is_private;
+  const visibility=document.getElementById("accountVisibilityState");if(visibility)visibility.textContent=p.is_private?"🔒 Özel hesap · Profilini yalnızca izin verilen kişiler görebilir.":"🌐 Açık hesap · Profilin herkese görünür.";
   $("profileVerifiedBadge").hidden=!p.is_verified;
  }
  $("profileEditForm")?.addEventListener("submit",async e=>{
@@ -1513,14 +1524,12 @@ if("serviceWorker" in navigator && location.protocol!=="file:"){
   }catch(err){status.textContent=err.message||"Profil kaydedilemedi."}
   finally{btn.disabled=false}
  });
+ function renderAccountVisibility(){const input=$("profilePrivate"),state=$("accountVisibilityState");if(!input||!state)return;state.textContent=input.checked?"🔒 Özel hesap · Profilini yalnızca izin verilen kişiler görebilir.":"🌐 Açık hesap · Profilin herkese görünür."}
  $("profilePrivate")?.addEventListener("change",async e=>{
   const status=$("privacyFeedback");e.target.disabled=true;
-  const {data:{session}}=await sup.auth.getSession();
-  const {error}=await sup.from("profiles").update({is_private:e.target.checked,updated_at:new Date().toISOString()}).eq("user_id",session.user.id);
-  if(error){e.target.checked=!e.target.checked;status.textContent="Gizlilik ayarı kaydedilemedi: "+error.message}
-  else status.textContent="Hesap gizliliğin güncellendi.";
-  e.target.disabled=false;
+  try{const {data:{session},error:sessionError}=await sup.auth.getSession();if(sessionError)throw sessionError;if(!session)throw new Error("Oturum bulunamadı.");const {error}=await sup.from("profiles").update({is_private:e.target.checked,updated_at:new Date().toISOString()}).eq("user_id",session.user.id);if(error)throw error;status.textContent="Hesap gizliliğin kaydedildi.";renderAccountVisibility()}catch(err){e.target.checked=!e.target.checked;status.textContent="Gizlilik ayarı kaydedilemedi: "+err.message;renderAccountVisibility()}finally{e.target.disabled=false}
  });
+ renderAccountVisibility();
  loadProfileEditor();
  document.addEventListener("kora:profile-refresh",loadProfileEditor);
 })();
@@ -1567,6 +1576,7 @@ if("serviceWorker" in navigator && location.protocol!=="file:"){
  function translate(){const d=T[lang]||T.tr;const set=(id,key)=>{const e=$(id);if(e)e.textContent=d[key]||T.tr[key]};set("profileTopTitle","profile");set("profilePostStatLabel","posts");set("profileFollowerLabel","followers");set("profileFollowingLabel","following");set("profileEditOpen","edit");set("profileShareButton","share");set("profilePostHeading","posts");set("profileFollowerLabel","followers");set("profileFollowingLabel","following");set("profileHighlightsHeading","highlights");set("profileSettingsTitle","settings");set("profileSettingsBack","back");set("profileAccountHeading","account");set("profilePrivacyHeading","privacy");set("profileAppearanceHeading","appearance");set("profileLanguageHeading","language");set("saveProfileBtn","save");set("editDisplayNameLabel","name");set("editUsernameLabel","username");set("editBioLabel","bio");set("profilePrivateLabel","private");set("profileAddPost","addPost");const empty=$("profilePostEmpty");if(empty)empty.textContent=d.empty;const storyHead=document.querySelector("#chat .social-head h3");if(storyHead)storyHead.textContent=lang==="tr"?"Hikâyeler":(lang==="en"?"Stories":storyHead.textContent);const navLabels={"chat":lang==="tr"?"Sohbet":lang==="en"?"Chat":lang==="de"?"Chats":"Sohbet","search":lang==="tr"?"Arama":lang==="en"?"Search":lang==="de"?"Suche":"Arama","friends":lang==="tr"?"Arkadaşlar":lang==="en"?"Friends":lang==="de"?"Freunde":"Arkadaşlar","profile":d.profile};document.querySelectorAll(".nav [data-tab]").forEach(b=>{const key=b.dataset.tab;const span=b.querySelector("span:last-child");if(span&&navLabels[key])span.textContent=navLabels[key]})}
  sel.addEventListener("change",()=>{lang=sel.value;localStorage.setItem("kora.language",lang);translate()});
  $("profileSettingsToggle").onclick=()=>{$("profilePublicView").classList.add("hidden");$("profileSettingsView").classList.remove("hidden")};
+ document.querySelectorAll('#appDrawer [data-settings="true"]').forEach(button=>button.addEventListener("click",()=>{setTimeout(()=>$("profileSettingsToggle")?.click(),0)}));
  $("profileSettingsBack").onclick=()=>{$("profileSettingsView").classList.add("hidden");$("profilePublicView").classList.remove("hidden")};
  $("profileEditOpen").onclick=()=>$("profileSettingsToggle").click();
  $("profilePhotoButton").onclick=()=>$("profilePhotoUpload").click();
