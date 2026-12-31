@@ -644,7 +644,7 @@ body.drawer-open .app-drawer{transform:translateX(0)}
  <div class="welcome"><div><div class="eyebrow">KORA SOCIAL · 04</div><h1>Arkadaşların.</h1><p>Gerçek bağlantıların burada görünecek.</p></div></div>
  <div class="social-grid">
   <div class="panel"><div class="social-head"><div><h3>Arkadaşların</h3><div class="muted">Henüz arkadaşın yok.</div></div><span class="social-count" id="friendCount">0 arkadaş</span></div>
-   <form class="friend-add" id="friendAddForm"><input id="friendUsername" placeholder="Kullanıcı adı ara veya ekle" maxlength="24" required><button type="submit">＋ Ekle</button></form>
+   <div class="muted" style="margin:14px 0">Kullanıcı arama ve arkadaş ekleme gerçek sunucu bağlantısı tamamlandığında açılacak.</div>
    <div id="friendList" class="social-list"><div class="profile-empty">Henüz arkadaşın yok. Gerçek kullanıcı araması etkinleştirildiğinde burada görünecek.</div></div>
   </div>
   <div class="panel"><h3>Arkadaşlık istekleri</h3><div class="muted">Sana gönderilen istekler</div><div id="friendRequests" class="social-list"><div class="profile-empty">Bekleyen arkadaşlık isteğin yok.</div></div><hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><h3>Gönderdiğim istekler</h3><div id="sentRequests" class="social-list"></div></div>
@@ -1067,6 +1067,10 @@ syncAvatar=function(){oldSyncAvatar();setLifeAvatar()};
 /* Kora chat and call visual prototype */
 const demoChats={};
 let activeChat="", callInterval=null, callSeconds=0, muted=false, speaker=false, camera=true;
+$("#messageForm").addEventListener("submit",e=>{e.preventDefault();$("#messageInput").value="";$("#messageInput").placeholder="Gerçek sohbet bağlantısı henüz etkin değil.";});
+$("#messageInput").disabled=true;
+$("#attachBtn").disabled=true;$("#emojiBtn").disabled=true;$("#voiceMessageBtn").disabled=true;
+$("#voiceCallBtn").disabled=true;$("#videoCallBtn").disabled=true;$("#incomingCallBtn").disabled=true;
 function renderConversation(key){
  const data=demoChats[key]; if(!data)return; activeChat=key;
  document.querySelectorAll(".chat-person").forEach(b=>b.classList.toggle("active",b.dataset.chat===key));
@@ -1081,7 +1085,7 @@ function appendBubble(direction,text,time,save=true){
  if(save&&demoChats[activeChat])demoChats[activeChat].messages.push([direction,text,time]);
 }
 document.querySelectorAll(".chat-person").forEach(b=>b.addEventListener("click",()=>renderConversation(b.dataset.chat)));
-$("#messageForm").addEventListener("submit",e=>{e.preventDefault();const input=$("#messageInput"),v=input.value.trim();if(!v)return;appendBubble("out",v,new Date().toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"}));input.value="";});
+
 const stickerCatalog=[
  {id:"happy",name:"Mutlu",mood:"😊",label:"✨"},
  {id:"surprised",name:"Şaşkın",mood:"😲",label:"❕"},
@@ -1162,10 +1166,7 @@ const themeButton=document.createElement("button");themeButton.className="ghost 
  const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(_){return {}}};
  let data=read();
  data.sent=Array.isArray(data.sent)?data.sent:[];
- data.notifications=Array.isArray(data.notifications)?data.notifications:[
-  {id:"welcome-friend",icon:"👥",title:"Kora sosyal alanına hoş geldin.",detail:"Kora · başlangıç",unread:true},
-  {id:"welcome-chat",icon:"💬",title:"Sohbetlerini buradan yönetebilirsin.",detail:"Sohbet · başlangıç",unread:true}
- ];
+ data.notifications=[]; data.sent=[];
  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(data))}catch(_){const note=document.querySelector(".prototype-note");if(note)note.textContent="Cihaz depolaması kullanılamıyor; bazı sosyal değişiklikler saklanamayabilir."}};
  const $=id=>document.getElementById(id);
  const escapeText=value=>String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
