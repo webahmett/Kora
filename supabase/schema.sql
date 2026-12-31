@@ -34,6 +34,30 @@ create unique index if not exists friend_requests_pair_uidx
 create index if not exists friend_requests_recipient_status_idx
   on public.friend_requests (recipient_id, status);
 
+-- Prevent either participant from rewriting the identity of a request.
+create or replace function public.kora_protect_friend_request()
+returns trigger
+language plpgsql
+set search_path = public
+as $
+begin
+  if new.id <> old.id
+     or new.sender_id <> old.sender_id
+     or new.recipient_id <> old.recipient_id then
+    raise exception 'Friend request participants cannot be changed';
+  end if;
+  if old.status <> 'pending' or new.status not in ('accepted','declined') then
+    raise exception 'Invalid friend request status transition';
+  end if;
+  return new;
+end;
+$;
+
+drop trigger if exists kora_protect_friend_request_trigger on public.friend_requests;
+create trigger kora_protect_friend_request_trigger
+  before update on public.friend_requests
+  for each row execute procedure public.kora_protect_friend_request();
+
 create table if not exists public.conversations (
   id uuid primary key default gen_random_uuid(),
   title text,
@@ -166,7 +190,11 @@ create policy "Kora participants read friend requests"
 drop policy if exists "Kora users send friend requests" on public.friend_requests;
 create policy "Kora users send friend requests"
   on public.friend_requests for insert to authenticated
-  with check (sender_id = auth.uid() and recipient_id <> auth.uid());
+  with check (
+    sender_id = auth.uid()
+    and recipient_id <> auth.uid()
+    and status = 'pending'
+  );
 
 drop policy if exists "Kora recipient responds to friend requests" on public.friend_requests;
 create policy "Kora recipient responds to friend requests"
