@@ -938,13 +938,12 @@ $("#storyMediaInput").addEventListener("change",e=>{
 $("#storyCaption").addEventListener("input",()=>{$("#publishStory").disabled=!storyMediaDraft&&!$("#storyCaption").value.trim()});
 $("#publishStory").onclick=()=>{
  const caption=$("#storyCaption").value.trim();if(!storyMediaDraft&&!caption)return;
- const identity=user.profilePhoto?"photo":"initial";
- const mediaUrl=storyMediaUrl,mediaType=storyMediaDraft&&storyMediaDraft.type.startsWith("video/")?"video":"image";
- const item={name:user.name,avatar:(user.name||"K").trim().charAt(0).toLocaleUpperCase("tr-TR"),time:"Az önce",text:caption,tone:0,own:true,storyIdentity:identity,photo:identity==="photo"?user.profilePhoto:"",mediaUrl:mediaUrl||"",mediaType};
+  const mediaUrl=storyMediaUrl,mediaType=storyMediaDraft&&storyMediaDraft.type.startsWith("video/")?"video":"image";
+ const item={name:user.name,avatar:(user.name||"K").trim().charAt(0).toLocaleUpperCase("tr-TR"),time:"Az önce",text:caption,tone:0,own:true,photo:identity==="photo"?user.profilePhoto:"",mediaUrl:mediaUrl||"",mediaType};
  storyItems.push(item);const index=storyItems.length-1;
  const card=document.createElement("button");card.type="button";card.className="story-card";card.dataset.story=String(index);
  const tile=document.createElement("span");tile.className="story-tile story-own";
- if(mediaUrl&&mediaType==="image"){const img=document.createElement("img");img.src=mediaUrl;img.alt="";tile.append(img)}else if(mediaUrl){tile.textContent="▶"}else tile.textContent=identity==="photo"?"📷":(user.name||"K").trim().charAt(0).toLocaleUpperCase("tr-TR");
+ if(mediaUrl&&mediaType==="image"){const img=document.createElement("img");img.src=mediaUrl;img.alt="";tile.append(img)}else if(mediaUrl){tile.textContent="▶"}else tile.textContent=user.profilePhoto?"📷":(user.name||"K").trim().charAt(0).toLocaleUpperCase("tr-TR");
  const name=document.createElement("b");name.textContent=user.name;card.append(tile,name);$("#storyStrip").append(card);
  storyMediaDraft=null;storyMediaUrl="";$("#storyComposer").classList.add("hidden");document.body.style.overflow="";openStory(index);
 };
@@ -966,8 +965,7 @@ $("#storyClose").onclick=closeStory;$("#storyViewer").addEventListener("click",e
 $("#storyPrev").onclick=()=>renderStory(storyIndex-1);$("#storyNext").onclick=()=>renderStory(storyIndex+1);
 document.addEventListener("keydown",e=>{if($("#storyViewer").classList.contains("hidden"))return;if(e.key==="Escape")closeStory();if(e.key==="ArrowLeft")renderStory(storyIndex-1);if(e.key==="ArrowRight")renderStory(storyIndex+1)});
 function addOwnStory(text){
- const identity=user.profilePhoto?"photo":"initial";
- const item={name:user.name,avatar:(user.name||"K").trim().charAt(0).toLocaleUpperCase("tr-TR"),time:"Az önce",text,tone:0,own:true,storyIdentity:identity,photo:identity==="photo"?user.profilePhoto:""};
+  const item={name:user.name,avatar:(user.name||"K").trim().charAt(0).toLocaleUpperCase("tr-TR"),time:"Az önce",text,tone:0,own:true,photo:identity==="photo"?user.profilePhoto:""};
  storyItems.push(item);
  const card=document.createElement("button");card.type="button";card.className="story-card";card.dataset.story=String(storyItems.length-1);
  const tile=document.createElement("span");tile.className="story-tile story-own";
@@ -1064,31 +1062,6 @@ function appendBubble(direction,text,time,save=true){
 }
 document.querySelectorAll(".chat-person").forEach(b=>b.addEventListener("click",()=>renderConversation(b.dataset.chat)));
 
-const stickerCatalog=[
- {id:"happy",name:"Mutlu",mood:"😊",label:"✨"},
- {id:"surprised",name:"Şaşkın",mood:"😲",label:"❕"},
- {id:"sad",name:"Üzgün",mood:"🥺",label:"💧"},
- {id:"clap",name:"Alkış",mood:"👏",label:"⭐"},
- {id:"dance",name:"Dans",mood:"💃",label:"🎵"},
- {id:"wave",name:"Selam",mood:"👋",label:"💫"},
- {id:"love",name:"Sevgi",mood:"💖",label:"💕"},
- {id:"cool",name:"Havalı",mood:"😎",label:"🕶️"}
-];
-$("#stickerStudioFeedback").textContent=activeSticker.name+" ifadesi seçildi.";
-}));
-$("#sendStickerChat").onclick=()=>{
- const stickerText=(user.name||"K").trim().charAt(0).toLocaleUpperCase("tr-TR")+" "+activeSticker.name+" "+activeSticker.mood;
- appendStickerBubble(activeSticker.id,new Date().toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"}));
- $("#stickerStudioFeedback").textContent=activeSticker.name+" sticker'ı açık sohbete eklendi (demo).";
- showTab("chat");
-};
-$("#useStickerStory").onclick=()=>{
- const viewer=$("#storyViewer");
- if(viewer.classList.contains("hidden")){showTab("home");openStory(0)}
- $("#storyReactionFeedback").textContent=(user.name||"K").trim().charAt(0).toLocaleUpperCase("tr-TR")+" "+activeSticker.mood+" "+activeSticker.label+" · Sticker tepkisi seçildi (demo)";
- $("#stickerStudioFeedback").textContent="Sticker hikâye tepkisi olarak seçildi (demo).";
-};
-renderStickerStudio();
 
 $("#chatSearch").addEventListener("input",e=>{const q=e.target.value.toLocaleLowerCase("tr-TR");document.querySelectorAll(".chat-person").forEach(b=>b.classList.toggle("hidden",!b.innerText.toLocaleLowerCase("tr-TR").includes(q)))});
 document.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-filter]").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".chat-person").forEach(x=>x.classList.toggle("hidden",b.dataset.filter==="groups"&&x.dataset.kind!=="group"))});
@@ -1198,78 +1171,6 @@ const themeButton=document.createElement("button");themeButton.className="ghost 
  const $=id=>document.getElementById(id);
  const applyAvatar=emoji=>{
   if(!emoji)return;
-  const choices=[...document.querySelectorAll("#profileChoices .avatar-choice")];
-  const match=choices.find(b=>b.textContent.trim()===emoji);
-  if(match)match.click();
- };
- if(state.theme==="dark"||state.theme==="light")document.body.dataset.theme=state.theme;
- if(state.avatar)applyAvatar(state.avatar);
- ["profileVisible","onlineVisible","allowRequests"].forEach(id=>{
-  const el=$(id);if(!el)return;
-  if(typeof state[id]==="boolean")el.checked=state[id];
-  el.addEventListener("change",()=>{state[id]=el.checked;save()});
- });
- document.querySelectorAll('input[name="storyIdentity"]').forEach(el=>{
-  if(state.storyIdentity)el.checked=el.value===state.storyIdentity;
-  el.addEventListener("change",()=>{if(el.checked){state.storyIdentity=el.value;save()}});
- });
- document.querySelectorAll("#profileChoices .avatar-choice").forEach(btn=>{
-  btn.addEventListener("click",()=>{state.avatar=btn.textContent.trim();save()});
- });
- const observer=new MutationObserver(()=>{
-  const theme=document.body.dataset.theme;
-  if(theme==="dark"||theme==="light"){state.theme=theme;save()}
- });
- observer.observe(document.body,{attributes:true,attributeFilter:["data-theme"]});
- window.addEventListener("storage",event=>{
-  if(event.key!==KEY)return;
-  const next=safeRead();
-  if(next.theme)document.body.dataset.theme=next.theme;
- });
-})();
-</script>
-<script>
-/* Kora companion pets — local prototype state only */
-(()=>{
- const KEY="kora.prototype.pets.v1";
- const catalog=[{id:"cat",emoji:"🐱",name:"Bedüş",desc:"Kora'nın beyaz kedisi. Sakin, meraklı ve sevecen."},{id:"dog",emoji:"🐕",name:"Pati",desc:"Sadık köpek dostun. İsmini kendin belirleyebilirsin."},{id:"monkey",emoji:"🐒",name:"Ercüment",desc:"Yaramaz maymun. Oyun oynamayı ve keşfetmeyi sever."}];
- const $=id=>document.getElementById(id);
- const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(_){return {}}};
- let state=read();state.owned=Array.isArray(state.owned)?state.owned:[];state.active=catalog.some(p=>p.id===state.active)?state.active:null;state.dogName=typeof state.dogName==="string"?state.dogName:"Pati";state.stats=state.stats&&typeof state.stats==="object"?state.stats:{};let following=!!state.following;
- const save=()=>{state.following=following;try{localStorage.setItem(KEY,JSON.stringify(state))}catch(_){}};
- const petName=p=>p.id==="dog"?(state.dogName||"Pati"):p.name;
- function render(){
-  $("petGrid").innerHTML="";
-  catalog.forEach(p=>{const owned=state.owned.includes(p.id),active=state.active===p.id,card=document.createElement("article");card.className="pet-card"+(active?" active":"");const art=document.createElement("div");art.className="pet-art";art.textContent=p.emoji;const title=document.createElement("b");title.textContent=petName(p)+(active?" · Yanında":"");const desc=document.createElement("p");desc.textContent=p.desc;const btn=document.createElement("button");btn.type="button";btn.textContent=active?"Yanındaki dost":owned?"Yanına çağır":"Sahiplen";if(active)btn.className="primary-pet";btn.addEventListener("click",()=>{if(!owned)state.owned.push(p.id);state.active=p.id;following=true;save();render();$("petFeedback").textContent=petName(p)+" artık yol arkadaşın. 🐾"});card.append(art,title,desc,btn);$("petGrid").append(card)});
-  $("dogPetName").value=state.dogName;const p=catalog.find(x=>x.id===state.active);$("petStats").textContent=p?("Dostun: "+petName(p)+" · Sevgi: "+(state.stats.pet||0)+" · Oyun: "+(state.stats.play||0)+" · Mama: "+(state.stats.feed||0)):"Henüz bir evcil hayvan seçmedin.";
-  document.querySelectorAll(".pet-companion").forEach(x=>x.remove());
-  if(p&&following){["cityAvatar","mapAvatar"].forEach(id=>{const target=$(id);if(!target)return;const el=document.createElement("span");el.className="pet-companion";el.textContent=p.emoji;el.setAttribute("aria-label",petName(p)+" yanında");target.parentElement.append(el)})}
- }
- $("saveDogName").addEventListener("click",()=>{const value=$("dogPetName").value.trim().replace(/[<>]/g,"").slice(0,18);if(!value){$("petFeedback").textContent="Köpeğin için bir isim yaz.";return}state.dogName=value;save();render();$("petFeedback").textContent="Köpeğinin adı "+value+" olarak kaydedildi."});
- document.querySelectorAll("[data-pet-action]").forEach(btn=>btn.addEventListener("click",()=>{const p=catalog.find(x=>x.id===state.active);if(!p){$("petFeedback").textContent="Önce bir evcil hayvan sahiplen.";return}const action=btn.dataset.petAction;if(action==="follow"){following=!following;save();render();$("petFeedback").textContent=following?petName(p)+" artık yanında geziyor.":"Dostun şimdilik dinlenmek için yanında bekliyor.";return}state.stats[action]=(state.stats[action]||0)+1;save();render();const messages={pet:petName(p)+" sevildi. Çok mutlu! ♡",feed:petName(p)+" mama yedi. 🥣",play:petName(p)+" seninle oynadı! 🎾",rest:petName(p)+" biraz dinleniyor. 💤"};$("petFeedback").textContent=messages[action]||""}));
- render();
-})();
-</script>
-<script>
-/* Kora offline-first prototype persistence.
-   Stores demo messages and Life progress on this device only.
-   Never stores passwords, tokens, or uploaded media. */
-(()=> {
-  "use strict";
-  const KEY="kora.prototype.progress.v1";
-  const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(_){return {}}};
-  const state=read();
-  const save=()=>{
-    try{
-      const chats={};
-      Object.keys(demoChats).forEach(k=>{chats[k]=demoChats[k].messages.slice(-250)});
-      localStorage.setItem(KEY,JSON.stringify({
-        chats,
-        life:{cash,job,home,car,missionProgress},
-        bestMemory:state.bestMemory||null
-      }));
-    }catch(_){/* Storage can be unavailable or full. */}
-  };
   try{
     if(state.chats&&typeof state.chats==="object"){
       Object.keys(demoChats).forEach(k=>{
@@ -1293,8 +1194,6 @@ const themeButton=document.createElement("button");themeButton.className="ghost 
   }catch(err){console.warn("Kora yerel kayıtları yüklenemedi.",err)}
   const oldAppendBubble=appendBubble;
   appendBubble=function(...args){const result=oldAppendBubble(...args);save();return result};
-  const oldAppendStickerBubble=appendStickerBubble;
-  appendStickerBubble=function(...args){const result=oldAppendStickerBubble(...args);save();return result};
   document.addEventListener("click",e=>{
     if(e.target.closest("[data-job],[data-buy],#workBtn,#missionCenter")) setTimeout(save,0);
   });
@@ -1363,7 +1262,6 @@ if("serviceWorker" in navigator && location.protocol!=="file:"){
  const privacyFeedback=$("privacyFeedback");
  ["profileVisible","onlineVisible","allowRequests"].forEach(id=>{const el=$(id);if(el)el.addEventListener("change",()=>{if(privacyFeedback)privacyFeedback.textContent="Tercihin bu cihazda kaydedildi. Diğer kullanıcılar için gerçek gizlilik denetimi sunucu bağlantısıyla etkinleşecek.";})});
  const oldSync=window.syncAvatar;
- document.addEventListener("click",event=>{if(event.target.closest("#profileChoices .avatar-choice"))setTimeout(applyAvatarVisibility,0)});
 })();
 </script>
 </body></html>
