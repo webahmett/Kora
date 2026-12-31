@@ -1647,6 +1647,81 @@ if("serviceWorker" in navigator && location.protocol!=="file:"){
 })();
 </script>
 
+
+<!-- KORA_SETTINGS_AND_ACCOUNT_SWITCH -->
+<style>
+.profile-settings-trigger{cursor:pointer;transition:transform .2s,background .2s}.profile-settings-trigger:hover{transform:rotate(35deg)}
+.kora-account-box{margin-top:18px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--surface,#fff)}
+.kora-account-list{display:grid;gap:8px;margin:12px 0}.kora-account-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;border:1px solid var(--line);border-radius:12px}
+.kora-account-row button{white-space:nowrap}.kora-holiday-garland{position:fixed;top:0;left:0;right:0;height:3px;z-index:78;pointer-events:none;background:linear-gradient(90deg,#b88c3d,#e6d7a9,#547b63,#b88c3d);opacity:0}
+body.kora-new-year .kora-holiday-garland{opacity:1}
+.kora-holiday-tree{position:fixed;z-index:79;left:12px;top:calc(env(safe-area-inset-top) + 74px);font-size:19px;filter:drop-shadow(0 2px 5px #d8c69b);pointer-events:none;display:none}
+body.kora-new-year .kora-holiday-tree{display:block}
+@media(max-width:600px){.kora-holiday-tree{top:calc(env(safe-area-inset-top) + 64px);font-size:16px}}
+</style>
+<script>
+(()=>{
+ const $=id=>document.getElementById(id);
+ const openSettings=()=>{
+  const pub=$("profilePublicView"),view=$("profileSettingsView");
+  if(!pub||!view)return;
+  pub.classList.add("hidden");view.classList.remove("hidden");
+  $("profileSettingsToggle")?.setAttribute("aria-expanded","true");
+  if(typeof loadEditableProfile==="function")loadEditableProfile();
+ };
+ const closeSettings=()=>{
+  $("profileSettingsView")?.classList.add("hidden");$("profilePublicView")?.classList.remove("hidden");
+  $("profileSettingsToggle")?.setAttribute("aria-expanded","false");
+ };
+ $("profileSettingsToggle")?.addEventListener("click",openSettings);
+ $("profileSettingsBack")?.addEventListener("click",closeSettings);
+ $("profileEditOpen")?.addEventListener("click",openSettings);
+ document.querySelectorAll('[data-tab="profile"]').forEach(btn=>btn.addEventListener("click",closeSettings));
+ const settings=document.querySelector("#profileSettingsView .profile-settings-grid");
+ if(settings&&!$("koraAccountBox")){
+  const box=document.createElement("section");box.className="panel kora-account-box";box.id="koraAccountBox";
+  box.innerHTML='<h3>Hesaplarım</h3><p class="muted">Bu cihazda kullandığın hesaplar arasında hızlı geçiş yap. Güvenlik için şifreler kaydedilmez.</p><div class="kora-account-list" id="koraAccountList"></div><button class="primary" type="button" id="koraAddAccount">＋ Başka hesap ekle</button><p class="muted" id="koraAccountFeedback" aria-live="polite"></p>';
+  settings.append(box);
+ }
+ const readAccounts=()=>{try{return JSON.parse(localStorage.getItem("kora.saved.accounts.v1")||"[]")}catch(_){return[]}};
+ const writeAccounts=a=>{try{localStorage.setItem("kora.saved.accounts.v1",JSON.stringify(a.slice(0,5)))}catch(_){}};
+ const renderAccounts=async()=>{
+  const list=$("koraAccountList");if(!list)return;
+  const {data:{session}}=await koraSupabase.auth.getSession();
+  let accounts=readAccounts();
+  if(session?.user?.email&&!accounts.some(a=>a.email===session.user.email)){accounts.unshift({email:session.user.email,label:session.user.user_metadata?.display_name||session.user.email.split("@")[0]});writeAccounts(accounts)}
+  list.replaceChildren();
+  if(!accounts.length){list.textContent="Henüz kaydedilmiş hesap yok.";return}
+  accounts.forEach(a=>{
+   const row=document.createElement("div");row.className="kora-account-row";
+   const label=document.createElement("span");label.textContent=a.label+" · "+a.email;
+   const button=document.createElement("button");button.type="button";button.className="ghost";button.textContent=session?.user?.email===a.email?"Açık hesap":"Bu hesaba geç";
+   button.disabled=session?.user?.email===a.email;
+   button.addEventListener("click",async()=>{
+    const password=prompt(a.email+" hesabına geçmek için şifreni gir. Şifre kaydedilmez.");
+    if(password===null)return;
+    $("koraAccountFeedback").textContent="Hesap değiştiriliyor…";
+    const {error}=await koraSupabase.auth.signInWithPassword({email:a.email,password});
+    if(error){$("koraAccountFeedback").textContent="Giriş yapılamadı: "+error.message;return}
+    const {data:{user:u}}=await koraSupabase.auth.getUser();const meta=u?.user_metadata||{};
+    user.email=u?.email||a.email;user.name=meta.display_name||meta.username||a.label;
+    enterApp();closeSettings();renderAccounts();
+   });
+   row.append(label,button);list.append(row);
+  });
+ };
+ $("koraAddAccount")?.addEventListener("click",()=>{
+  const email=prompt("Eklemek istediğin Kora hesabının e-posta adresi:");
+  if(!email)return;const normalized=email.trim().toLowerCase();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalized)){$("koraAccountFeedback").textContent="Geçerli bir e-posta adresi yaz.";return}
+  const accounts=readAccounts();if(!accounts.some(a=>a.email===normalized)){accounts.push({email:normalized,label:normalized.split("@")[0]});writeAccounts(accounts)}
+  $("koraAccountFeedback").textContent="Hesap listene eklendi. Geçiş yapmak için bu hesabın şifresini girmen gerekir.";renderAccounts();
+ });
+ $("profileSettingsToggle")?.addEventListener("click",renderAccounts);
+ $("profileEditOpen")?.addEventListener("click",renderAccounts);
+})();
+</script>
+
 <!-- KORA_SEASONAL_NEW_YEAR_THEME -->
 <style id="koraNewYearTheme">
 body.kora-new-year{--kora-holiday-navy:#182b45;--kora-holiday-gold:#c7a65a}
@@ -1668,7 +1743,7 @@ body.kora-new-year #koraHolidayTree{display:block}
 @media(max-width:600px){#koraHolidayTree{top:calc(env(safe-area-inset-top) + 62px);left:8px;font-size:20px}}
 </style>
 <div id="koraHolidayTree" aria-hidden="true">🎄</div>
-<div id="koraHolidayDecor" aria-hidden="true"></div><div id="koraHolidayPill" aria-hidden="true">✦ Yılbaşı havası</div>
+<div class="kora-holiday-garland" aria-hidden="true"></div><div class="kora-holiday-tree" aria-hidden="true">🎄</div><div id="koraHolidayDecor" aria-hidden="true"></div><div id="koraHolidayPill" aria-hidden="true">✦ Yılbaşı havası</div>
 <script>
 (()=>{
  const decor=document.getElementById("koraHolidayDecor");
