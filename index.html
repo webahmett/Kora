@@ -721,7 +721,7 @@ function renderSavedAccounts(){
  host.replaceChildren();
  if(!accounts.length){const empty=document.createElement("p");empty.className="muted";empty.textContent="Henüz kayıtlı hesap yok. Giriş yaptığın hesaplar burada görünür.";host.append(empty);return}
  accounts.forEach(account=>{
-  const row=document.createElement("div");row.className="saved-account-row";
+  const row=document.createElement("div");row.className="kora-account-row saved-account-row";
   const details=document.createElement("div"),label=document.createElement("b"),email=document.createElement("small");
   label.textContent=account.label||"Kora hesabı";email.textContent=account.email||"";details.append(label,email);
   const action=document.createElement("button");action.type="button";action.className="subtle-action";action.textContent=account.email===user.email?"Açık hesap":"Hesaba geç";
@@ -1532,7 +1532,7 @@ if("serviceWorker" in navigator && location.protocol!=="file:"){
 <style>
 .profile-settings-trigger{cursor:pointer;transition:transform .2s,background .2s}.profile-settings-trigger:hover{transform:rotate(35deg)}
 .kora-account-box{margin-top:18px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--surface,#fff)}
-.kora-account-list{display:grid;gap:8px;margin:12px 0}.kora-account-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--paper)};border:1px solid var(--line);border-radius:12px}
+.kora-account-list{display:grid;gap:8px;margin:12px 0}.kora-account-row,.saved-account-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}.saved-account-row>div{display:grid;gap:2px;min-width:0}.saved-account-row small{color:var(--muted);overflow-wrap:anywhere}
 .kora-account-row button{white-space:nowrap}.kora-holiday-garland{position:fixed;top:0;left:0;right:0;height:3px;z-index:78;pointer-events:none;background:linear-gradient(90deg,#b88c3d,#e6d7a9,#547b63,#b88c3d);opacity:0}
 body.kora-new-year .kora-holiday-garland{opacity:1}
 .kora-holiday-tree{position:fixed;z-index:79;left:12px;top:calc(env(safe-area-inset-top) + 74px);font-size:19px;filter:drop-shadow(0 2px 5px #d8c69b);pointer-events:none;display:none}
