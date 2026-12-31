@@ -724,7 +724,7 @@ body.drawer-open .app-drawer{transform:translateX(0)}
 <script>
 const KORA_SUPABASE_URL="https://kgaarlcoiwijlcjbxmzi.supabase.co";
 const KORA_SUPABASE_KEY="sb_publishable_8ojbvUxUZTXbU7MKl3N6ow_yrhIa7gO";
-const koraSupabase=window.supabase.createClient(KORA_SUPABASE_URL,KORA_SUPABASE_KEY);window.koraSupabase=koraSupabase;
+const koraSupabase=window.supabase.createClient(KORA_SUPABASE_URL,KORA_SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});window.koraSupabase=koraSupabase;
 const $=s=>document.querySelector(s);
 let signup=false,user={name:"Misafir",email:"",avatar:"🧑🏻‍🚀",storyIdentity:"avatar",profilePhoto:""};
 function saveKoraSession(){/* Supabase Auth securely persists the real session. */}
@@ -1343,7 +1343,7 @@ const themeButton=document.createElement("button");themeButton.className="ghost 
   window.addEventListener("pagehide",save);
   window.addEventListener("beforeunload",save);
 })();
-restoreKoraSession();
+restoreKoraSession().then(restored=>{if(!restored)console.info('Kora: kayıtlı oturum bulunamadı; giriş ekranı gösteriliyor.');}).catch(err=>console.error('Kora başlangıç oturumu hatası:',err));
 </script>
 <script>
 /* Progressive Web App: installable shell and offline revisit support. */
