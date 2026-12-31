@@ -575,27 +575,22 @@ body.drawer-open .app-drawer{transform:translateX(0)}
  </div>
  <div class="small-modal hidden" id="chatModal"><div class="small-modal-card"><button class="icon-button modal-close" id="closeChatModal">×</button><h3 id="chatModalTitle">Yeni sohbet</h3><p class="muted" id="chatModalText">Kişi veya grup seçimi tasarım önizlemesidir.</p><label class="field"><span>Kullanıcı adı veya grup adı</span><input id="newChatName" placeholder="Örn. ahmet veya Kora Ekibi"></label><button class="primary" id="createChatConfirm">Devam et</button></div></div>
 </section>
-<section class="section" id="profile"><div class="welcome"><div><div class="eyebrow">KORA ID · 03</div><h1>Profilin.</h1><p>Kora'daki görünümünü kişiselleştir.</p></div></div><section class="panel kora-admin-panel hidden" id="koraAdminPanel" style="max-width:650px;margin-bottom:18px"><div class="social-head"><div><h3>Kora doğrulama yönetimi</h3><div class="muted">Kullanıcı adıyla hesap ara, mavi tik ver veya kaldır.</div></div><span class="social-count">Yönetici</span></div><div class="admin-verify-search"><input id="adminUserSearch" type="search" placeholder="Kullanıcı adı ara (en az 2 karakter)"><button type="button" class="primary" id="adminSearchBtn">Ara</button></div><div id="adminVerifyStatus" class="muted" aria-live="polite"></div><div id="adminVerifyResults" class="admin-verify-results"></div></section><div class="panel" style="max-width:650px"><div style="display:flex;align-items:center;gap:16px"><span class="mini-avatar" style="width:64px;height:64px;font-size:34px" id="profileAvatar">🧑🏻‍🚀</span><div><h3><span id="profileName">Misafir</span> <span id="profileVerifiedBadge" class="kora-verified-badge" title="Kora tarafından doğrulanmış hesap" aria-label="Doğrulanmış hesap" hidden>✓</span></h3><div class="muted" id="profileEmail">prototip@kora.app</div><div class="profile-live-title" id="profileTitleDisplay"></div><div class="profile-live-badges" id="profileBadgesDisplay"></div></div></div><hr style="border:0;border-top:1px solid var(--line);margin:22px 0"><h3>Avatarını seç</h3><div class="avatar-row" id="profileChoices"><button class="avatar-choice selected">🧑🏻‍🚀</button><button class="avatar-choice">🧑🏽‍🎨</button><button class="avatar-choice">🧑🏼‍💻</button><button class="avatar-choice">🧑🏾‍🎤</button></div><div class="muted">Avatarın profil, sohbet ve Kora alanlarında aynı kimlikle görünür.</div>
+<section class="section" id="profile"><div class="welcome"><div><div class="eyebrow">KORA ID · 03</div><h1>Profilin.</h1><p>Kora'daki görünümünü kişiselleştir.</p></div></div><section class="panel kora-admin-panel hidden" id="koraAdminPanel" style="max-width:650px;margin-bottom:18px"><div class="social-head"><div><h3>Kora doğrulama yönetimi</h3><div class="muted">Kullanıcı adıyla hesap ara, mavi tik ver veya kaldır.</div></div><span class="social-count">Yönetici</span></div><div class="admin-verify-search"><input id="adminUserSearch" type="search" placeholder="Kullanıcı adı ara (en az 2 karakter)"><button type="button" class="primary" id="adminSearchBtn">Ara</button></div><div id="adminVerifyStatus" class="muted" aria-live="polite"></div><div id="adminVerifyResults" class="admin-verify-results"></div></section><div class="panel" style="max-width:650px"><div style="display:flex;align-items:center;gap:16px"><span class="mini-avatar" style="width:64px;height:64px;font-size:34px" id="profileAvatar">🧑🏻‍🚀</span><div><h3><span id="profileName">Misafir</span> <span id="profileVerifiedBadge" class="kora-verified-badge" title="Kora tarafından doğrulanmış hesap" aria-label="Doğrulanmış hesap" hidden>✓</span></h3><div class="muted" id="profileEmail"></div></div></div><hr style="border:0;border-top:1px solid var(--line);margin:22px 0"><h3>Profil avatarı</h3><div class="avatar-row" id="profileChoices"><button class="avatar-choice selected">🧑🏻‍🚀</button><button class="avatar-choice">🧑🏽‍🎨</button><button class="avatar-choice">🧑🏼‍💻</button><button class="avatar-choice">🧑🏾‍🎤</button></div><div class="muted">Avatarın profilinde, sohbetlerinde ve hikâyelerinde görünür.</div>
 
  <div class="profile-preferences panel" id="profilePreferences">
+  <div class="profile-settings-head"><div><h3>Profil bilgileri</h3><div class="muted">Adını, kullanıcı adını ve biyografini düzenle.</div></div></div>
+  <form id="profileEditForm" class="profile-edit-form">
+   <label class="field"><span>Görünen ad</span><input id="editDisplayName" type="text" maxlength="40" required placeholder="Adın"></label>
+   <label class="field"><span>Kullanıcı adı</span><input id="editUsername" type="text" minlength="3" maxlength="24" pattern="[a-z0-9_]+" required placeholder="kullanici_adi"></label>
+   <label class="field"><span>Hakkımda</span><textarea id="editBio" maxlength="160" rows="3" placeholder="Kendinden kısaca bahset..."></textarea></label>
+   <button class="primary" id="saveProfileBtn" type="submit">Değişiklikleri kaydet</button>
+   <p class="muted" id="profileEditStatus" aria-live="polite">Profil bilgilerin hesabına kaydedilir.</p>
+  </form>
   <div class="profile-settings-head"><div><h3>Görünüm tercihleri</h3><div class="muted">Kora'nın görünümünü istediğin gibi ayarla.</div></div></div>
   <label class="privacy-row"><span><b>Uygulama teması</b><small>Cihazının temasını takip edebilir veya kendin seçebilirsin.</small></span>
    <select id="koraThemeChoice" class="profile-select"><option value="system">Cihaz ayarı</option><option value="light">Açık tema</option><option value="dark">Koyu tema</option></select>
   </label>
   <label class="privacy-row"><span><b>Profilimde avatarımı göster</b><small>İstersen profil başlığında avatarını gizleyebilirsin.</small></span><input type="checkbox" id="showProfileAvatar" checked></label>
-  <div class="profile-settings-head"><div><h3>Unvanın</h3><div class="muted">Profilinde göstermek istediğin unvanı seç. İstersen hiç unvan kullanma.</div></div></div>
-  <label class="field"><span>Profil unvanı</span><select id="profileTitleChoice" class="profile-select full"><option value="">Unvan gösterme</option><option value="Yeni Kaşif">Yeni Kaşif</option><option value="Kora Üyesi">Kora Üyesi</option><option value="Oyun Tutkunu">Oyun Tutkunu</option><option value="Sosyal Kâşif">Sosyal Kâşif</option><option value="Dünya Gezgini">Dünya Gezgini</option></select></label>
-  <div class="profile-title-preview muted" id="profileTitlePreview">Profilinde unvan gösterilmiyor.</div>
-  <div class="profile-settings-head"><div><h3>Profil vitrini</h3><div class="muted">En fazla 3 rozet sabitle. Diğer rozetlerin Başarımlar bölümünde kalır.</div></div><span class="badge-count" id="showcaseCount">0 / 3</span></div>
-  <div class="badge-showcase-options" id="badgeShowcaseOptions">
-   <label><input type="checkbox" value="🌟"><span>🌟 İlk adım</span></label>
-   <label><input type="checkbox" value="🎮"><span>🎮 Oyun tutkunu</span></label>
-   <label><input type="checkbox" value="💬"><span>💬 Sosyal</span></label>
-   <label><input type="checkbox" value="🔥"><span>🔥 Seri görev</span></label>
-   <label><input type="checkbox" value="🏆"><span>🏆 Seviye 5</span></label>
-   <label><input type="checkbox" value="✨"><span>✨ Hikâye tamamlandı</span></label>
-  </div>
-  <div class="profile-badge-preview" id="profileBadgePreview" aria-live="polite"><span class="muted">Henüz vitrine rozet sabitlemedin.</span></div>
   <p class="muted privacy-foot" id="profilePreferenceFeedback" aria-live="polite">Tercihler bu cihazda saklanır. Hesaplar arası eşitleme sunucu bağlantısıyla gelecek.</p>
  </div>
  <div class="avatar-studio panel" id="avatarStickerStudio">
@@ -619,7 +614,7 @@ body.drawer-open .app-drawer{transform:translateX(0)}
   <label class="story-identity-option selected" id="storyAvatarOption"><input type="radio" name="storyIdentity" value="avatar" checked><span class="identity-preview identity-avatar">🧑🏻‍🚀</span><span><b>Avatarım</b><small>Kora avatarın görünür.</small></span></label>
   <label class="story-identity-option" id="storyPhotoOption"><input type="radio" name="storyIdentity" value="photo"><span class="identity-preview identity-photo" id="photoIdentityPreview">＋</span><span><b>Profil fotoğrafım</b><small>Kendi fotoğrafın görünür.</small></span></label>
  </div>
- <label class="photo-upload" for="profilePhotoInput"><span>＋</span><span><b>Profil fotoğrafı seç</b><small>JPG veya PNG · Bu prototipte yalnızca cihazındaki önizlemede kullanılır.</small></span></label>
+ <label class="photo-upload" for="profilePhotoInput"><span>＋</span><span><b>Profil fotoğrafı seç</b><small>JPG veya PNG · Fotoğraf önizlemesi bu cihazda gösterilir.</small></span></label>
  <input id="profilePhotoInput" type="file" accept="image/*" hidden>
  <div class="muted" id="storyIdentityFeedback">Hikâyelerinde Kora avatarın gösterilecek.</div>
  <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
@@ -628,7 +623,7 @@ body.drawer-open .app-drawer{transform:translateX(0)}
  <label class="privacy-row"><span><b>Çevrim içi durumunu göster</b><small>Arkadaşların Kora'da olduğunu görebilsin.</small></span><input type="checkbox" id="onlineVisible" checked></label>
  <label class="privacy-row"><span><b>Arkadaşlık isteklerine izin ver</b><small>Diğer kullanıcılar sana istek gönderebilsin.</small></span><input type="checkbox" id="allowRequests" checked></label>
  <div class="privacy-row"><span><b>Engellenen kullanıcılar</b><small>Engellediğin hesapları burada yönetebilirsin.</small></span><button class="subtle-action" id="blockedUsersBtn">Yönet</button></div>
- <div class="muted privacy-foot" id="privacyFeedback">Ayar değişiklikleri bu prototipte yalnızca ekranda geçerlidir.</div>
+ <div class="muted privacy-foot" id="privacyFeedback">Görünürlük ve arkadaşlık tercihleri şu an bu cihazda saklanır.</div>
  </div></section>
 
 <section class="section" id="friends">
@@ -766,7 +761,34 @@ authForm.onsubmit=async e=>{
   feedback.textContent=msg.includes("invalid login")?"E-posta veya şifre hatalı.":msg.includes("already registered")?"Bu e-posta ile zaten hesap var. Giriş yapmayı dene.":msg.includes("duplicate")||msg.includes("unique")?"Bu kullanıcı adı alınmış. Başka bir ad dene.":(err.message||"İşlem tamamlanamadı. Bilgilerini kontrol edip tekrar dene.");
  }finally{submit.disabled=false}
 };
-function enterApp(){saveKoraSession();$("#auth").classList.add("hidden");$("#onboarding").classList.add("hidden");$("#productTour").classList.add("hidden");$("#app").classList.remove("hidden");$("#topName").textContent=user.name;$("#hello").textContent="Merhaba, "+user.name+"." ;$("#homeHello").textContent="Merhaba, "+user.name+".";$("#profileName").textContent=user.name;$("#profileEmail").textContent=user.email;syncAvatar();showTab("chat");loadVerificationTools()}
+function enterApp(){saveKoraSession();$("#auth").classList.add("hidden");$("#onboarding").classList.add("hidden");$("#productTour").classList.add("hidden");$("#app").classList.remove("hidden");$("#topName").textContent=user.name;$("#hello").textContent="Merhaba, "+user.name+"." ;$("#homeHello").textContent="Merhaba, "+user.name+".";$("#profileName").textContent=user.name;$("#profileEmail").textContent=user.email;syncAvatar();showTab("chat");loadVerificationTools();loadEditableProfile()}
+
+
+async function loadEditableProfile(){
+ const {data:{session}}=await koraSupabase.auth.getSession();if(!session)return;
+ const {data,error}=await koraSupabase.from("profiles").select("username,display_name,bio").eq("user_id",session.user.id).maybeSingle();
+ if(error){$("#profileEditStatus").textContent="Profil bilgileri alınamadı: "+error.message;return}
+ const meta=session.user.user_metadata||{};
+ $("#editDisplayName").value=data?.display_name||meta.display_name||meta.username||"";
+ $("#editUsername").value=data?.username||meta.username||"";
+ $("#editBio").value=data?.bio||"";
+}
+$("#profileEditForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const displayName=$("#editDisplayName").value.trim();
+ const username=$("#editUsername").value.trim().toLowerCase();
+ const bio=$("#editBio").value.trim();
+ const status=$("#profileEditStatus"),button=$("#saveProfileBtn");
+ if(displayName.length<2||!/^[a-z0-9_]{3,24}$/.test(username)){status.textContent="Görünen ad en az 2 karakter, kullanıcı adı 3–24 karakter olmalı; yalnızca küçük harf, rakam ve _ kullan.";return}
+ button.disabled=true;status.textContent="Kaydediliyor…";
+ const {data:{session}}=await koraSupabase.auth.getSession();
+ if(!session){status.textContent="Oturum bulunamadı. Yeniden giriş yap.";button.disabled=false;return}
+ const {error}=await koraSupabase.from("profiles").update({display_name:displayName,username,bio,updated_at:new Date().toISOString()}).eq("user_id",session.user.id);
+ if(error){status.textContent=error.code==="23505"?"Bu kullanıcı adı başka bir hesapta kullanılıyor.":"Kaydedilemedi: "+error.message;button.disabled=false;return}
+ await koraSupabase.auth.updateUser({data:{display_name:displayName,username}});
+ user.name=displayName;$("#profileName").textContent=displayName;$("#topName").textContent=displayName;
+ status.textContent="Profilin başarıyla güncellendi.";button.disabled=false;
+});
 
 async function loadVerificationTools(){
  const badge=$("#profileVerifiedBadge");
@@ -1422,4 +1444,13 @@ if("serviceWorker" in navigator && location.protocol!=="file:"){
 .admin-verify-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:13px}
 .admin-verify-row>div{display:grid;gap:3px;min-width:0}.admin-verify-row small{color:var(--muted)}
 @media(max-width:480px){.admin-verify-row{align-items:flex-start;flex-direction:column}.admin-verify-row button{width:100%}}
+</style>
+
+<style>
+.profile-edit-form{display:grid;gap:12px;margin:14px 0 22px}
+.profile-edit-form .field{display:grid;gap:7px}
+.profile-edit-form input,.profile-edit-form textarea{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:12px;padding:12px 13px;background:var(--bg);color:var(--ink);font:inherit}
+.profile-edit-form textarea{resize:vertical;min-height:82px}
+.profile-edit-form button{justify-self:start}
+.profile-edit-form button:disabled{opacity:.6;cursor:wait}
 </style>
