@@ -2063,7 +2063,7 @@ body.kora-new-year #koraHolidayTree{display:block}
   if(channel&&channelId===id)return;
   if(channel){await sup.removeChannel(channel);channel=null}
   channelId=id;
-  channel=sup.channel("kora-call-"+id,{config:{broadcast:{self:false}}})
+  channel=sup.channel("kora-call-"+id,{config:{private:true,broadcast:{self:false}}})
    .on("broadcast",{event:"offer"},async({payload})=>{
     if(peer||incomingOffer)return;
     incomingOffer=payload;callKind=payload.kind==="video"?"video":"audio";
