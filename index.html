@@ -225,7 +225,7 @@ body[data-theme="dark"] #app .topbar{background:#1b2230f2}body[data-theme="dark"
 .badge-showcase-options input{accent-color:var(--blue);width:17px;height:17px}
 .profile-badge-preview{display:flex;gap:8px;flex-wrap:wrap;min-height:40px;align-items:center}
 .profile-badge-preview .showcase-badge{padding:7px 11px;border-radius:20px;background:var(--soft);color:var(--ink);font-size:13px;font-weight:650}
-#profileAvatar.avatar-hidden{display:none!important}
+
 @media(max-width:520px){.badge-showcase-options{grid-template-columns:1fr}.privacy-row{gap:12px}.profile-select{max-width:145px}}
 
 
@@ -426,7 +426,7 @@ body.drawer-open .app-drawer{transform:translateX(0)}
  <p class="tour-foot">Kora · Aynı ekranda iki farklı dünya.</p>
 </section>
 <section id="app" class="hidden">
-<header class="topbar"><button class="menu-toggle" id="menuToggle" type="button" aria-label="Menüyü aç" aria-expanded="false"><span></span><span></span><span></span></button><div class="brand"><span class="rings"></span>Kora</div><nav class="nav"></nav><div class="userchip"><span class="mini-avatar" id="topAvatar">K</span><span class="username" id="topName">Misafir</span><button class="ghost" id="logout">Çıkış</button></div></header>
+<header class="topbar"><button class="menu-toggle" id="menuToggle" type="button" aria-label="Menüyü aç" aria-expanded="false"><span></span><span></span><span></span></button><div class="brand"><span class="rings"></span>Kora</div><nav class="nav"></nav><div class="userchip"><span class="mini-avatar" id="topAvatar" aria-hidden="true"></span><span class="username" id="topName">Misafir</span><button class="ghost" id="logout">Çıkış</button></div></header>
 <div class="drawer-scrim" id="drawerScrim"></div>
 <aside class="app-drawer" id="appDrawer" aria-label="Ana menü" aria-hidden="true">
  <div class="drawer-head"><span class="brand"><span class="rings"></span>Kora</span><button type="button" id="drawerClose" aria-label="Menüyü kapat">×</button></div>
@@ -576,7 +576,7 @@ body.drawer-open .app-drawer{transform:translateX(0)}
  <div class="profile-public" id="profilePublicView">
   <section class="panel profile-hero">
    <div class="profile-identity">
-    <button type="button" class="profile-photo-button" id="profilePhotoButton" aria-label="Profil fotoğrafını değiştir"><span id="profileAvatar">K</span><i>＋</i></button>
+    <button type="button" class="profile-photo-button" id="profilePhotoButton" aria-label="Profil fotoğrafını değiştir"><span id="profileAvatar" aria-hidden="true">＋</span><i>＋</i></button>
     <input id="profilePhotoUpload" type="file" accept="image/jpeg,image/png,image/webp" hidden>
     <div class="profile-identity-text"><h2><span id="profileName">Kullanıcı</span> <span id="profileVerifiedBadge" class="kora-verified-badge" title="Doğrulanmış hesap" aria-label="Doğrulanmış hesap" hidden>✓</span></h2><div id="profileHandle" class="muted">@kullanici</div><div id="profileEmail" class="muted"></div></div>
    </div>
@@ -621,7 +621,7 @@ body.drawer-open .app-drawer{transform:translateX(0)}
     <hr class="profile-divider"><h3 id="profileAppearanceHeading">Görünüm</h3>
     <label class="privacy-row"><span><b>Uygulama teması</b><small>Cihaz ayarını takip et veya tema seç.</small></span><select id="koraThemeChoice" class="profile-select"><option value="system">Cihaz ayarı</option><option value="light">Açık tema</option><option value="dark">Koyu tema</option></select></label>
     <hr class="profile-divider"><h3 id="profileLanguageHeading">Dil</h3><label class="privacy-row"><span><b>Uygulama dili</b><small>Türkçe ilk sırada, diğer diller alfabetik.</small></span><select id="koraLanguageChoice" class="profile-select"></select></label>
-    <hr class="profile-divider"><h3>Hikâye görünümü</h3><p class="muted">Profil fotoğrafın hikâyelerinde otomatik kullanılır. Fotoğraf eklemediğinde adının baş harfi görünür.</p>
+    <hr class="profile-divider"><h3>Hikâye görünümü</h3><p class="muted">Profil fotoğrafı isteğe bağlıdır. Fotoğraf eklemezsen hikâyelerinde yalnızca adın görünür.</p>
    </section>
   </div>
  </div>
@@ -715,9 +715,30 @@ let signup=false,user={name:"Misafir",email:"",profilePhoto:""};
 function saveKoraSession(){/* Supabase Auth securely persists the real session. */}
 async function clearKoraSession(){await koraSupabase.auth.signOut();}
 let koraEnteredUserId="";
+function renderSavedAccounts(){
+ const host=$("#koraSavedAccounts");if(!host)return;
+ let accounts=[];try{accounts=JSON.parse(localStorage.getItem("kora.saved.accounts.v1")||"[]")}catch(_){}
+ host.replaceChildren();
+ if(!accounts.length){const empty=document.createElement("p");empty.className="muted";empty.textContent="Henüz kayıtlı hesap yok. Giriş yaptığın hesaplar burada görünür.";host.append(empty);return}
+ accounts.forEach(account=>{
+  const row=document.createElement("div");row.className="saved-account-row";
+  const details=document.createElement("div"),label=document.createElement("b"),email=document.createElement("small");
+  label.textContent=account.label||"Kora hesabı";email.textContent=account.email||"";details.append(label,email);
+  const action=document.createElement("button");action.type="button";action.className="subtle-action";action.textContent=account.email===user.email?"Açık hesap":"Hesaba geç";
+  action.disabled=account.email===user.email;
+  action.addEventListener("click",async()=>{
+   await koraSupabase.auth.signOut();koraEnteredUserId="";
+   $("#app").classList.add("hidden");$("#auth").classList.remove("hidden");
+   $("#email").value=account.email||"";$("#password").value="";$("#authFeedback").textContent="Güvenlik için bu hesabın şifresini yeniden gir.";
+   if(signup)$("#switchMode").click();
+   $("#password").focus();
+  });
+  row.append(details,action);host.append(row);
+ });
+}
 function rememberKoraAccount(email,name){
  if(!email)return;
- try{const key="kora.saved.accounts.v1",list=JSON.parse(localStorage.getItem(key)||"[]").filter(x=>x.email!==email);list.unshift({email,label:name||email.split("@")[0]});localStorage.setItem(key,JSON.stringify(list.slice(0,5)))}catch(err){console.warn("Hesap listesi kaydedilemedi:",err)}
+ try{const key="kora.saved.accounts.v1",list=JSON.parse(localStorage.getItem(key)||"[]").filter(x=>x.email!==email);list.unshift({email,label:name||email.split("@")[0]});localStorage.setItem(key,JSON.stringify(list.slice(0,5)));renderSavedAccounts()}catch(err){console.warn("Hesap listesi kaydedilemedi:",err)}
 }
 async function activateKoraSession(session){
  if(!session?.user)return false;
@@ -906,7 +927,7 @@ $("#tourSkip").onclick=finishProductTour;
 
 function showTab(tab){document.querySelectorAll(".section").forEach(x=>{const active=x.id===tab;x.classList.toggle("active",active);if(active)x.style.display="block";else x.style.removeProperty("display")});document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x.dataset.tab===tab));if(tab==="games")startGame()}
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>showTab(b.dataset.go));
-function syncAvatar(){const initial=(user.name||"K").trim().charAt(0).toLocaleUpperCase("tr-TR");["#topAvatar","#profileAvatar","#cityAvatar"].forEach(sel=>{const el=$(sel);if(el)el.textContent=initial})}
+function syncAvatar(){["#topAvatar","#profileAvatar"].forEach(sel=>{const el=$(sel);if(el&&!el.querySelector("img"))el.textContent="＋"})}
 let storyItems=[],storyIndex=0,storyMediaDraft=null,storyMediaUrl="",storyReactions={},storyViewers={};
 function renderStory(index){
  if(!storyItems.length)return;
@@ -946,11 +967,11 @@ $("#storyCaption").addEventListener("input",()=>{$("#publishStory").disabled=!st
 $("#publishStory").onclick=()=>{
  const caption=$("#storyCaption").value.trim();if(!storyMediaDraft&&!caption)return;
   const mediaUrl=storyMediaUrl,mediaType=storyMediaDraft&&storyMediaDraft.type.startsWith("video/")?"video":"image";
- const item={name:user.name,avatar:(user.name||"K").trim().charAt(0).toLocaleUpperCase("tr-TR"),time:"Az önce",text:caption,tone:0,own:true,photo:identity==="photo"?user.profilePhoto:"",mediaUrl:mediaUrl||"",mediaType};
+ const item={name:user.name,time:"Az önce",text:caption,tone:0,own:true,photo:user.profilePhoto||"",mediaUrl:mediaUrl||"",mediaType};
  storyItems.push(item);const index=storyItems.length-1;
  const card=document.createElement("button");card.type="button";card.className="story-card";card.dataset.story=String(index);
  const tile=document.createElement("span");tile.className="story-tile story-own";
- if(mediaUrl&&mediaType==="image"){const img=document.createElement("img");img.src=mediaUrl;img.alt="";tile.append(img)}else if(mediaUrl){tile.textContent="▶"}else tile.textContent=user.profilePhoto?"📷":(user.name||"K").trim().charAt(0).toLocaleUpperCase("tr-TR");
+ if(mediaUrl&&mediaType==="image"){const img=document.createElement("img");img.src=mediaUrl;img.alt="";tile.append(img)}else if(mediaUrl){tile.textContent="▶"}else tile.textContent=user.profilePhoto?"📷":"＋";
  const name=document.createElement("b");name.textContent=user.name;card.append(tile,name);$("#storyStrip").append(card);
  storyMediaDraft=null;storyMediaUrl="";$("#storyComposer").classList.add("hidden");document.body.style.overflow="";openStory(index);
 };
@@ -1211,7 +1232,7 @@ koraSupabase.auth.onAuthStateChange((event,session)=>{
  if(event==="SIGNED_OUT"){koraEnteredUserId="";return}
  if(session)setTimeout(()=>activateKoraSession(session).catch(err=>console.error("Kora oturumu açılamadı:",err)),0);
 });
-restoreKoraSession().then(restored=>{if(!restored)console.info("Kora: kayıtlı oturum bulunamadı; giriş ekranı gösteriliyor.");}).catch(err=>{document.documentElement.classList.remove("kora-auth-checking");console.error("Kora başlangıç oturumu hatası:",err)});
+restoreKoraSession().then(restored=>{if(!restored){$("#auth")?.classList.remove("hidden");console.info("Kora: kayıtlı oturum bulunamadı; giriş ekranı gösteriliyor.");}else renderSavedAccounts();}).catch(err=>{document.documentElement.classList.remove("kora-auth-checking");console.error("Kora başlangıç oturumu hatası:",err)});
 window.addEventListener("pageshow",()=>{if(!koraEnteredUserId&&document.visibilityState!=="hidden")setTimeout(()=>restoreKoraSession(),250)});
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&!koraEnteredUserId)setTimeout(()=>restoreKoraSession(),250)});
 </script>
@@ -1434,17 +1455,18 @@ if("serviceWorker" in navigator && location.protocol!=="file:"){
  const sel=$("koraLanguageChoice");LANGS.forEach(([code,label])=>{const o=document.createElement("option");o.value=code;o.textContent=label;sel.append(o)});sel.value=lang;
  function translate(){const d=T[lang]||T.tr;const set=(id,key)=>{const e=$(id);if(e)e.textContent=d[key]||T.tr[key]};set("profileTopTitle","profile");set("profilePostStatLabel","posts");set("profileFollowerLabel","followers");set("profileFollowingLabel","following");set("profileEditOpen","edit");set("profileShareButton","share");set("profilePostHeading","posts");set("profileFollowerLabel","followers");set("profileFollowingLabel","following");set("profileHighlightsHeading","highlights");set("profileSettingsTitle","settings");set("profileSettingsBack","back");set("profileAccountHeading","account");set("profilePrivacyHeading","privacy");set("profileAppearanceHeading","appearance");set("profileLanguageHeading","language");set("saveProfileBtn","save");set("editDisplayNameLabel","name");set("editUsernameLabel","username");set("editBioLabel","bio");set("profilePrivateLabel","private");set("profileAddPost","addPost");const empty=$("profilePostEmpty");if(empty)empty.textContent=d.empty;const storyHead=document.querySelector("#chat .social-head h3");if(storyHead)storyHead.textContent=lang==="tr"?"Hikâyeler":(lang==="en"?"Stories":storyHead.textContent);const navLabels={"chat":lang==="tr"?"Sohbet":lang==="en"?"Chat":lang==="de"?"Chats":"Sohbet","search":lang==="tr"?"Arama":lang==="en"?"Search":lang==="de"?"Suche":"Arama","friends":lang==="tr"?"Arkadaşlar":lang==="en"?"Friends":lang==="de"?"Freunde":"Arkadaşlar","profile":d.profile};document.querySelectorAll(".nav [data-tab]").forEach(b=>{const key=b.dataset.tab;const span=b.querySelector("span:last-child");if(span&&navLabels[key])span.textContent=navLabels[key]})}
  sel.addEventListener("change",()=>{lang=sel.value;localStorage.setItem("kora.language",lang);translate()});
- $("profileSettingsToggle").onclick=()=>{$("profilePublicView").classList.add("hidden");$("profileSettingsView").classList.remove("hidden")};
+ $("profileSettingsToggle").onclick=()=>{$("profilePublicView").classList.add("hidden");$("profileSettingsView").classList.remove("hidden");renderSavedAccounts()};
  document.querySelectorAll('#appDrawer [data-settings="true"]').forEach(button=>button.addEventListener("click",()=>{setTimeout(()=>$("profileSettingsToggle")?.click(),0)}));
  $("profileSettingsBack").onclick=()=>{$("profileSettingsView").classList.add("hidden");$("profilePublicView").classList.remove("hidden")};
  $("profileEditOpen").onclick=()=>$("profileSettingsToggle").click();
  $("profilePhotoButton").onclick=()=>$("profilePhotoUpload").click();
 
- $("#koraSignOut")?.addEventListener("click",async()=>{await koraSupabase.auth.signOut();$("#app").classList.add("hidden");$("#auth").classList.remove("hidden");$("#password").value="";$("#authFeedback").textContent="Oturum kapatıldı."});
+ $("#koraAddAccount")?.addEventListener("click",async()=>{await koraSupabase.auth.signOut();koraEnteredUserId="";$("#app").classList.add("hidden");$("#auth").classList.remove("hidden");$("#email").value="";$("#password").value="";$("#authFeedback").textContent="Başka hesabına giriş yap. Şifreler cihazda saklanmaz.";if(signup)$("#switchMode").click();$("#email").focus()});
+ $("#koraSignOut")?.addEventListener("click",async()=>{await koraSupabase.auth.signOut();koraEnteredUserId="";$("#app").classList.add("hidden");$("#auth").classList.remove("hidden");$("#password").value="";$("#authFeedback").textContent="Oturum kapatıldı."});
   async function session(){const {data:{session}}=await sup.auth.getSession();if(!session)throw new Error("Oturum bulunamadı.");return session}
  function mediaUrl(path){return sup.storage.from("kora-media").getPublicUrl(path).data.publicUrl}
  async function upload(file,folder){const u=await session();if(file.size>20*1024*1024)throw new Error("Dosya en fazla 20 MB olabilir.");if(!/^image\/(jpeg|png|webp|gif)$|^video\/(mp4|webm|quicktime)$/.test(file.type))throw new Error("Desteklenmeyen dosya biçimi.");const ext=(file.name.split(".").pop()||"bin").toLowerCase().replace(/[^a-z0-9]/g,"");const path=u.user.id+"/"+folder+"/"+crypto.randomUUID()+"."+ext;const {error}=await sup.storage.from("kora-media").upload(path,file,{upsert:false,contentType:file.type});if(error)throw error;return path}
-  function showAvatar(url){const initial=(user.name||"K").trim().charAt(0).toLocaleUpperCase("tr-TR");["profileAvatar","topAvatar"].forEach(id=>{const box=$("#"+id);if(!box)return;box.replaceChildren();if(url){const im=document.createElement("img");im.src=url;im.alt="Profil fotoğrafı";box.append(im)}else box.textContent=initial});const city=$("#cityAvatar");if(city)city.textContent=initial;}
+  function showAvatar(url){["profileAvatar","topAvatar"].forEach(id=>{const box=$("#"+id);if(!box)return;box.replaceChildren();if(url){const im=document.createElement("img");im.src=url;im.alt="Profil fotoğrafı";box.append(im)}else box.textContent="＋"});}
  $("profilePhotoUpload").addEventListener("change",async e=>{const file=e.target.files?.[0];if(!file)return;try{const u=await session(),path=await upload(file,"avatars");const {error}=await sup.from("profiles").update({avatar_url:mediaUrl(path),updated_at:new Date().toISOString()}).eq("user_id",u.user.id);if(error)throw error;user.profilePhoto=mediaUrl(path);showAvatar(user.profilePhoto);$("topAvatar").innerHTML='<img src="'+user.profilePhoto+'" alt="">';$("privacyFeedback").textContent="Profil fotoğrafın güncellendi."}catch(err){$("privacyFeedback").textContent="Fotoğraf yüklenemedi: "+err.message}finally{e.target.value=""}});
  async function loadProfile(){
   const u=await session();const {data:p,error}=await sup.from("profiles").select("username,display_name,bio,avatar_url,is_private,is_verified").eq("user_id",u.user.id).maybeSingle();if(error)throw error;
