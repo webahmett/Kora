@@ -941,7 +941,7 @@ function renderStory(index){
  stage.className="story-stage"+(item.tone===1?" story-tone-1":item.tone===2?" story-tone-2":item.own?" story-tone-own":"");
  const usePhoto=!!item.photo;
  const authorAvatar=$("#storyAuthorAvatar");authorAvatar.innerHTML="";
- if(usePhoto){const img=document.createElement("img");img.src=item.photo;img.alt=item.name+" profil fotoğrafı";authorAvatar.append(img)}else{authorAvatar.textContent=item.avatar}
+ if(usePhoto){const img=document.createElement("img");img.src=item.photo;img.alt=item.name+" profil fotoğrafı";authorAvatar.append(img)}else{authorAvatar.textContent="";}
  $("#storyAuthor").textContent=item.name;$("#storyTime").textContent=item.time;$("#storyText").textContent=item.text;$("#storyCounter").textContent=(storyIndex+1)+" / "+storyItems.length;
  const progress=$("#storyProgress");progress.style.animation="none";void progress.offsetWidth;progress.style.animation="";
  $("#storyPrev").disabled=storyItems.length<2;$("#storyNext").disabled=storyItems.length<2;
@@ -967,7 +967,7 @@ $("#storyCaption").addEventListener("input",()=>{$("#publishStory").disabled=!st
 $("#publishStory").onclick=()=>{
  const caption=$("#storyCaption").value.trim();if(!storyMediaDraft&&!caption)return;
   const mediaUrl=storyMediaUrl,mediaType=storyMediaDraft&&storyMediaDraft.type.startsWith("video/")?"video":"image";
- const item={name:user.name,time:"Az önce",text:caption,tone:0,own:true,photo:user.profilePhoto||"",mediaUrl:mediaUrl||"",mediaType};
+ const item={name:user.name,avatar:"",time:"Az önce",text:caption,tone:0,own:true,photo:user.profilePhoto||"",mediaUrl:mediaUrl||"",mediaType};
  storyItems.push(item);const index=storyItems.length-1;
  const card=document.createElement("button");card.type="button";card.className="story-card";card.dataset.story=String(index);
  const tile=document.createElement("span");tile.className="story-tile story-own";
@@ -1461,7 +1461,6 @@ if("serviceWorker" in navigator && location.protocol!=="file:"){
  $("profileEditOpen").onclick=()=>$("profileSettingsToggle").click();
  $("profilePhotoButton").onclick=()=>$("profilePhotoUpload").click();
 
- $("#koraAddAccount")?.addEventListener("click",async()=>{await koraSupabase.auth.signOut();koraEnteredUserId="";$("#app").classList.add("hidden");$("#auth").classList.remove("hidden");$("#email").value="";$("#password").value="";$("#authFeedback").textContent="Başka hesabına giriş yap. Şifreler cihazda saklanmaz.";if(signup)$("#switchMode").click();$("#email").focus()});
  $("#koraSignOut")?.addEventListener("click",async()=>{await koraSupabase.auth.signOut();koraEnteredUserId="";$("#app").classList.add("hidden");$("#auth").classList.remove("hidden");$("#password").value="";$("#authFeedback").textContent="Oturum kapatıldı."});
   async function session(){const {data:{session}}=await sup.auth.getSession();if(!session)throw new Error("Oturum bulunamadı.");return session}
  function mediaUrl(path){return sup.storage.from("kora-media").getPublicUrl(path).data.publicUrl}
@@ -1505,10 +1504,10 @@ if("serviceWorker" in navigator && location.protocol!=="file:"){
   const ids=[...new Set((rows||[]).map(x=>x.user_id))];
   const {data:profiles}=ids.length?await sup.from("profiles").select("user_id,username,display_name,avatar_url").in("user_id",ids):{data:[]};
   const map=new Map((profiles||[]).map(x=>[x.user_id,x]));
-  storyItems=(rows||[]).map(row=>{const p=map.get(row.user_id)||{};return {id:row.id,userId:row.user_id,name:p.display_name||p.username||"Kora kullanıcısı",avatar:(p.display_name||p.username||"K").slice(0,1).toUpperCase(),time:new Date(row.created_at).toLocaleString(),text:row.caption||"",tone:0,own:false,mediaUrl:row.media_path?mediaUrl(row.media_path):"",mediaType:row.media_type==="video"?"video":"image",photo:p.avatar_url||""}});
+  storyItems=(rows||[]).map(row=>{const p=map.get(row.user_id)||{};return {id:row.id,userId:row.user_id,name:p.display_name||p.username||"Kora kullanıcısı",avatar:"",time:new Date(row.created_at).toLocaleString(),text:row.caption||"",tone:0,own:false,mediaUrl:row.media_path?mediaUrl(row.media_path):"",mediaType:row.media_type==="video"?"video":"image",photo:p.avatar_url||""}});
   const {data:{session}}=await sup.auth.getSession();storyItems.forEach(x=>x.own=x.userId===session?.user.id);
   const strip=$("storyStrip");strip.querySelectorAll("[data-story]").forEach(x=>x.remove());
-  storyItems.forEach((item,index)=>{const card=document.createElement("button");card.type="button";card.className="story-card";card.dataset.story=String(index);const tile=document.createElement("span");tile.className="story-tile";if(item.mediaUrl&&item.mediaType==="image"){const img=document.createElement("img");img.src=item.mediaUrl;img.alt="";tile.append(img)}else tile.textContent=item.mediaType==="video"?"▶":item.avatar;const name=document.createElement("b");name.textContent=item.name;card.append(tile,name);strip.append(card)});
+  storyItems.forEach((item,index)=>{const card=document.createElement("button");card.type="button";card.className="story-card";card.dataset.story=String(index);const tile=document.createElement("span");tile.className="story-tile";if(item.mediaUrl&&item.mediaType==="image"){const img=document.createElement("img");img.src=item.mediaUrl;img.alt="";tile.append(img)}else tile.textContent=item.mediaType==="video"?"▶":"";const name=document.createElement("b");name.textContent=item.name;card.append(tile,name);strip.append(card)});
  }
  $("#publishStory").onclick=async()=>{
   const caption=$("storyCaption").value.trim(),file=storyMediaDraft;
@@ -1533,7 +1532,7 @@ if("serviceWorker" in navigator && location.protocol!=="file:"){
 <style>
 .profile-settings-trigger{cursor:pointer;transition:transform .2s,background .2s}.profile-settings-trigger:hover{transform:rotate(35deg)}
 .kora-account-box{margin-top:18px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--surface,#fff)}
-.kora-account-list{display:grid;gap:8px;margin:12px 0}.kora-account-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;border:1px solid var(--line);border-radius:12px}
+.kora-account-list{display:grid;gap:8px;margin:12px 0}.kora-account-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--paper)};border:1px solid var(--line);border-radius:12px}
 .kora-account-row button{white-space:nowrap}.kora-holiday-garland{position:fixed;top:0;left:0;right:0;height:3px;z-index:78;pointer-events:none;background:linear-gradient(90deg,#b88c3d,#e6d7a9,#547b63,#b88c3d);opacity:0}
 body.kora-new-year .kora-holiday-garland{opacity:1}
 .kora-holiday-tree{position:fixed;z-index:79;left:12px;top:calc(env(safe-area-inset-top) + 74px);font-size:19px;filter:drop-shadow(0 2px 5px #d8c69b);pointer-events:none;display:none}
