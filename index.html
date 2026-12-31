@@ -738,7 +738,7 @@ async function restoreKoraSession(){
   if(!session) return false;
   const meta=session.user.user_metadata||{};
   user={...user,email:session.user.email||"",name:meta.display_name||meta.username||(session.user.email||"").split("@")[0]};
-  enterApp();return true;
+  rememberAccount(user.email,user.name);enterApp();return true;
  }catch(err){console.error("Kora oturumu alınamadı:",err);return false}
 }
 const authForm=$("#authForm");
@@ -1662,7 +1662,12 @@ body.kora-new-year #koraHolidayDecor{display:block}
 body.kora-new-year #koraHolidayPill{display:block}
 @media(prefers-reduced-motion:reduce){.kora-snowflake{animation:none;display:none}}
 @media(max-width:600px){#koraHolidayPill{top:calc(env(safe-area-inset-top) + 62px);right:8px;font-size:10px;padding:6px 9px}}
+#koraHolidayTree{display:none;position:fixed;z-index:78;left:12px;top:calc(env(safe-area-inset-top) + 72px);font-size:24px;filter:drop-shadow(0 2px 8px #c7a65a55);pointer-events:none}
+body.kora-new-year #koraHolidayTree{display:block}
+#koraHolidayPill:after{content:" · 2027"}
+@media(max-width:600px){#koraHolidayTree{top:calc(env(safe-area-inset-top) + 62px);left:8px;font-size:20px}}
 </style>
+<div id="koraHolidayTree" aria-hidden="true">🎄</div>
 <div id="koraHolidayDecor" aria-hidden="true"></div><div id="koraHolidayPill" aria-hidden="true">✦ Yılbaşı havası</div>
 <script>
 (()=>{
