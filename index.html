@@ -1773,3 +1773,111 @@ body.kora-new-year #koraHolidayTree{display:block}
  window.setInterval(render,60000);
 })();
 </script>
+
+
+<!-- KORA_RECENT_CONVERSATIONS_V1 -->
+<style>
+#chat .chat-shell{grid-template-columns:minmax(0,1fr);min-height:0}
+#chat .chat-sidebar{width:100%;min-height:300px}
+#chat .chat-list{grid-template-columns:1fr;gap:0}
+#chat .chat-person{display:flex;align-items:center;gap:12px;padding:14px 8px;border-bottom:1px solid var(--line);cursor:pointer}
+#chat .chat-person .chat-avatar{flex:0 0 46px;width:46px;height:46px}
+#chat .chat-person .recent-chat-copy{min-width:0;flex:1;display:grid;gap:4px}
+#chat .chat-person .recent-chat-copy small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
+#chat .conversation{display:none}
+#chat.chat-has-selection .chat-shell{grid-template-columns:minmax(260px,340px) minmax(0,1fr)}
+#chat.chat-has-selection .conversation{display:block}
+#chat .recent-chat-back{display:none}
+@media(max-width:680px){
+ #chat.chat-has-selection .chat-sidebar{display:none}
+ #chat.chat-has-selection .chat-shell{display:block}
+ #chat.chat-has-selection .conversation{display:flex;min-height:65vh}
+ #chat .recent-chat-back{display:inline-flex;margin-right:8px}
+}
+</style>
+<script>
+(()=>{
+ const $=s=>document.querySelector(s);
+ const section=$("#chat"),list=$("#chatList"),conversation=$(".conversation");
+ if(!section||!list||!conversation||!window.koraSupabase)return;
+ let selectedConversation=null;
+ const escapeHtml=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const stamp=v=>v?new Date(v).toLocaleString("tr-TR",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"}):"";
+ const back=document.createElement("button");
+ back.type="button";back.className="ghost recent-chat-back";back.textContent="‹ Sohbetler";
+ back.addEventListener("click",()=>{section.classList.remove("chat-has-selection");selectedConversation=null;});
+ const head=$(".conversation-head");
+ if(head&&!head.querySelector(".recent-chat-back"))head.prepend(back);
+ function showEmpty(message){
+  list.replaceChildren();
+  const p=document.createElement("div");p.className="profile-empty";p.textContent=message;list.append(p);
+ }
+ async function loadRecentChats(){
+  const {data:{session},error:sessionError}=await window.koraSupabase.auth.getSession();
+  if(sessionError||!session){showEmpty("Sohbetlerini görmek için giriş yap.");return}
+  showEmpty("Son sohbetlerin yükleniyor…");
+  const {data:members,error}=await window.koraSupabase.from("conversation_members").select("conversation_id,joined_at,conversations(id,kind,title,created_at)").eq("user_id",session.user.id);
+  if(error){showEmpty("Sohbetler yüklenemedi. Biraz sonra tekrar dene.");console.error("Kora conversations:",error);return}
+  const conversations=(members||[]).map(x=>x.conversations).filter(Boolean);
+  if(!conversations.length){showEmpty("Henüz sohbetin yok. Bir arkadaşınla konuşmaya başladığında son sohbetlerin burada görünecek.");return}
+  const rows=await Promise.all(conversations.map(async conv=>{
+   const [{data:participants,error:participantError},{data:messages,error:messageError}]=await Promise.all([
+    window.koraSupabase.from("conversation_members").select("user_id").eq("conversation_id",conv.id),
+    window.koraSupabase.from("messages").select("body,sender_id,created_at").eq("conversation_id",conv.id).order("created_at",{ascending:false}).limit(1)
+   ]);
+   if(participantError||messageError)console.warn("Sohbet ayrıntısı alınamadı",participantError||messageError);
+   const other=(participants||[]).find(p=>p.user_id!==session.user.id);
+   let profile=null;
+   if(other){const result=await window.koraSupabase.from("profiles").select("display_name,username,avatar_url").eq("user_id",other.user_id).maybeSingle();profile=result.data}
+   const last=(messages||[])[0]||null;
+   return {conv,other,profile,last};
+  }));
+  rows.sort((a,b)=>new Date(b.last?.created_at||b.conv.created_at||0)-new Date(a.last?.created_at||a.conv.created_at||0));
+  list.replaceChildren();
+  rows.forEach(item=>{
+   const name=item.conv.kind==="group"?(item.conv.title||"Grup sohbeti"):(item.profile?.display_name||item.profile?.username||"Kora kullanıcısı");
+   const preview=item.last?(item.last.sender_id===session.user.id?"Sen: ":"")+item.last.body:"Henüz mesaj yok";
+   const row=document.createElement("button");row.type="button";row.className="chat-person";row.dataset.conversation=item.conv.id;
+   const avatar=document.createElement("span");avatar.className="chat-avatar";
+   if(item.profile?.avatar_url){const img=document.createElement("img");img.src=item.profile.avatar_url;img.alt="";img.loading="lazy";img.style.cssText="width:100%;height:100%;object-fit:cover;border-radius:50%";avatar.textContent="";avatar.append(img)}
+   else avatar.textContent=name.slice(0,1).toLocaleUpperCase("tr-TR");
+   const copy=document.createElement("span");copy.className="recent-chat-copy";
+   const title=document.createElement("b");title.textContent=name;
+   const sub=document.createElement("small");sub.textContent=preview;
+   copy.append(title,sub);
+   const time=document.createElement("small");time.textContent=stamp(item.last?.created_at||item.conv.created_at);
+   row.append(avatar,copy,time);
+   row.addEventListener("click",()=>openConversation(item,session.user.id));
+   list.append(row);
+  });
+ }
+ async function openConversation(item,myId){
+  selectedConversation=item.conv.id;section.classList.add("chat-has-selection");
+  const name=item.conv.kind==="group"?(item.conv.title||"Grup sohbeti"):(item.profile?.display_name||item.profile?.username||"Kora kullanıcısı");
+  $("#conversationName").textContent=name;
+  $("#conversationAvatar").textContent=name.slice(0,1).toLocaleUpperCase("tr-TR");
+  $("#conversationPresence").textContent=item.conv.kind==="group"?"Grup sohbeti":"Kora sohbeti";
+  const area=$("#messageArea");area.replaceChildren();
+  const {data:messages,error}=await window.koraSupabase.from("messages").select("id,body,sender_id,created_at").eq("conversation_id",item.conv.id).order("created_at",{ascending:true}).limit(100);
+  if(error){const p=document.createElement("p");p.className="profile-empty";p.textContent="Mesajlar yüklenemedi.";area.append(p);return}
+  if(!messages?.length){const p=document.createElement("p");p.className="profile-empty";p.textContent="Bu sohbette henüz mesaj yok.";area.append(p);return}
+  messages.forEach(m=>{
+   const row=document.createElement("div");row.className="message-row "+(m.sender_id===myId?"outgoing":"incoming");
+   const wrap=document.createElement("div");wrap.className="bubble-wrap";
+   const bubble=document.createElement("div");bubble.className="message-bubble";bubble.textContent=m.body;
+   const meta=document.createElement("small");meta.textContent=stamp(m.created_at);
+   wrap.append(bubble,meta);row.append(wrap);area.append(row);
+  });
+  area.scrollTop=area.scrollHeight;
+ }
+ window.koraLoadRecentChats=loadRecentChats;
+ const originalEnter=window.enterApp;
+ // enterApp is a top-level function declaration; wrap it so every successful login refreshes the list.
+ if(typeof originalEnter==="function"&&!originalEnter.__recentChatWrapped){
+  window.enterApp=function(){originalEnter();section.classList.remove("chat-has-selection");loadRecentChats().catch(console.error)};
+  window.enterApp.__recentChatWrapped=true;
+ }
+ document.querySelectorAll('[data-tab="chat"],[data-go="chat"]').forEach(btn=>btn.addEventListener("click",()=>{section.classList.remove("chat-has-selection");loadRecentChats().catch(console.error)}));
+ loadRecentChats().catch(console.error);
+})();
+</script>
