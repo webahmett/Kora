@@ -393,8 +393,8 @@ body.drawer-open .app-drawer{transform:translateX(0)}
  <div class="onboard-progress"><span id="onboardProgress"></span></div>
  <div class="onboard-content">
   <div class="onboard-step active" data-step="0">
-   <div class="welcome-art"><div class="welcome-ring ring-a"></div><div class="welcome-ring ring-b"></div><div class="welcome-avatar">🧑🏻‍🚀</div><span class="float-chip chip-one">✦ Keşfet</span><span class="float-chip chip-two">♡ Bağlan</span><span class="float-chip chip-three">⌁ Oyna</span></div>
-   <span class="auth-kicker">YENİ BİR BAŞLANGIÇ</span><h1>Kora dünyana<br><em>hoş geldin.</em></h1><p>İnsanlarla bağ kuracağın, avatarınla keşfedeceğin kendi alanın şimdi başlıyor.</p>
+   <div class="welcome-art"><div class="welcome-ring ring-a"></div><div class="welcome-ring ring-b"></div><span class="float-chip chip-one">✦ Keşfet</span><span class="float-chip chip-two">♡ Bağlan</span><span class="float-chip chip-three">⌁ Oyna</span></div>
+   <span class="auth-kicker">YENİ BİR BAŞLANGIÇ</span><h1>Kora dünyana<br><em>hoş geldin.</em></h1><p>İnsanlarla bağ kuracağın, profil fotoğrafınla kendini ifade edeceğin alanın şimdi başlıyor.</p>
   </div>
   <div class="onboard-step" data-step="1">
    <div class="onboard-icon">✧</div><span class="auth-kicker">KORA KİMLİĞİN</span><h1>Seni nasıl<br><em>tanıyalım?</em></h1><p>Arkadaşlarının seni tanıyacağı kullanıcı adını belirle.</p>
@@ -426,7 +426,7 @@ body.drawer-open .app-drawer{transform:translateX(0)}
  <p class="tour-foot">Kora · Aynı ekranda iki farklı dünya.</p>
 </section>
 <section id="app" class="hidden">
-<header class="topbar"><button class="menu-toggle" id="menuToggle" type="button" aria-label="Menüyü aç" aria-expanded="false"><span></span><span></span><span></span></button><div class="brand"><span class="rings"></span>Kora</div><nav class="nav"></nav><div class="userchip"><span class="mini-avatar" id="topAvatar">🧑🏻‍🚀</span><span class="username" id="topName">Misafir</span><button class="ghost" id="logout">Çıkış</button></div></header>
+<header class="topbar"><button class="menu-toggle" id="menuToggle" type="button" aria-label="Menüyü aç" aria-expanded="false"><span></span><span></span><span></span></button><div class="brand"><span class="rings"></span>Kora</div><nav class="nav"></nav><div class="userchip"><span class="mini-avatar" id="topAvatar">K</span><span class="username" id="topName">Misafir</span><button class="ghost" id="logout">Çıkış</button></div></header>
 <div class="drawer-scrim" id="drawerScrim"></div>
 <aside class="app-drawer" id="appDrawer" aria-label="Ana menü" aria-hidden="true">
  <div class="drawer-head"><span class="brand"><span class="rings"></span>Kora</span><button type="button" id="drawerClose" aria-label="Menüyü kapat">×</button></div>
@@ -589,11 +589,11 @@ body.drawer-open .app-drawer{transform:translateX(0)}
  </div>
  <div class="profile-settings-view hidden" id="profileSettingsView">
  <section class="panel kora-admin-panel hidden" id="koraAdminPanel" style="margin-bottom:18px">
-  <div class="social-head"><div><h3>Yönetim Merkezi · Hesaplar</h3><div class="muted">Kayıtlı hesapları görüntüle, mavi tik ver veya kaldır.</div></div><span class="social-count">Yönetici</span></div>
+  <div class="social-head"><div><h3>Hesap Yönetimi</h3><div class="muted">Kayıtlı tüm Kora profillerini ara; mavi tik ver veya kaldır.</div></div><span class="social-count">Yönetici</span></div>
   <div class="admin-verify-search"><input id="adminUserSearch" type="search" placeholder="Kullanıcı adı veya görünen ad ara"><button type="button" class="primary" id="adminSearchBtn">Ara</button></div>
   <div id="adminVerifyStatus" class="muted" aria-live="polite">Hesaplar yükleniyor…</div><div id="adminVerifyResults" class="admin-verify-results"></div>
   <button type="button" class="ghost admin-load-more" id="adminLoadMore">Daha fazla hesap yükle</button>
-  <p class="muted">Bu listede e-posta adresleri ve şifreler gösterilmez. Mavi tik işlemleri yalnızca yetkili yönetici hesabından yapılabilir.</p>
+  <p class="muted">Güvenlik: Bu listede e-posta adresleri, şifreler veya oturum bilgileri gösterilmez. Mavi tik işlemleri yalnızca yetkili yönetici hesabından yapılabilir.</p>
  </section>
 
   <div class="profile-settings-heading"><button type="button" class="ghost" id="profileSettingsBack">← Profile dön</button><h2 id="profileSettingsTitle">Profil ayarları</h2></div>
@@ -700,7 +700,7 @@ body.drawer-open .app-drawer{transform:translateX(0)}
   <div class="story-top"><div class="story-author"><span class="story-author-avatar" id="storyAuthorAvatar">E</span><span><b id="storyAuthor">Kora kullanıcısı</b><small id="storyTime">Şimdi</small></span></div><button class="story-close" id="storyClose" type="button" aria-label="Hikâyeyi kapat">×</button></div>
   <div class="story-copy"><span class="story-kicker">KORA MOMENTS</span><p id="storyText"></p></div>
   <div class="story-controls"><button id="storyPrev" type="button" aria-label="Önceki hikâye">‹</button><button id="storyNext" type="button" aria-label="Sonraki hikâye">›</button></div>
-  <div class="story-reaction-area"><div class="story-stickers" aria-label="Avatar tepkileri"><button type="button" data-reaction="🧑🏻‍🚀✨" aria-label="Avatar yıldız tepkisi">🧑🏻‍🚀✨</button><button type="button" data-reaction="🧑🏽‍🎨👏" aria-label="Avatar alkış tepkisi">🧑🏽‍🎨👏</button><button type="button" data-reaction="🧑🏼‍💻💙" aria-label="Avatar kalp tepkisi">🧑🏼‍💻💙</button></div><div class="story-emoji-reactions"><button type="button" data-reaction="❤️">❤️</button><button type="button" data-reaction="😂">😂</button><button type="button" data-reaction="🔥">🔥</button><button type="button" data-reaction="👏">👏</button><button type="button" data-reaction="😍">😍</button></div><span id="storyReactionFeedback" aria-live="polite"></span></div>
+  <div class="story-reaction-area"><div class="story-emoji-reactions"><button type="button" data-reaction="❤️">❤️</button><button type="button" data-reaction="😂">😂</button><button type="button" data-reaction="🔥">🔥</button><button type="button" data-reaction="👏">👏</button><button type="button" data-reaction="😍">😍</button></div><span id="storyReactionFeedback" aria-live="polite"></span></div>
   <div class="story-bottom"><button type="button" id="storyViewersButton" class="story-viewers-link">◉ Görüntüleyenler</button><span id="storyCounter">1 / 3</span></div>
  </div>
 </div>
@@ -727,19 +727,26 @@ async function activateKoraSession(session){
  if(koraEnteredUserId!==session.user.id){koraEnteredUserId=session.user.id;enterApp()}
  return true;
 }
+let koraRestoreInFlight=null;
 async function restoreKoraSession(){
- try{
-  let session=null,lastError=null;
-  for(let attempt=0;attempt<5;attempt++){
-   const result=await koraSupabase.auth.getSession();if(result.error)lastError=result.error;
-   session=result.data?.session||null;if(session)break;
-   if(attempt<4)await new Promise(resolve=>setTimeout(resolve,300*(attempt+1)));
-  }
-  if(lastError&&!session)console.warn("Kora oturumu kontrolü:",lastError.message);
-  if(session)await activateKoraSession(session);
-  return !!session;
- }catch(err){console.error("Kora oturumu alınamadı:",err);return false}
- finally{document.documentElement.classList.remove("kora-auth-checking")}
+ if(koraRestoreInFlight)return koraRestoreInFlight;
+ koraRestoreInFlight=(async()=>{
+  try{
+   let session=null,lastError=null;
+   for(let attempt=0;attempt<7;attempt++){
+    const result=await koraSupabase.auth.getSession();
+    if(result.error)lastError=result.error;
+    session=result.data?.session||null;
+    if(session)break;
+    if(attempt<6)await new Promise(resolve=>setTimeout(resolve,350*(attempt+1)));
+   }
+   if(lastError&&!session)console.warn("Kora oturumu kontrolü:",lastError.message);
+   if(session)await activateKoraSession(session);
+   return !!session;
+  }catch(err){console.error("Kora oturumu alınamadı:",err);return false}
+  finally{document.documentElement.classList.remove("kora-auth-checking")}
+ })();
+ try{return await koraRestoreInFlight}finally{koraRestoreInFlight=null}
 }
 const authForm=$("#authForm");
 $("#switchMode").onclick=()=>{signup=!signup;$("#authKicker").textContent=signup?"KORA'YA KATIL":"YENİDEN MERHABA";$("#authTitle").textContent=signup?"Hesabını oluştur.":"Hoş geldin.";$("#authSub").textContent=signup?"E-posta ve kullanıcı adınla Kora'ya katıl.":"Hesabına giriş yap ve kaldığın yerden devam et.";$("#usernameField").classList.toggle("hidden",!signup);$("#username").required=signup;$("#username").autocomplete=signup?"username":"off";$("#password").autocomplete=signup?"new-password":"current-password";$("#submitAuth").innerHTML=signup?'Hesap oluştur <span aria-hidden="true">↗</span>':'Giriş yap <span aria-hidden="true">↗</span>';$("#switchText").textContent=signup?"Zaten Kora hesabın var mı?":"Henüz Kora hesabın yok mu?";$("#switchMode").textContent=signup?"Giriş yap":"Hesap oluştur";$("#authFeedback").textContent=""};
@@ -911,7 +918,7 @@ function renderStory(index){
  $("#storyReactionFeedback").textContent="";
 
  stage.className="story-stage"+(item.tone===1?" story-tone-1":item.tone===2?" story-tone-2":item.own?" story-tone-own":"");
- const usePhoto=item.own&&item.photo;
+ const usePhoto=!!item.photo;
  const authorAvatar=$("#storyAuthorAvatar");authorAvatar.innerHTML="";
  if(usePhoto){const img=document.createElement("img");img.src=item.photo;img.alt=item.name+" profil fotoğrafı";authorAvatar.append(img)}else{authorAvatar.textContent=item.avatar}
  $("#storyAuthor").textContent=item.name;$("#storyTime").textContent=item.time;$("#storyText").textContent=item.text;$("#storyCounter").textContent=(storyIndex+1)+" / "+storyItems.length;
@@ -1205,6 +1212,8 @@ koraSupabase.auth.onAuthStateChange((event,session)=>{
  if(session)setTimeout(()=>activateKoraSession(session).catch(err=>console.error("Kora oturumu açılamadı:",err)),0);
 });
 restoreKoraSession().then(restored=>{if(!restored)console.info("Kora: kayıtlı oturum bulunamadı; giriş ekranı gösteriliyor.");}).catch(err=>{document.documentElement.classList.remove("kora-auth-checking");console.error("Kora başlangıç oturumu hatası:",err)});
+window.addEventListener("pageshow",()=>{if(!koraEnteredUserId&&document.visibilityState!=="hidden")setTimeout(()=>restoreKoraSession(),250)});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&!koraEnteredUserId)setTimeout(()=>restoreKoraSession(),250)});
 </script>
 <script>
 /* Progressive Web App: installable shell and offline revisit support. */
