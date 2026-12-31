@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  actions: write
   pages: write
   id-token: write
 
@@ -30,12 +31,21 @@ jobs:
           const html = fs.readFileSync('index.html', 'utf8');
           const scripts = [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\\S]*?)<\/script>/gi)];
           if (!scripts.length) throw new Error('No inline scripts found');
+          const errors = [];
           scripts.forEach((match, index) => {
             try { new Function(match[1]); }
-            catch (error) { console.error('Inline script #' + (index + 1) + ':', error); process.exitCode = 1; }
+            catch (error) { errors.push('Inline script #' + (index + 1) + ': ' + error.stack); }
           });
-          if (!process.exitCode) console.log('All ' + scripts.length + ' inline scripts passed syntax validation.');
+          fs.writeFileSync('js-check-report.txt', errors.length ? errors.join('\\n\\n') : 'All ' + scripts.length + ' inline scripts passed syntax validation.');
+          if (errors.length) { console.error(errors.join('\\n')); process.exitCode = 1; }
+          else console.log('All ' + scripts.length + ' inline scripts passed syntax validation.');
           NODE
+      - name: Upload syntax report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kora-js-check-report
+          path: js-check-report.txt
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
