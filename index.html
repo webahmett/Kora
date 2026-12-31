@@ -467,9 +467,7 @@ body.drawer-open .app-drawer{transform:translateX(0)}
    <div class="social-head"><div><h3>Hikâyeler</h3><div class="muted">Arkadaşlarının son paylaşımları</div></div><span class="social-count">Güncel</span></div>
    <div class="story-strip" id="storyStripLegacy">
     <button class="story-card story-add" type="button" id="addStoryButtonLegacy"><span class="story-tile story-add-tile"><span>＋</span></span><b>Durum ekle</b></button>
-    <button class="story-card" type="button" data-story="0"><span class="story-tile story-blue">E</span><b>Ece</b></button>
-    <button class="story-card" type="button" data-story="1"><span class="story-tile story-lilac">M</span><b>Mert</b></button>
-    <button class="story-card" type="button" data-story="2"><span class="story-tile story-green">D</span><b>Deniz</b></button>
+    <span class="muted" id="legacyStoryEmpty">Gerçek hikâyeler burada görünecek.</span>
    </div>
    <div class="feed-feature"><div class="feed-feature-top"><span class="feed-avatar">K</span><div><b>Kora Ekibi</b><small>Topluluk · Öne çıkan</small></div><span class="feed-tag">KORA</span></div><h3>İki farklı dünya, tek bir Kora.</h3><p>Bir yandan arkadaşlarınla sohbet et, diğer yandan avatarınla yeni alanlara adım at.</p><div class="feed-actions"><button type="button" data-go="worlds">Dünyaları keşfet ↗</button><button type="button" data-go="chat">Sohbete git</button></div></div>
   </div>
@@ -1917,7 +1915,7 @@ body.kora-new-year #koraHolidayTree{display:block}
    const {data,error}=await sup.from("messages").insert({conversation_id:id,sender_id:u.user.id,body}).select("id,body,sender_id,created_at").single();
    if(error)throw error;
    bubble(data);input.value="";window.koraLoadRecentChats?.();
-  }catch(err){say(document.querySelector(".chat-demo-note"),"Mesaj gönderilemedi: "+err.message)}
+  }catch(err){say($("koraChatFeedback"),"Mesaj gönderilemedi: "+err.message)}
   finally{if(button)button.disabled=false;input?.focus()}
  },true);
  const originalOpen=window.koraSelectedConversation;
@@ -1925,6 +1923,7 @@ body.kora-new-year #koraHolidayTree{display:block}
  document.addEventListener("click",e=>{
   const row=e.target.closest("#chatList [data-conversation]");if(!row)return;
   const id=row.dataset.conversation;window.koraSelectedConversation=id;
+  const input=$("messageInput"),send=$("messageForm")?.querySelector('button[type="submit"]');if(input)input.disabled=false;if(send)send.disabled=false;
   session().then(()=>{refreshMessages(id);subscribe(id)}).catch(console.error);
  });
  sup.auth.onAuthStateChange((event,s)=>{if(s?.user){currentUser=s.user}else{currentUser=null;if(activeChannel){sup.removeChannel(activeChannel);activeChannel=null}}});
@@ -1963,6 +1962,7 @@ body.kora-new-year #koraHolidayTree{display:block}
  $("koraSignOut")?.addEventListener("click",async()=>{await sup.auth.signOut();location.reload()});
  document.querySelectorAll('[data-tab="friends"]').forEach(b=>b.addEventListener("click",()=>loadFriends().catch(err=>console.warn("Arkadaşlar:",err))));
  $("friendList")?.addEventListener("click",()=>{});
+ const feedback=document.createElement("p");feedback.id="koraChatFeedback";feedback.className="muted";feedback.setAttribute("aria-live","polite");$("messageForm")?.after(feedback);
  const firstChatList=document.querySelector("#chatList");
  if(firstChatList){const observer=new MutationObserver(()=>{document.querySelectorAll("#chatList [data-conversation]").forEach(row=>{if(row.dataset.koraRealtimeBound)return;row.dataset.koraRealtimeBound="1";row.addEventListener("click",()=>{const id=row.dataset.conversation;window.koraSelectedConversation=id;session().then(()=>{refreshMessages(id);subscribe(id)}).catch(console.error)})})});observer.observe(firstChatList,{childList:true,subtree:true})}
  document.querySelectorAll('[data-tab="chat"]').forEach(b=>b.addEventListener("click",()=>window.koraLoadRecentChats?.()));
