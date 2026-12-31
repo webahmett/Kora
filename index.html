@@ -242,6 +242,14 @@ body[data-theme="dark"] #app .topbar{background:#1b2230f2}body[data-theme="dark"
 #profileAvatar.avatar-hidden{display:none!important}
 @media(max-width:520px){.badge-showcase-options{grid-template-columns:1fr}.privacy-row{gap:12px}.profile-select{max-width:145px}}
 
+
+/* Gece Vardiyası tanıtımı — Kora'dan bağımsız proje */
+.gece-promo{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:22px;margin-top:22px;padding:24px 26px;border:1px solid #dce3ee;border-radius:22px;background:radial-gradient(circle at 85% 20%,#647da855 0 10%,transparent 34%),linear-gradient(115deg,#111c31,#263b5f 58%,#405779);color:#fff;box-shadow:0 18px 48px #15233b20}
+.gece-promo:after{content:"";position:absolute;z-index:-1;width:230px;height:230px;right:9%;top:-135px;border:1px solid #ffffff38;border-radius:50%;box-shadow:0 0 0 28px #ffffff09,0 0 0 58px #ffffff08}
+.gece-promo-copy{max-width:620px}.gece-promo-kicker{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid #ffffff40;border-radius:30px;background:#ffffff12;color:#e5ecf8;font-size:10px;font-weight:800;letter-spacing:.13em}
+.gece-promo h2{margin:12px 0 5px;font-size:clamp(22px,3vw,32px);letter-spacing:-.045em}.gece-promo p{margin:0;color:#d5deed;font-size:14px}.gece-promo-mark{flex:0 0 auto;display:grid;place-items:center;width:76px;height:76px;border:1px solid #ffffff45;border-radius:22px;background:#ffffff12;font-size:34px;box-shadow:inset 0 1px #ffffff24}
+@media(max-width:560px){.gece-promo{align-items:flex-start;padding:20px;gap:12px}.gece-promo-mark{width:54px;height:54px;border-radius:16px;font-size:25px}.gece-promo p{font-size:13px}}
+
 </style>
   <link id="kora-pwa-manifest" rel="manifest" href="./manifest.webmanifest">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -467,6 +475,14 @@ body.drawer-open .app-drawer{transform:translateX(0)}
   <button class="world-card world-life" type="button" data-go="life"><span>⌂</span><b>Kora Life</b><small>Evler, araçlar ve günlük yaşam</small><em>Yaşama geç ↗</em></button>
   <button class="world-card world-game" type="button" data-go="games"><span>▣</span><b>Oyun alanı</b><small>Mini oyunlar ve meydan okumalar</small><em>Oyna ↗</em></button>
  </div>
+ <aside class="gece-promo" aria-label="Gece Vardiyası yakında">
+  <div class="gece-promo-copy">
+   <span class="gece-promo-kicker">✦ BAĞIMSIZ OYUN PROJESİ · ÇOK YAKINDA</span>
+   <h2>GECE VARDİYASI</h2>
+   <p>Kıyıtaş'ta yeni bir macera başlıyor. Gece Vardiyası çok yakında.</p>
+  </div>
+  <div class="gece-promo-mark" aria-hidden="true">🌙</div>
+ </aside>
 </section>
 <section class="section" id="worlds"><div class="welcome"><div><div class="eyebrow">KORA CITY · 01</div><h1 id="hello">Dünyana hoş geldin.</h1><p>Keşfetmek istediğin alanı seç. Kora dünyası seni bekliyor.</p></div><span class="ghost">● Prototip alanı</span></div><div class="grid"><div class="panel"><h3>Kora City</h3><div class="muted">Kendi avatarınla alanlar arasında dolaş.</div><div class="city"><div class="island game-island" data-go="games">🎮<small>Oyun Meydanı</small></div><div class="island lounge-island">💬<small>Sohbet Salonu</small></div><div class="island garden-island">🌿<small>Keşif Bahçesi</small></div><div class="island studio-island" data-go="profile">🎨<small>Avatar Stüdyosu</small></div><div class="island home-island">⌂<small>Kora Merkezi</small></div><div class="avatar-dot" id="cityAvatar">🧑🏻‍🚀</div></div>
  <div class="panel mission-center map-mission-panel hidden" id="missionCenter">
