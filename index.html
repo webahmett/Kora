@@ -612,35 +612,35 @@ body.drawer-open .app-drawer{transform:translateX(0)}
    <div class="profile-stats"><div><b id="profilePostCount">0</b><span>Gönderi</span></div><div><b id="profileFollowerCount">0</b><span>Takipçi</span></div><div><b id="profileFollowingCount">0</b><span>Takip</span></div></div>
    <div class="profile-actions"><button type="button" class="primary" id="profileEditOpen">Profili düzenle</button><button type="button" class="ghost" id="profileShareButton">Profili paylaş</button></div>
   </section>
-  <section class="profile-highlights panel"><div class="profile-section-heading"><h3>Öne çıkanlar</h3><button type="button" class="profile-add-highlight" id="addHighlightButton" aria-label="Öne çıkan ekle">＋</button></div><div id="profileHighlights" class="profile-highlight-list"><span class="muted">Henüz öne çıkan yok.</span></div></section>
-  <section class="profile-posts panel"><div class="profile-section-heading"><h3>Gönderiler</h3><button type="button" class="ghost" id="profileAddPost">＋ Gönderi ekle</button></div><input id="profilePostUpload" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm" hidden><div id="profilePostGrid" class="profile-post-grid"><div class="profile-empty">Henüz gönderi paylaşmadın.</div></div></section>
+  <section class="profile-highlights panel"><div class="profile-section-heading"><h3 id="profileHighlightsHeading">Öne çıkanlar</h3><button type="button" class="profile-add-highlight" id="addHighlightButton" aria-label="Öne çıkan ekle">＋</button></div><div id="profileHighlights" class="profile-highlight-list"><span class="muted">Henüz öne çıkan yok.</span></div></section>
+  <section class="profile-posts panel"><div class="profile-section-heading"><h3 id="profilePostHeading">Gönderiler</h3><button type="button" class="ghost" id="profileAddPost">＋ Gönderi ekle</button></div><input id="profilePostUpload" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm" hidden><div id="profilePostGrid" class="profile-post-grid"><div class="profile-empty">Henüz gönderi paylaşmadın.</div></div></section>
  </div>
  <div class="profile-settings-view hidden" id="profileSettingsView">
-  <div class="profile-settings-heading"><button type="button" class="ghost" id="profileSettingsBack">← Profile dön</button><h2>Profil ayarları</h2></div>
+  <div class="profile-settings-heading"><button type="button" class="ghost" id="profileSettingsBack">← Profile dön</button><h2 id="profileSettingsTitle">Profil ayarları</h2></div>
   <div class="profile-settings-grid">
    <section class="panel profile-settings">
-    <h3>Hesap bilgileri</h3>
+    <h3 id="profileAccountHeading">Hesap bilgileri</h3>
     <form id="profileEditForm" class="profile-edit-form">
-     <label class="field"><span>Görünen ad</span><input id="editDisplayName" maxlength="40" required></label>
-     <label class="field"><span>Kullanıcı adı</span><input id="editUsername" maxlength="24" minlength="3" pattern="[a-zA-Z0-9_]+" required><small>3–24 karakter; harf, rakam ve alt çizgi.</small></label>
-     <label class="field"><span>Biyografi</span><textarea id="editBio" maxlength="160" rows="3" placeholder="Kendinden kısaca bahset…"></textarea></label>
+     <label class="field"><span id="editDisplayNameLabel">Görünen ad</span><input id="editDisplayName" maxlength="40" required></label>
+     <label class="field"><span id="editUsernameLabel">Kullanıcı adı</span><input id="editUsername" maxlength="24" minlength="3" pattern="[a-zA-Z0-9_]+" required><small>3–24 karakter; harf, rakam ve alt çizgi.</small></label>
+     <label class="field"><span id="editBioLabel">Biyografi</span><textarea id="editBio" maxlength="160" rows="3" placeholder="Kendinden kısaca bahset…"></textarea></label>
      <button class="primary" type="submit" id="saveProfileBtn">Değişiklikleri kaydet</button><p class="muted" id="profileEditStatus" aria-live="polite"></p>
     </form>
    </section>
    <section class="panel profile-settings">
-    <h3>Gizlilik</h3>
-    <label class="privacy-row"><span><b>Özel hesap</b><small>Profilini ve paylaşımlarını kimlerin görebileceğini yönet.</small></span><input type="checkbox" id="profilePrivate"></label>
+    <h3 id="profilePrivacyHeading">Gizlilik</h3>
+    <label class="privacy-row"><span><b id="profilePrivateLabel">Özel hesap</b><small>Profilini ve paylaşımlarını kimlerin görebileceğini yönet.</small></span><input type="checkbox" id="profilePrivate"></label>
     <label class="privacy-row"><span><b>Çevrim içi durumunu göster</b></span><input type="checkbox" id="onlineVisible" checked></label>
     <label class="privacy-row"><span><b>Arkadaşlık isteklerine izin ver</b></span><input type="checkbox" id="allowRequests" checked></label>
     <p class="muted" id="privacyFeedback" aria-live="polite"></p>
-    <hr class="profile-divider"><h3>Görünüm</h3>
+    <hr class="profile-divider"><h3 id="profileAppearanceHeading">Görünüm</h3>
     <label class="privacy-row"><span><b>Uygulama teması</b><small>Cihaz ayarını takip et veya tema seç.</small></span><select id="koraThemeChoice" class="profile-select"><option value="system">Cihaz ayarı</option><option value="light">Açık tema</option><option value="dark">Koyu tema</option></select></label>
-    <hr class="profile-divider"><h3>Dil</h3><label class="privacy-row"><span><b>Uygulama dili</b><small>Türkçe ilk sırada, diğer diller alfabetik.</small></span><select id="koraLanguageChoice" class="profile-select"></select></label>
+    <hr class="profile-divider"><h3 id="profileLanguageHeading">Dil</h3><label class="privacy-row"><span><b>Uygulama dili</b><small>Türkçe ilk sırada, diğer diller alfabetik.</small></span><select id="koraLanguageChoice" class="profile-select"></select></label>
     <hr class="profile-divider"><h3>Hikâye görünümü</h3>
     <div class="story-identity-options">
      <label class="story-identity-option selected" id="storyAvatarOption"><input type="radio" name="storyIdentity" value="avatar" checked><span class="identity-preview identity-avatar">A</span><span><b>Baş harfim</b><small>Hikâyelerinde baş harfin gösterilir.</small></span></label>
      <label class="story-identity-option" id="storyPhotoOption"><input type="radio" name="storyIdentity" value="photo"><span class="identity-preview identity-photo">◉</span><span><b>Profil fotoğrafım</b><small>Hikâyelerinde profil fotoğrafın gösterilir.</small></span></label>
-    </div><p class="muted" id="storyIdentityFeedback"></p>
+    </div><div id="photoIdentityPreview" class="identity-preview">＋</div><input id="profilePhotoInput" type="file" accept="image/*" hidden><p class="muted" id="storyIdentityFeedback"></p>
    </section>
   </div>
  </div>
@@ -1630,7 +1630,32 @@ if("serviceWorker" in navigator && location.protocol!=="file:"){
  const storyPhoto=$("storyPhotoOption");if(storyPhoto)storyPhoto.querySelector("input").addEventListener("change",()=>{user.storyIdentity="photo";updateStoryIdentityUI()});
  $("storyAvatarOption").querySelector("input").addEventListener("change",()=>{user.storyIdentity="avatar";updateStoryIdentityUI()});
  $("profilePrivate").checked=false;
- loadProfile().catch(err=>console.warn("Profil yüklenemedi:",err));
+
+ async function loadStories(){
+  const {data:rows,error}=await sup.from("kora_stories").select("id,user_id,media_path,media_type,caption,created_at,expires_at").gt("expires_at",new Date().toISOString()).order("created_at",{ascending:true}).limit(100);
+  if(error)throw error;
+  const ids=[...new Set((rows||[]).map(x=>x.user_id))];
+  const {data:profiles}=ids.length?await sup.from("profiles").select("user_id,username,display_name,avatar_url").in("user_id",ids):{data:[]};
+  const map=new Map((profiles||[]).map(x=>[x.user_id,x]));
+  storyItems=(rows||[]).map(row=>{const p=map.get(row.user_id)||{};return {id:row.id,userId:row.user_id,name:p.display_name||p.username||"Kora kullanıcısı",avatar:(p.display_name||p.username||"K").slice(0,1).toUpperCase(),time:new Date(row.created_at).toLocaleString(),text:row.caption||"",tone:0,own:row.user_id===(sup.auth.getSession().then(x=>x.data.session?.user.id)),mediaUrl:row.media_path?mediaUrl(row.media_path):"",mediaType:row.media_type==="video"?"video":"image",photo:p.avatar_url||""}});
+  const {data:{session}}=await sup.auth.getSession();storyItems.forEach(x=>x.own=x.userId===session?.user.id);
+  const strip=$("storyStrip");strip.querySelectorAll("[data-story]").forEach(x=>x.remove());
+  storyItems.forEach((item,index)=>{const card=document.createElement("button");card.type="button";card.className="story-card";card.dataset.story=String(index);const tile=document.createElement("span");tile.className="story-tile";if(item.mediaUrl&&item.mediaType==="image"){const img=document.createElement("img");img.src=item.mediaUrl;img.alt="";tile.append(img)}else tile.textContent=item.mediaType==="video"?"▶":item.avatar;const name=document.createElement("b");name.textContent=item.name;card.append(tile,name);strip.append(card)});
+ }
+ $("#publishStory").onclick=async()=>{
+  const caption=$("storyCaption").value.trim(),file=storyMediaDraft;
+  if(!file&&!caption)return;
+  const button=$("publishStory");button.disabled=true;$("storyComposerFeedback").textContent="Hikâye yükleniyor…";
+  try{const u=await session();let path=null,type="text";if(file){path=await upload(file,"stories");type=file.type.startsWith("video/")?"video":"image"}
+   const {error}=await sup.from("kora_stories").insert({user_id:u.user.id,media_path:path,media_type:type,caption});
+   if(error)throw error;
+   storyMediaDraft=null;storyMediaUrl="";$("storyCaption").value="";$("storyMediaPreview").replaceChildren();$("storyMediaPreview").classList.add("hidden");$("storyComposer").classList.add("hidden");document.body.style.overflow="";
+   await loadStories();const idx=storyItems.findIndex(x=>x.own);if(idx>=0)openStory(idx);
+  }catch(err){$("storyComposerFeedback").textContent="Hikâye paylaşılamadı: "+err.message}
+  finally{button.disabled=false}
+ };
+
+ loadProfile().catch(err=>console.warn("Profil yüklenemedi:",err));loadStories().catch(err=>console.warn("Hikâyeler yüklenemedi:",err));
  document.querySelectorAll('[data-tab="profile"]').forEach(btn=>btn.addEventListener("click",()=>{loadProfile().catch(console.warn);$("profileSettingsView").classList.add("hidden");$("profilePublicView").classList.remove("hidden")}));
 })();
 </script>
