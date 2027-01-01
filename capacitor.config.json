@@ -1,0 +1,13 @@
+{
+  "appId": "com.kora.social",
+  "appName": "Kora",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 0
+    }
+  }
+}
