@@ -363,7 +363,7 @@ body.drawer-open .app-drawer{transform:translateX(0)}
 @media(max-width:760px){#missionCenter.map-mission-panel{top:64px;right:8px;width:calc(100% - 16px);max-height:calc(100% - 130px)}.world3d-task-button{top:40px;padding:8px 10px}}
 
 </style>
-</head>
+<style id="kora-auth-control-fix">.auth-card .password-wrap .password-toggle,.auth-card .password-wrap .password-toggle:hover,.auth-card .password-wrap .password-toggle:active,.auth-card .password-wrap .password-toggle:focus,.auth-card .password-wrap .password-toggle:focus-visible{background:transparent!important;color:#657795!important;outline:none!important;box-shadow:none!important;-webkit-tap-highlight-color:transparent!important}.auth-card .password-wrap .password-toggle{border:0!important;border-radius:8px!important}.auth-card .password-wrap .password-toggle:active{transform:none!important}</style></head>
 <body>
 <section id="auth" class="auth-screen">
  <div class="auth-glow glow-one"></div><div class="auth-glow glow-two"></div>
@@ -378,7 +378,7 @@ body.drawer-open .app-drawer{transform:translateX(0)}
    <div class="auth-heading"><span class="auth-kicker" id="authKicker">YENİDEN MERHABA</span><h2 id="authTitle">Hoş geldin.</h2><p class="sub" id="authSub">Hesabına giriş yap ve kaldığın yerden devam et.</p></div>
    <label class="field"><span>E-posta adresi</span><input id="email" type="email" placeholder="ornek@eposta.com" autocomplete="email" required></label>
    <label class="field hidden" id="usernameField"><span>Kullanıcı adı</span><input id="username" type="text" placeholder="kullaniciadi" maxlength="20" autocomplete="username"></label>
-   <div class="field"><label for="password">Şifre</label><span class="password-wrap"><input id="password" type="password" placeholder="En az 6 karakter" minlength="6" autocomplete="current-password" required><button type="button" class="password-toggle" id="passwordToggle" aria-label="Şifreyi göster" aria-pressed="false" onclick="event.preventDefault();event.stopPropagation();const p=document.getElementById('password');const show=p.type==='password';p.type=show?'text':'password';this.textContent=show?'Gizle':'Göster';this.setAttribute('aria-label',show?'Şifreyi gizle':'Şifreyi göster');this.setAttribute('aria-pressed',String(show));return false;">Göster</button></span></div>
+   <div class="field"><label for="password">Şifre</label><span class="password-wrap"><input id="password" type="password" placeholder="En az 6 karakter" minlength="6" autocomplete="current-password" required><button type="button" class="password-toggle" id="passwordToggle" aria-label="Şifreyi göster" aria-pressed="false" ">Göster</button></span></div>
    <div class="auth-meta"><span>Güvenli ve sana ait bir alan.</span><button type="button" id="forgotPassword">Şifremi unuttum</button></div>
    <p class="auth-feedback" id="authFeedback" role="status" aria-live="polite"></p>
    <button class="primary auth-submit" id="submitAuth">Giriş yap <span aria-hidden="true">↗</span></button>
@@ -781,6 +781,19 @@ async function restoreKoraSession(){
  })();
  try{return await koraRestoreInFlight}finally{koraRestoreInFlight=null}
 }
+// Tek ve merkezi şifre göster/gizle kontrolü.
+document.addEventListener("click",event=>{
+ const button=event.target.closest("#passwordToggle");
+ if(!button)return;
+ event.preventDefault();event.stopPropagation();
+ const field=$("#password");if(!field)return;
+ const reveal=field.type==="password";
+ field.type=reveal?"text":"password";
+ button.textContent=reveal?"Gizle":"Göster";
+ button.setAttribute("aria-label",reveal?"Şifreyi gizle":"Şifreyi göster");
+ button.setAttribute("aria-pressed",String(reveal));
+ field.focus({preventScroll:true});
+},true);
 const authForm=$("#authForm");
 $("#switchMode").onclick=()=>{signup=!signup;$("#authKicker").textContent=signup?"KORA'YA KATIL":"YENİDEN MERHABA";$("#authTitle").textContent=signup?"Hesabını oluştur.":"Hoş geldin.";$("#authSub").textContent=signup?"E-posta ve kullanıcı adınla Kora'ya katıl.":"Hesabına giriş yap ve kaldığın yerden devam et.";$("#usernameField").classList.toggle("hidden",!signup);$("#username").required=signup;$("#username").autocomplete=signup?"username":"off";$("#password").autocomplete=signup?"new-password":"current-password";$("#submitAuth").innerHTML=signup?'Hesap oluştur <span aria-hidden="true">↗</span>':'Giriş yap <span aria-hidden="true">↗</span>';$("#switchText").textContent=signup?"Zaten Kora hesabın var mı?":"Henüz Kora hesabın yok mu?";$("#switchMode").textContent=signup?"Giriş yap":"Hesap oluştur";$("#authFeedback").textContent=""};
 
@@ -788,7 +801,7 @@ $("#forgotPassword").onclick=async()=>{const email=$("#email").value.trim();if(!
 authForm.onsubmit=async e=>{
  e.preventDefault();const email=$("#email").value.trim(),pass=$("#password").value,username=$("#username").value.trim().toLowerCase();
  const feedback=$("#authFeedback"),submit=$("#submitAuth");
- if(!email||pass.length<8){feedback.textContent="Geçerli e-posta ve en az 8 karakterli şifre gir.";return}
+ if(!email||pass.length<6){feedback.textContent="Geçerli e-posta ve en az 6 karakterli şifre gir.";return}
  if(signup&&!/^[a-z0-9_]{3,24}$/.test(username)){feedback.textContent="Kullanıcı adı 3-24 karakter olmalı; küçük harf, rakam ve alt çizgi kullan.";return}
  submit.disabled=true;feedback.textContent="Güvenli bağlantı kuruluyor…";
  try{
