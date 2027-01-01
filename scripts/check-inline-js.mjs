@@ -9,10 +9,10 @@ const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
 let failed = false;
 scripts.forEach((source, index) => {
   try {
-    new vm.Script(source, { filename: \`index.html:inline-script-\${index + 1}\` });
+    new vm.Script(source, { filename: "index.html:inline-script-" + (index + 1) });
   } catch (error) {
     failed = true;
-    console.error(\`Inline script \${index + 1}: \${error.message}\`);
+    console.error("Inline script " + (index + 1) + ": " + error.message);
   }
 });
 
@@ -31,9 +31,9 @@ for (const file of ["sw.js", "game-world.js", "kora-3d.js", "rewards.js"]) {
   } catch (error) {
     if (/Cannot use import statement/.test(error.message)) continue;
     failed = true;
-    console.error(\`\${file}: \${error.message}\`);
+    console.error(file + ": " + error.message);
   }
 }
 
 if (failed) process.exit(1);
-console.log(\`Kora syntax check passed: \${scripts.length} inline scripts and HTML IDs checked.\`);
+console.log("Kora syntax check passed: " + scripts.length + " inline scripts and HTML IDs checked.");
