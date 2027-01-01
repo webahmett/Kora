@@ -34,4 +34,4 @@ Kora, arkadaşlık, sohbet ve sosyal paylaşım odaklı bir uygulamadır. Oyun p
 
 ## Yayın öncesi test
 
-Gerçek mesajlaşma ve arkadaşlık akışının uçtan uca doğrulanması için en az iki ayrı kullanıcı hesabıyla test yapılmalıdır. Sesli/görüntülü arama, farklı cihazlar ve tarayıcı izinleriyle ayrıca doğrulanmalıdır. Kodun GitHub Actions dağıtımının başarılı olması, bu uçtan uca testlerin yerine geçmez.
+Gerçek mesajlaşma ve arkadaşlık akışının uçtan uca doğrulanması için en az iki ayrı kullanıcı hesabıyla test yapılmalıdır. Sesli/görüntülü arama, farklı cihazlar ve tarayıcı izinleriyle ayrıca doğrulanmalıdır. GitHub Actions dağıtımının başarılı olması, bu uçtan uca testlerin yerine geçmez.
