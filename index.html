@@ -235,7 +235,7 @@ body[data-theme="dark"] #app .topbar{background:#1b2230f2}body[data-theme="dark"
 .gece-promo h2{margin:12px 0 5px;font-size:clamp(22px,3vw,32px);letter-spacing:-.045em}.gece-promo p{margin:0;color:#d5deed;font-size:14px}.gece-promo-mark{flex:0 0 auto;display:grid;place-items:center;width:76px;height:76px;border:1px solid #ffffff45;border-radius:22px;background:#ffffff12;font-size:34px;box-shadow:inset 0 1px #ffffff24}
 @media(max-width:560px){.gece-promo{align-items:flex-start;padding:20px;gap:12px}.gece-promo-mark{width:54px;height:54px;border-radius:16px;font-size:25px}.gece-promo p{font-size:13px}}
 
-</style>
+.auth-card .field>label[for="password"]{display:block;font-size:12px;color:#454e5c;font-weight:750;margin-bottom:8px}.password-wrap{width:100%;min-width:0}.password-wrap input{min-width:0;flex:1}.password-toggle{z-index:20!important;pointer-events:auto!important;touch-action:manipulation!important;user-select:none;-webkit-user-select:none}</style>
   <link id="kora-pwa-manifest" rel="manifest" href="./manifest.webmanifest">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -378,7 +378,7 @@ body.drawer-open .app-drawer{transform:translateX(0)}
    <div class="auth-heading"><span class="auth-kicker" id="authKicker">YENİDEN MERHABA</span><h2 id="authTitle">Hoş geldin.</h2><p class="sub" id="authSub">Hesabına giriş yap ve kaldığın yerden devam et.</p></div>
    <label class="field"><span>E-posta adresi</span><input id="email" type="email" placeholder="ornek@eposta.com" autocomplete="email" required></label>
    <label class="field hidden" id="usernameField"><span>Kullanıcı adı</span><input id="username" type="text" placeholder="kullaniciadi" maxlength="20" autocomplete="username"></label>
-   <label class="field"><span>Şifre</span><span class="password-wrap"><input id="password" type="password" placeholder="En az 6 karakter" minlength="6" autocomplete="current-password" required><button type="button" class="password-toggle" id="passwordToggle" aria-label="Şifreyi göster">Göster</button></span></label>
+   <div class="field"><label for="password">Şifre</label><span class="password-wrap"><input id="password" type="password" placeholder="En az 6 karakter" minlength="6" autocomplete="current-password" required><button type="button" class="password-toggle" id="passwordToggle" aria-label="Şifreyi göster" aria-pressed="false" onclick="event.preventDefault();event.stopPropagation();const p=document.getElementById('password');const show=p.type==='password';p.type=show?'text':'password';this.textContent=show?'Gizle':'Göster';this.setAttribute('aria-label',show?'Şifreyi gizle':'Şifreyi göster');this.setAttribute('aria-pressed',String(show));return false;">Göster</button></span></div>
    <div class="auth-meta"><span>Güvenli ve sana ait bir alan.</span><button type="button" id="forgotPassword">Şifremi unuttum</button></div>
    <p class="auth-feedback" id="authFeedback" role="status" aria-live="polite"></p>
    <button class="primary auth-submit" id="submitAuth">Giriş yap <span aria-hidden="true">↗</span></button>
@@ -784,19 +784,6 @@ async function restoreKoraSession(){
 const authForm=$("#authForm");
 $("#switchMode").onclick=()=>{signup=!signup;$("#authKicker").textContent=signup?"KORA'YA KATIL":"YENİDEN MERHABA";$("#authTitle").textContent=signup?"Hesabını oluştur.":"Hoş geldin.";$("#authSub").textContent=signup?"E-posta ve kullanıcı adınla Kora'ya katıl.":"Hesabına giriş yap ve kaldığın yerden devam et.";$("#usernameField").classList.toggle("hidden",!signup);$("#username").required=signup;$("#username").autocomplete=signup?"username":"off";$("#password").autocomplete=signup?"new-password":"current-password";$("#submitAuth").innerHTML=signup?'Hesap oluştur <span aria-hidden="true">↗</span>':'Giriş yap <span aria-hidden="true">↗</span>';$("#switchText").textContent=signup?"Zaten Kora hesabın var mı?":"Henüz Kora hesabın yok mu?";$("#switchMode").textContent=signup?"Giriş yap":"Hesap oluştur";$("#authFeedback").textContent=""};
 
-const passwordToggle=$("#passwordToggle");
-if(passwordToggle){
- passwordToggle.addEventListener("click",event=>{
-  event.preventDefault();event.stopPropagation();
-  const field=$("#password");if(!field)return;
-  const reveal=field.type==="password";
-  field.type=reveal?"text":"password";
-  passwordToggle.textContent=reveal?"Gizle":"Göster";
-  passwordToggle.setAttribute("aria-label",reveal?"Şifreyi gizle":"Şifreyi göster");
-  passwordToggle.setAttribute("aria-pressed",String(reveal));
-  field.focus({preventScroll:true});
- },{capture:true});
-}
 $("#forgotPassword").onclick=async()=>{const email=$("#email").value.trim();if(!email){$("#authFeedback").textContent="Önce e-posta adresini yaz.";return}const {error}=await koraSupabase.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname});$("#authFeedback").textContent=error?(error.message||"Sıfırlama e-postası gönderilemedi."):"Şifre sıfırlama bağlantısı için e-postanı kontrol et.";};
 authForm.onsubmit=async e=>{
  e.preventDefault();const email=$("#email").value.trim(),pass=$("#password").value,username=$("#username").value.trim().toLowerCase();
