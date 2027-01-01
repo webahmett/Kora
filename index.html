@@ -784,7 +784,19 @@ async function restoreKoraSession(){
 const authForm=$("#authForm");
 $("#switchMode").onclick=()=>{signup=!signup;$("#authKicker").textContent=signup?"KORA'YA KATIL":"YENİDEN MERHABA";$("#authTitle").textContent=signup?"Hesabını oluştur.":"Hoş geldin.";$("#authSub").textContent=signup?"E-posta ve kullanıcı adınla Kora'ya katıl.":"Hesabına giriş yap ve kaldığın yerden devam et.";$("#usernameField").classList.toggle("hidden",!signup);$("#username").required=signup;$("#username").autocomplete=signup?"username":"off";$("#password").autocomplete=signup?"new-password":"current-password";$("#submitAuth").innerHTML=signup?'Hesap oluştur <span aria-hidden="true">↗</span>':'Giriş yap <span aria-hidden="true">↗</span>';$("#switchText").textContent=signup?"Zaten Kora hesabın var mı?":"Henüz Kora hesabın yok mu?";$("#switchMode").textContent=signup?"Giriş yap":"Hesap oluştur";$("#authFeedback").textContent=""};
 
-$("#passwordToggle").onclick=()=>{const p=$("#password"),show=p.type==="password";p.type=show?"text":"password";$("#passwordToggle").textContent=show?"Gizle":"Göster";$("#passwordToggle").setAttribute("aria-label",show?"Şifreyi gizle":"Şifreyi göster")};
+const passwordToggle=$("#passwordToggle");
+if(passwordToggle){
+ passwordToggle.addEventListener("click",event=>{
+  event.preventDefault();event.stopPropagation();
+  const field=$("#password");if(!field)return;
+  const reveal=field.type==="password";
+  field.type=reveal?"text":"password";
+  passwordToggle.textContent=reveal?"Gizle":"Göster";
+  passwordToggle.setAttribute("aria-label",reveal?"Şifreyi gizle":"Şifreyi göster");
+  passwordToggle.setAttribute("aria-pressed",String(reveal));
+  field.focus({preventScroll:true});
+ },{capture:true});
+}
 $("#forgotPassword").onclick=async()=>{const email=$("#email").value.trim();if(!email){$("#authFeedback").textContent="Önce e-posta adresini yaz.";return}const {error}=await koraSupabase.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname});$("#authFeedback").textContent=error?(error.message||"Sıfırlama e-postası gönderilemedi."):"Şifre sıfırlama bağlantısı için e-postanı kontrol et.";};
 authForm.onsubmit=async e=>{
  e.preventDefault();const email=$("#email").value.trim(),pass=$("#password").value,username=$("#username").value.trim().toLowerCase();
@@ -1368,7 +1380,7 @@ body[data-theme="dark"] .admin-verify-results>div{background:var(--paper)}
 .kora-admin-toast.is-error:before{content:"!";display:inline-grid;place-items:center;width:22px;height:22px;margin-right:9px;border-radius:50%;background:#d45c66;color:white;font-weight:800}
 @media(max-width:600px){.kora-admin-toast{bottom:calc(90px + env(safe-area-inset-bottom));font-size:13px;padding:12px 15px}}
 @media(prefers-reduced-motion:reduce){.kora-admin-toast{transition:none}}
-</style></body></html>
+</style><style id="kora-password-toggle-fix">.auth-card .password-wrap{position:relative;isolation:isolate}.auth-card .password-wrap input{position:relative;z-index:1;padding-right:82px!important}.auth-card .password-wrap .password-toggle{position:absolute!important;z-index:5!important;right:7px!important;top:7px!important;bottom:7px!important;height:auto!important;min-width:58px;display:inline-flex!important;align-items:center;justify-content:center;pointer-events:auto!important;touch-action:manipulation;cursor:pointer;background:transparent!important}</style></body></html>
 <style>
 /* Social-only Kora interface */
 #home,#worlds,#games,#life,#rewards{display:none!important}
