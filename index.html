@@ -753,14 +753,27 @@ async function restoreKoraSession(){
  koraRestoreInFlight=(async()=>{
   try{
    let session=null,lastError=null;
-   for(let attempt=0;attempt<7;attempt++){
+   // Supabase ilk açılışta depolama alanını hazırlarken kısa süre bekle.
+   for(let attempt=0;attempt<8;attempt++){
     const result=await koraSupabase.auth.getSession();
     if(result.error)lastError=result.error;
     session=result.data?.session||null;
     if(session)break;
-    if(attempt<6)await new Promise(resolve=>setTimeout(resolve,350*(attempt+1)));
+    if(attempt<7)await new Promise(resolve=>setTimeout(resolve,250*(attempt+1)));
    }
-   if(lastError&&!session)console.warn("Kora oturumu kontrolü:",lastError.message);
+   // Bazı mobil tarayıcılarda saklanan yenileme anahtarı ilk okumada
+   // hazır olmayabiliyor. Kayıtlı oturum varsa Supabase üzerinden yenile.
+   if(!session){
+    try{
+     const stored=localStorage.getItem("sb-kgaarlcoiwijlcjbxmzi-auth-token");
+     if(stored){
+      const refreshed=await koraSupabase.auth.refreshSession();
+      if(refreshed.error)lastError=refreshed.error;
+      session=refreshed.data?.session||null;
+     }
+    }catch(storageError){lastError=storageError}
+   }
+   if(lastError&&!session)console.warn("Kora oturumu geri yüklenemedi:",lastError.message||lastError);
    if(session)await activateKoraSession(session);
    return !!session;
   }catch(err){console.error("Kora oturumu alınamadı:",err);return false}
@@ -1237,7 +1250,9 @@ const themeButton=document.createElement("button");themeButton.className="ghost 
 })();
 koraSupabase.auth.onAuthStateChange((event,session)=>{
  if(event==="SIGNED_OUT"){koraEnteredUserId="";return}
- if(session)setTimeout(()=>activateKoraSession(session).catch(err=>console.error("Kora oturumu açılamadı:",err)),0);
+ if(session&&(event==="INITIAL_SESSION"||event==="SIGNED_IN"||event==="TOKEN_REFRESHED"||event==="USER_UPDATED")){
+  setTimeout(()=>activateKoraSession(session).catch(err=>console.error("Kora oturumu açılamadı:",err)),0);
+ }
 });
 restoreKoraSession().then(restored=>{if(!restored){$("#auth")?.classList.remove("hidden");console.info("Kora: kayıtlı oturum bulunamadı; giriş ekranı gösteriliyor.");}else renderSavedAccounts();}).catch(err=>{document.documentElement.classList.remove("kora-auth-checking");console.error("Kora başlangıç oturumu hatası:",err)});
 window.addEventListener("pageshow",()=>{if(!koraEnteredUserId&&document.visibilityState!=="hidden")setTimeout(()=>restoreKoraSession(),250)});
