@@ -380,6 +380,7 @@ body.drawer-open .app-drawer{transform:translateX(0)}
    <label class="field hidden" id="usernameField"><span>Kullanıcı adı</span><input id="username" type="text" placeholder="kullaniciadi" maxlength="20" autocomplete="username"></label>
    <div class="field"><label for="password">Şifre</label><span class="password-wrap"><input id="password" type="password" placeholder="En az 6 karakter" minlength="6" autocomplete="current-password" required><button type="button" class="password-toggle" id="passwordToggle" aria-label="Şifreyi göster" aria-pressed="false">Göster</button></span></div>
    <div class="auth-meta"><span>Güvenli ve sana ait bir alan.</span><button type="button" id="forgotPassword">Şifremi unuttum</button></div>
+   <label class="field hidden" id="verificationField"><span>E-posta doğrulama kodu</span><input id="verificationCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="6 haneli kod"></label>
    <p class="auth-feedback" id="authFeedback" role="status" aria-live="polite"></p>
    <button type="submit" class="primary auth-submit" id="submitAuth">Giriş yap <span aria-hidden="true">↗</span></button>
    <div class="switch"><span id="switchText">Henüz Kora hesabın yok mu?</span> <button type="button" id="switchMode">Hesap oluştur</button></div>
@@ -711,7 +712,7 @@ const KORA_SUPABASE_KEY="sb_publishable_8ojbvUxUZTXbU7MKl3N6ow_yrhIa7gO";
 let koraSupabase=null;
 try{if(window.supabase?.createClient){koraSupabase=window.supabase.createClient(KORA_SUPABASE_URL,KORA_SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:window.localStorage,storageKey:"sb-kgaarlcoiwijlcjbxmzi-auth-token"}});window.koraSupabase=koraSupabase;}else{console.error("Supabase SDK yüklenemedi; giriş servisi hazır değil.");}}catch(initError){console.error("Kora giriş servisi başlatılamadı:",initError);}
 const $=s=>document.querySelector(s);
-let signup=false,user={name:"Misafir",email:"",profilePhoto:""};
+let signup=false,verificationPending=false,user={name:"Misafir",email:"",profilePhoto:""};
 function saveKoraSession(){/* Supabase Auth securely persists the real session. */}
 async function clearKoraSession(){await koraSupabase.auth.signOut();}
 let koraEnteredUserId="";
@@ -814,20 +815,35 @@ document.addEventListener("click",event=>{
 const authForm=$("#authForm");
 $("#switchMode").onclick=()=>{signup=!signup;$("#authKicker").textContent=signup?"KORA'YA KATIL":"YENİDEN MERHABA";$("#authTitle").textContent=signup?"Hesabını oluştur.":"Hoş geldin.";$("#authSub").textContent=signup?"E-posta ve kullanıcı adınla Kora'ya katıl.":"Hesabına giriş yap ve kaldığın yerden devam et.";$("#usernameField").classList.toggle("hidden",!signup);$("#username").required=signup;$("#username").autocomplete=signup?"username":"off";$("#password").autocomplete=signup?"new-password":"current-password";$("#submitAuth").innerHTML=signup?'Hesap oluştur <span aria-hidden="true">↗</span>':'Giriş yap <span aria-hidden="true">↗</span>';$("#switchText").textContent=signup?"Zaten Kora hesabın var mı?":"Henüz Kora hesabın yok mu?";$("#switchMode").textContent=signup?"Giriş yap":"Hesap oluştur";$("#authFeedback").textContent=""};
 
-$("#forgotPassword").onclick=async()=>{const email=$("#email").value.trim();if(!email){$("#authFeedback").textContent="Önce e-posta adresini yaz.";return}const {error}=await koraSupabase.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname});$("#authFeedback").textContent=error?(error.message||"Sıfırlama e-postası gönderilemedi."):"Şifre sıfırlama bağlantısı için e-postanı kontrol et.";};
+$("#forgotPassword").onclick=async()=>{const email=$("#email").value.trim();if(!email){$("#authFeedback").textContent="Önce e-posta adresini yaz.";return}const {error}=await koraSupabase.auth.resetPasswordForEmail(email,{redirectTo:"https://webahmett.github.io/Kora/"});$("#authFeedback").textContent=error?(error.message||"Sıfırlama e-postası gönderilemedi."):"Şifre sıfırlama bağlantısı için e-postanı kontrol et.";};
 authForm.onsubmit=async e=>{
  e.preventDefault();const email=$("#email").value.trim().toLowerCase(),pass=$("#password").value,username=$("#username").value.trim().toLowerCase();
  const feedback=$("#authFeedback"),submit=$("#submitAuth");
+ if(verificationPending){
+  const token=$("#verificationCode").value.replace(/\D/g,"").slice(0,6);
+  if(token.length!==6){feedback.textContent="E-postana gelen 6 haneli kodu gir.";return}
+  submit.disabled=true;feedback.textContent="Kod doğrulanıyor…";
+  try{
+   const {data,error}=await koraSupabase.auth.verifyOtp({email,token,type:"signup"});
+   if(error)throw error;
+   if(data.session){await activateKoraSession(data.session);feedback.textContent="E-posta doğrulandı. Kora açılıyor."}
+   else feedback.textContent="Kod doğrulandı. Şimdi giriş yapabilirsin.";
+  }catch(err){feedback.textContent=String(err.message||"Kod doğrulanamadı. Yeni kod isteyip tekrar dene.")}
+  finally{submit.disabled=false}
+  return;
+ }
  if(!email||pass.length<6){feedback.textContent="Geçerli e-posta ve en az 6 karakterli şifre gir.";return}
  if(signup&&!/^[a-z0-9_]{3,24}$/.test(username)){feedback.textContent="Kullanıcı adı 3-24 karakter olmalı; küçük harf, rakam ve alt çizgi kullan.";return}
  if(!koraSupabase){feedback.textContent="Giriş servisine şu anda bağlanılamıyor. İnternet bağlantını kontrol edip tekrar dene.";return}
  submit.disabled=true;feedback.textContent="Güvenli bağlantı kuruluyor…";
  try{
   if(signup){
-   const {data,error}=await koraSupabase.auth.signUp({email,password:pass,options:{data:{username,display_name:username},emailRedirectTo:window.location.origin+window.location.pathname}});
+   const {data,error}=await koraSupabase.auth.signUp({email,password:pass,options:{data:{username,display_name:username},emailRedirectTo:"https://webahmett.github.io/Kora/"}});
    if(error)throw error;user.email=email;user.name=username;
    if(data.session){koraEnteredUserId=data.session.user.id;rememberKoraAccount(data.session.user.email||email,username);const {data:profile}=await koraSupabase.from("profiles").select("username,display_name").eq("user_id",data.session.user.id).maybeSingle();user.name=profile?.display_name||profile?.username||username;feedback.textContent="Hesabın oluşturuldu. Kora kurulumu başlıyor.";startOnboarding()}
-   else feedback.textContent="Kayıt isteğin alındı. E-posta adresine doğrulama bağlantısı gönderildiyse gelen kutunu ve gereksiz klasörünü kontrol et. Doğrulamadan sonra giriş yapabilirsin.";
+   else{
+    verificationPending=true;$("#verificationField").classList.remove("hidden");$("#verificationCode").required=true;$("#verificationCode").value="";$("#password").closest(".field").classList.add("hidden");$("#usernameField").classList.add("hidden");$("#forgotPassword").parentElement.classList.add("hidden");$("#switchText").parentElement.classList.add("hidden");$("#email").readOnly=true;$("#authKicker").textContent="E-POSTA DOĞRULAMA";$("#authTitle").textContent="Kodunu gir.";$("#authSub").textContent="Kora doğrulama kodunu e-posta adresine gönderdik. Gelen kutunu ve spam klasörünü kontrol et.";$("#submitAuth").innerHTML='Kodu doğrula <span aria-hidden="true">↗</span>';feedback.textContent="6 haneli doğrulama kodunu gir.";
+   }
   }else{
    const {data,error}=await koraSupabase.auth.signInWithPassword({email,password:pass});
    if(error)throw error;const meta=data.user.user_metadata||{};
