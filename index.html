@@ -817,7 +817,7 @@ $("#switchMode").onclick=()=>{signup=!signup;$("#authKicker").textContent=signup
 
 $("#forgotPassword").onclick=async()=>{const email=$("#email").value.trim();if(!email){$("#authFeedback").textContent="Önce e-posta adresini yaz.";return}const {error}=await koraSupabase.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname});$("#authFeedback").textContent=error?(error.message||"Sıfırlama e-postası gönderilemedi."):"Şifre sıfırlama bağlantısı için e-postanı kontrol et.";};
 authForm.onsubmit=async e=>{
- e.preventDefault();const email=$("#email").value.trim(),pass=$("#password").value,username=$("#username").value.trim().toLowerCase();
+ e.preventDefault();const email=$("#email").value.trim().toLowerCase(),pass=$("#password").value,username=$("#username").value.trim().toLowerCase();
  const feedback=$("#authFeedback"),submit=$("#submitAuth");
  if(!email||pass.length<6){feedback.textContent="Geçerli e-posta ve en az 6 karakterli şifre gir.";return}
  if(signup&&!/^[a-z0-9_]{3,24}$/.test(username)){feedback.textContent="Kullanıcı adı 3-24 karakter olmalı; küçük harf, rakam ve alt çizgi kullan.";return}
@@ -827,8 +827,8 @@ authForm.onsubmit=async e=>{
   if(signup){
    const {data,error}=await koraSupabase.auth.signUp({email,password:pass,options:{data:{username,display_name:username},emailRedirectTo:window.location.origin+window.location.pathname}});
    if(error)throw error;user.email=email;user.name=username;
-   if(data.session){koraEnteredUserId=data.session.user.id;rememberKoraAccount(data.session.user.email||email,username);feedback.textContent="Hesabın oluşturuldu.";startOnboarding()}
-   else feedback.textContent="Kayıt isteğin alındı. E-postana gelen doğrulama bağlantısını aç; ardından giriş yap.";
+   if(data.session){koraEnteredUserId=data.session.user.id;rememberKoraAccount(data.session.user.email||email,username);const {data:profile}=await koraSupabase.from("profiles").select("username,display_name").eq("user_id",data.session.user.id).maybeSingle();user.name=profile?.display_name||profile?.username||username;feedback.textContent="Hesabın oluşturuldu. Kora kurulumu başlıyor.";startOnboarding()}
+   else feedback.textContent="Kayıt isteğin alındı. E-posta adresine doğrulama bağlantısı gönderildiyse gelen kutunu ve gereksiz klasörünü kontrol et. Doğrulamadan sonra giriş yapabilirsin.";
   }else{
    const {data,error}=await koraSupabase.auth.signInWithPassword({email,password:pass});
    if(error)throw error;const meta=data.user.user_metadata||{};
@@ -934,7 +934,7 @@ const tourSlides=[
 {icon:"♧",floatA:"Kişiler",floatB:"İstekler",title:"Arkadaşlar",desc:"Kullanıcı adıyla arkadaş bul, istek gönder ve gelen istekleri yönet.",where:"Alt menü · Arkadaşlar",tip:"Arkadaşlık onaylandığında sohbet başlatabilirsin."},
 {icon:"▧",floatA:"Fotoğraf",floatB:"Video",title:"Hikâyeler",desc:"Fotoğraf, video veya kısa durum paylaş; tepkileri ve görüntüleyenleri gör.",where:"Sosyal akış · Hikâyeler",tip:"Hikâyeler 24 saat sonra sona erer."},
 {icon:"◉",floatA:"Profil",floatB:"Gizlilik",title:"Profil ve ayarlar",desc:"Profil fotoğrafını, kişisel bilgilerini, gizlilik tercihlerini ve hesaplarını yönet.",where:"Menü · Profil ve Ayarlar",tip:"Mavi tik işlemleri yalnızca yetkili yönetici tarafından yapılabilir."}
-]let tourStep=0;
+];let tourStep=0;
 function renderTour(){const s=tourSlides[tourStep];$("#tourIcon").textContent=s.icon;$("#tourFloatA").textContent=s.floatA;$("#tourFloatB").textContent=s.floatB;$("#tourTitle").textContent=s.title;$("#tourDescription").textContent=s.desc;$("#tourWhere").textContent=s.where;$("#tourTip").textContent=s.tip;$("#tourCount").textContent=String(tourStep+1).padStart(2,"0")+" / "+String(tourSlides.length).padStart(2,"0");$("#tourKicker").textContent="KORA'YI TANI · "+String(tourStep+1).padStart(2,"0");document.querySelectorAll("#tourProgress i").forEach((d,i)=>d.classList.toggle("active",i===tourStep));$("#tourBack").style.visibility=tourStep===0?"hidden":"visible";$("#tourNext").innerHTML=tourStep===tourSlides.length-1?'Kora\'ya başla <span>↗</span>':'Sonraki <span>↗</span>'}
 function startProductTour(){$("#onboarding").classList.add("hidden");$("#auth").classList.add("hidden");$("#app").classList.add("hidden");$("#productTour").classList.remove("hidden");tourStep=0;renderTour()}
 function finishProductTour(){enterApp()}
@@ -1241,53 +1241,7 @@ const themeButton=document.createElement("button");themeButton.className="ghost 
 </script>
 
 <script>
-/* Kora local preference persistence — no passwords or personal media are stored. */
-(()=>{
- const KEY="kora.prototype.preferences.v1";
- const safeRead=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(_){return {}}};
- const state=safeRead();
- const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(_){/* private browsing/storage limits */}};
- const $=id=>document.getElementById(id);
- const applyAvatar=emoji=>{
-  if(!emoji)return;
-  try{
-    if(state.chats&&typeof state.chats==="object"){
-      Object.keys(demoChats).forEach(k=>{
-        const rows=state.chats[k];
-        if(Array.isArray(rows)) demoChats[k].messages=rows.filter(m=>Array.isArray(m)&&m.length>=3&&["in","out"].includes(m[0])&&typeof m[1]==="string").slice(-250);
-      });
-      renderConversation(activeChat);
-    }
-    if(state.life&&typeof state.life==="object"){
-      if(Number.isFinite(state.life.cash)&&state.life.cash>=0&&state.life.cash<=100000000)cash=state.life.cash;
-      if(state.life.job&&typeof state.life.job.name==="string"&&Number.isFinite(state.life.job.pay))job=state.life.job;
-      if(["home","villa",null].includes(state.life.home))home=state.life.home;
-      if(["car","sport",null].includes(state.life.car))car=state.life.car;
-      if(state.life.missionProgress&&Array.isArray(state.life.missionProgress.completed))missionProgress=state.life.missionProgress;
-      money();
-      if(job){$("jobStatus").textContent="Seçili meslek: "+job.name+" · Görev ödülü "+job.pay+" K₡";$("workBtn").disabled=false;document.querySelectorAll("[data-job]").forEach(b=>b.textContent=b.dataset.job===job.name?"Seçildi":"Seç")}
-      if(home){$("homeStatus").textContent="Sahip olduğun ev: "+(home==="home"?"Başlangıç dairesi":"Bahçeli ev");document.querySelectorAll('[data-buy="home"],[data-buy="villa"]').forEach(b=>b.disabled=true)}
-      if(car){$("carStatus").textContent="Garajındaki araç: "+(car==="car"?"Şehir otomobili":"Spor otomobil");document.querySelectorAll('[data-buy="car"],[data-buy="sport"]').forEach(b=>b.disabled=true)}
-      missionRender();
-    }
-  }catch(err){console.warn("Kora yerel kayıtları yüklenemedi.",err)}
-  const oldAppendBubble=appendBubble;
-  appendBubble=function(...args){const result=oldAppendBubble(...args);save();return result};
-  document.addEventListener("click",e=>{
-    if(e.target.closest("[data-job],[data-buy],#workBtn,#missionCenter")) setTimeout(save,0);
-  });
-  window.addEventListener("pagehide",save);
-  window.addEventListener("beforeunload",save);
-})();
-if(koraSupabase)koraSupabase.auth.onAuthStateChange((event,session)=>{
- if(event==="SIGNED_OUT"){koraEnteredUserId="";return}
- if(session&&(event==="INITIAL_SESSION"||event==="SIGNED_IN"||event==="TOKEN_REFRESHED"||event==="USER_UPDATED")){
-  setTimeout(()=>activateKoraSession(session).catch(err=>console.error("Kora oturumu açılamadı:",err)),0);
- }
-});
-if(koraSupabase)restoreKoraSession().then(restored=>{if(!restored){$("#auth")?.classList.remove("hidden");console.info("Kora: kayıtlı oturum bulunamadı; giriş ekranı gösteriliyor.");}else renderSavedAccounts();}).catch(err=>{document.documentElement.classList.remove("kora-auth-checking");console.error("Kora başlangıç oturumu hatası:",err)});
-window.addEventListener("pageshow",()=>{if(!koraEnteredUserId&&document.visibilityState!=="hidden")setTimeout(()=>restoreKoraSession(),250)});
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&!koraEnteredUserId)setTimeout(()=>restoreKoraSession(),250)});
+/* Reserved for safe, non-sensitive local preferences. Authentication and private data stay in Supabase. */
 </script>
 <script>
 /* Progressive Web App: installable shell and offline revisit support. */
@@ -1587,8 +1541,11 @@ body[data-theme="dark"] .admin-verify-results>div{background:var(--paper)}
  $("profileShareButton").onclick=()=>{const url=location.href.split("#")[0]+"#profile";if(navigator.share)navigator.share({title:"Kora profilim",url}).catch(()=>{});else navigator.clipboard?.writeText(url)};
  $("onlineVisible").addEventListener("change",e=>localStorage.setItem("kora.onlineVisible",String(e.target.checked)));
  $("allowRequests").addEventListener("change",e=>localStorage.setItem("kora.allowRequests",String(e.target.checked)));
- const storyPhoto=$("storyPhotoOption");if(storyPhoto)storyPhoto.querySelector("input").addEventListener("change",()=>{"photo"="photo";updateStoryIdentityUI()});
- $("storyAvatarOption").querySelector("input").addEventListener("change",()=>{"photo"="avatar";updateStoryIdentityUI()});
+ let storyIdentityMode=localStorage.getItem("kora.storyIdentity")==="avatar"?"avatar":"photo";
+ function updateStoryIdentityUI(){const photoOption=$("storyPhotoOption"),avatarOption=$("storyAvatarOption");if(photoOption){photoOption.classList.toggle("selected",storyIdentityMode==="photo");const input=photoOption.querySelector("input");if(input)input.checked=storyIdentityMode==="photo"}if(avatarOption){avatarOption.classList.toggle("selected",storyIdentityMode==="avatar");const input=avatarOption.querySelector("input");if(input)input.checked=storyIdentityMode==="avatar"}}
+ const storyPhoto=$("storyPhotoOption");if(storyPhoto){storyPhoto.querySelector("input")?.addEventListener("change",()=>{storyIdentityMode="photo";localStorage.setItem("kora.storyIdentity",storyIdentityMode);updateStoryIdentityUI()})}
+ const storyAvatarOption=$("storyAvatarOption");if(storyAvatarOption){storyAvatarOption.querySelector("input")?.addEventListener("change",()=>{storyIdentityMode="avatar";localStorage.setItem("kora.storyIdentity",storyIdentityMode);updateStoryIdentityUI()})}
+ updateStoryIdentityUI();
  $("profilePrivate").checked=false;
 
  async function loadStories(){
