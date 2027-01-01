@@ -16,7 +16,8 @@ scripts.forEach((source, index) => {
   }
 });
 
-const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
+const markup = html.replace(/<script(?:\s[^>]*)?>[\s\S]*?<\/script>/gi, "");
+const ids = [...markup.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
 const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
 if (duplicates.length) {
   failed = true;
