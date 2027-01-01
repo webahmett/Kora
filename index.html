@@ -825,6 +825,13 @@ $("#profileEditForm").addEventListener("submit",async e=>{
 
 let adminAccountsOffset=0,adminAccountsQuery="";
 const ADMIN_ACCOUNTS_PAGE=50;
+function showKoraAdminToast(message,type="success"){
+ let host=document.getElementById("koraAdminToast");
+ if(!host){host=document.createElement("div");host.id="koraAdminToast";host.className="kora-admin-toast";host.setAttribute("role","status");host.setAttribute("aria-live","polite");document.body.append(host)}
+ host.className="kora-admin-toast "+(type==="error"?"is-error":"is-success");
+ host.textContent=message;host.classList.add("is-visible");
+ clearTimeout(showKoraAdminToast.timer);showKoraAdminToast.timer=setTimeout(()=>host.classList.remove("is-visible"),3200);
+}
 async function loadVerificationTools(){
  const badge=$("#profileVerifiedBadge");
  try{
@@ -852,9 +859,12 @@ async function searchVerificationUsers(reset=true){
   action.addEventListener("click",async()=>{
    action.disabled=true;status.textContent="Mavi tik durumu güncelleniyor…";
    const {error:changeError}=await koraSupabase.rpc("kora_admin_set_verified",{target_user_id:profile.user_id,make_verified:!profile.is_verified});
-   if(changeError){status.textContent="İşlem başarısız: "+changeError.message;action.disabled=false;return}
+   if(changeError){status.textContent="İşlem başarısız: "+changeError.message;showKoraAdminToast("Mavi tik işlemi gerçekleştirilemedi. Lütfen tekrar dene.","error");action.disabled=false;return}
+   const wasVerified=!!profile.is_verified;
    await searchVerificationUsers(true);
-   const {data:{user:current}}=await koraSupabase.auth.getUser();if(profile.user_id===current?.id)$("#profileVerifiedBadge").hidden=profile.is_verified;
+   const {data:{user:current}}=await koraSupabase.auth.getUser();if(profile.user_id===current?.id)$("#profileVerifiedBadge").hidden=wasVerified;
+   showKoraAdminToast(wasVerified?"Mavi tik kaldırıldı.":"Mavi tik başarıyla verildi.");
+
   });
   row.append(info,action);results.append(row);
  });
@@ -1335,7 +1345,15 @@ body[data-theme="dark"] .admin-verify-results>div{background:var(--paper)}
 @media(max-width:700px){.panel{border-radius:18px;padding:17px}.kora-admin-panel:before{margin:-17px -17px 15px}.admin-verify-results>div{padding:11px}.bottom-nav{box-shadow:0 12px 34px rgba(16,29,53,.17)!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
-</body></html>
+<style id="kora-admin-toast-style">
+.kora-admin-toast{position:fixed;z-index:99999;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));width:max-content;max-width:min(92vw,440px);padding:14px 19px;border:1px solid rgba(255,255,255,.22);border-radius:15px;background:rgba(22,32,49,.94);color:#fff;box-shadow:0 16px 48px rgba(10,20,38,.24);font:600 14px/1.45 inherit;letter-spacing:.01em;text-align:center;opacity:0;pointer-events:none;transform:translate(-50%,18px) scale(.97);backdrop-filter:blur(18px);transition:opacity .24s ease,transform .32s cubic-bezier(.2,.75,.25,1)}
+.kora-admin-toast.is-visible{opacity:1;transform:translate(-50%,0) scale(1)}
+.kora-admin-toast.is-success:before{content:"✓";display:inline-grid;place-items:center;width:22px;height:22px;margin-right:9px;border-radius:50%;background:#2b9a70;color:white;font-weight:800}
+.kora-admin-toast.is-error{background:rgba(107,35,42,.96);border-color:rgba(255,190,190,.24)}
+.kora-admin-toast.is-error:before{content:"!";display:inline-grid;place-items:center;width:22px;height:22px;margin-right:9px;border-radius:50%;background:#d45c66;color:white;font-weight:800}
+@media(max-width:600px){.kora-admin-toast{bottom:calc(90px + env(safe-area-inset-bottom));font-size:13px;padding:12px 15px}}
+@media(prefers-reduced-motion:reduce){.kora-admin-toast{transition:none}}
+</style></body></html>
 <style>
 /* Social-only Kora interface */
 #home,#worlds,#games,#life,#rewards{display:none!important}
