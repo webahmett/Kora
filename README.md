@@ -35,3 +35,10 @@ Kora, arkadaşlık, sohbet ve sosyal paylaşım odaklı bir uygulamadır. Oyun p
 ## Yayın öncesi test
 
 Gerçek mesajlaşma ve arkadaşlık akışının uçtan uca doğrulanması için en az iki ayrı kullanıcı hesabıyla test yapılmalıdır. Sesli/görüntülü arama, farklı cihazlar ve tarayıcı izinleriyle ayrıca doğrulanmalıdır. GitHub Actions dağıtımının başarılı olması, bu uçtan uca testlerin yerine geçmez.
+
+
+## Android APK
+
+The repository builds an Android debug APK with GitHub Actions on every push to `main`.
+Open **Actions → Kora Android APK → latest successful run → Kora-Android-APK** to download it.
+The APK uses the same Supabase backend as the web app; an internet connection is required for account, messaging, and media features.
