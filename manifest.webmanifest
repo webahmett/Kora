@@ -1,7 +1,7 @@
 {
   "name": "Kora — Aynı ekranda iki farklı dünya.",
   "short_name": "Kora",
-  "description": "Mesajların, arkadaşların ve keşfedeceğin dünyalar tek bir yerde.",
+  "description": "Arkadaşların, sohbetlerin, gönderilerin ve hikâyelerin tek bir yerde.",
   "lang": "tr-TR",
   "start_url": "./",
   "scope": "./",
