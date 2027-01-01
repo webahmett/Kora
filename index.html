@@ -746,7 +746,23 @@ async function activateKoraSession(session){
  const meta=session.user.user_metadata||{};
  user={...user,email:session.user.email||"",name:meta.display_name||meta.username||(session.user.email||"").split("@")[0]};
  rememberKoraAccount(user.email,user.name);
- if(koraEnteredUserId!==session.user.id){koraEnteredUserId=session.user.id;enterApp()}
+ if(koraEnteredUserId!==session.user.id){
+  try{
+   // Mark the account as active only after the app screen has opened successfully.
+   // This prevents a partial UI error from leaving the user stuck on a cleared login form.
+   enterApp();
+   koraEnteredUserId=session.user.id;
+   document.documentElement.classList.remove("kora-auth-checking");
+  }catch(err){
+   koraEnteredUserId="";
+   $("#app")?.classList.add("hidden");
+   $("#auth")?.classList.remove("hidden");
+   const feedback=$("#authFeedback");
+   if(feedback)feedback.textContent="Giriş doğrulandı ancak Kora ekranı açılamadı. Tekrar dene; sorun sürerse destek kaydı oluştur.";
+   console.error("Kora ekranı açılırken hata:",err);
+   throw err;
+  }
+ }
  return true;
 }
 let koraRestoreInFlight=null;
