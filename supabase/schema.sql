@@ -25,3 +25,10 @@
 --
 -- For schema changes, add a new migration through Supabase tooling
 -- and update this status file to describe the applied migration.
+
+--
+-- 2027-01-01: Fixed recursive conversation_members RLS policies.
+-- Membership checks now use private.is_conversation_member(), a narrowly
+-- scoped SECURITY DEFINER helper in the non-exposed private schema.
+-- The helper only returns membership for auth.uid(); it does not expose
+-- other users' membership information through the Data API.
