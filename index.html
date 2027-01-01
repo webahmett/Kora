@@ -2,7 +2,7 @@
 <html lang="tr" class="kora-auth-checking">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f7f8fa"><meta name="description" content="Kora — Aynı ekranda iki farklı dünya.">
+<meta name="theme-color" content="#f7f8fa"><meta name="description" content="Kora — Arkadaşların, sohbetlerin, gönderilerin ve hikâyelerin tek bir yerde.">
 <title>Kora — Aynı ekranda iki farklı dünya.</title>
 <style>
 :root{--bg:#f7f8fa;--paper:#fff;--ink:#181a1f;--muted:#68707a;--line:#e9ebef;--blue:#1b2a4a;--blue2:#344d7c;--soft:#eef2f8;--shadow:0 18px 55px #17233b12}
@@ -392,7 +392,7 @@ body.drawer-open .app-drawer{transform:translateX(0)}
  <div class="onboard-progress"><span id="onboardProgress"></span></div>
  <div class="onboard-content">
   <div class="onboard-step active" data-step="0">
-   <div class="welcome-art"><div class="welcome-ring ring-a"></div><div class="welcome-ring ring-b"></div><span class="float-chip chip-one">✦ Keşfet</span><span class="float-chip chip-two">♡ Bağlan</span><span class="float-chip chip-three">⌁ Oyna</span></div>
+   <div class="welcome-art"><div class="welcome-ring ring-a"></div><div class="welcome-ring ring-b"></div><span class="float-chip chip-one">✦ Keşfet</span><span class="float-chip chip-two">♡ Bağlan</span><span class="float-chip chip-three">✦ Paylaş</span></div>
    <span class="auth-kicker">YENİ BİR BAŞLANGIÇ</span><h1>Kora dünyana<br><em>hoş geldin.</em></h1><p>İnsanlarla bağ kuracağın, profil fotoğrafınla kendini ifade edeceğin alanın şimdi başlıyor.</p>
   </div>
   <div class="onboard-step" data-step="1">
@@ -404,8 +404,8 @@ body.drawer-open .app-drawer{transform:translateX(0)}
    <p class="muted">Profil fotoğrafını hesabını oluşturduktan sonra profilinden ekleyebilirsin. Fotoğraf eklemek isteğe bağlıdır.</p>
   </div>
   <div class="onboard-step" data-step="3">
-   <div class="onboard-icon">✦</div><span class="auth-kicker">İLGİ ALANLARIN</span><h1>Kora'da neleri<br><em>seversin?</em></h1><p>İlgi alanlarını seç. Bunlar başlangıç deneyimini şekillendirmek için kullanılacak.</p>
-   <div class="interest-grid"><button type="button" class="interest-card selected" data-interest="Sohbet">💬<b>Sohbet</b></button><button type="button" class="interest-card selected" data-interest="Sanal dünyalar">🌍<b>Sanal dünyalar</b></button><button type="button" class="interest-card" data-interest="Arkadaşlar">👥<b>Arkadaşlar</b></button><button type="button" class="interest-card" data-interest="Keşif">🧭<b>Keşif</b></button></div>
+   <div class="onboard-icon">✦</div><span class="auth-kicker">İLGİ ALANLARIN</span><h1>Kora'da neleri<br><em>seversin?</em></h1><p>İlgi alanlarını seç. Bunlar Kora deneyimini şekillendirmek için kullanılacak.</p>
+   <div class="interest-grid"><button type="button" class="interest-card selected" data-interest="Sohbet">💬<b>Sohbet</b></button><button type="button" class="interest-card selected" data-interest="Topluluk">👥<b>Topluluk</b></button><button type="button" class="interest-card" data-interest="Arkadaşlar">👥<b>Arkadaşlar</b></button><button type="button" class="interest-card" data-interest="Keşif">🧭<b>Keşif</b></button></div>
   </div>
   <div class="onboard-step" data-step="4">
    <div class="finish-art"><div class="finish-orbit"></div><span>✦</span></div><span class="auth-kicker">HER ŞEY HAZIR</span><h1>Bu dünya<br><em>senin.</em></h1><p id="finishMessage">Kora'ya hoş geldin. Keşfetmeye başlayabilirsin.</p>
@@ -419,8 +419,8 @@ body.drawer-open .app-drawer{transform:translateX(0)}
  <div class="tour-top"><div class="auth-brand"><span class="brand-orbit"><i></i><i></i></span><span>Kora</span></div><button type="button" id="tourSkip" class="tour-skip">Turu geç</button></div>
  <div class="tour-shell">
   <div class="tour-visual" id="tourVisual"><div class="tour-orbit orbit-one"></div><div class="tour-orbit orbit-two"></div><div class="tour-app-icon" id="tourIcon">⌂</div><span class="tour-float tour-float-a" id="tourFloatA">Keşfet</span><span class="tour-float tour-float-b" id="tourFloatB">Kora</span></div>
-  <div class="tour-copy"><span class="auth-kicker" id="tourKicker">KORA'YI TANI</span><div class="tour-count" id="tourCount">01 / 07</div><h1 id="tourTitle">Keşfet</h1><p id="tourDescription">Kora dünyasına buradan ulaşırsın.</p><div class="tour-location"><span class="tour-location-pin">⌖</span><span id="tourWhere">Alt menü · Keşfet</span></div><div class="tour-tip" id="tourTip">İpucu: Dünyaları ve paylaşımları buradan keşfet.</div></div>
-  <div class="tour-bottom"><div class="tour-progress" id="tourProgress"><i class="active"></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="tour-controls"><button type="button" id="tourBack" class="tour-back">Geri</button><button type="button" id="tourNext" class="primary tour-next">Sonraki <span>↗</span></button></div></div>
+  <div class="tour-copy"><span class="auth-kicker" id="tourKicker">KORA'YI TANI</span><div class="tour-count" id="tourCount">01 / 05</div><h1 id="tourTitle">Keşfet</h1><p id="tourDescription">Kora dünyasına buradan ulaşırsın.</p><div class="tour-location"><span class="tour-location-pin">⌖</span><span id="tourWhere">Alt menü · Keşfet</span></div><div class="tour-tip" id="tourTip">İpucu: Dünyaları ve paylaşımları buradan keşfet.</div></div>
+  <div class="tour-bottom"><div class="tour-progress" id="tourProgress"><i class="active"></i><i></i><i></i><i></i><i></i></div><div class="tour-controls"><button type="button" id="tourBack" class="tour-back">Geri</button><button type="button" id="tourNext" class="primary tour-next">Sonraki <span>↗</span></button></div></div>
  </div>
  <p class="tour-foot">Kora · Aynı ekranda iki farklı dünya.</p>
 </section>
@@ -875,15 +875,13 @@ document.querySelectorAll(".interest-card").forEach(b=>b.onclick=()=>{const key=
 $("#logout").onclick=()=>{clearKoraSession();$("#app").classList.add("hidden");$("#productTour").classList.add("hidden");$("#onboarding").classList.add("hidden");$("#auth").classList.remove("hidden");authForm.reset()};
 
 const tourSlides=[
-{icon:"⌂",floatA:"Keşfet",floatB:"Kora City",title:"Ana Sayfa",desc:"Hikâyeleri, sosyal akışı, hızlı sohbetleri ve öne çıkan Kora dünyalarını burada bir arada görürsün.",where:"Sol menü / uygulama ana ekranı · Ana Sayfa",tip:"Dünyaların tamamına sol menüdeki Dünyalar bölümünden ulaşabilirsin."},
-{icon:"✉",floatA:"Mesajlar",floatB:"Aramalar",title:"Sohbet",desc:"Birebir ve grup konuşmalarına buradan ulaşırsın. Mesajların ve arama seçeneklerin aynı bölümde.",where:"Alt menü / sol menü · Sohbet",tip:"Bir konuşmayı açarak mesajlaşma ve arama kontrollerini görebilirsin."},
-{icon:"♧",floatA:"Kişiler",floatB:"Profil",title:"Arkadaşlar",desc:"Arkadaşlarını görüntüleyebilir, yeni bağlantılar kurabilir ve profillerini inceleyebilirsin.",where:"Alt menü / sol menü · Arkadaşlar",tip:"Arkadaş ekleme ve arama özellikleri sunucu bağlantısı tamamlandığında etkinleşecek."},
-{icon:"♢",floatA:"Yeni",floatB:"Etkinlik",title:"Bildirimler",desc:"Sana gelen bildirimleri, etkileşimleri ve uygulama içi güncellemeleri bu alanda takip edersin.",where:"Alt menü / sol menü · Bildirimler",tip:"Bildirim sayacı ve canlı bildirimler gerçek backend bağlantısı gerektirir."},
-{icon:"✦",floatA:"Kora Rush",floatB:"Oyunlar",title:"Oyunlar",desc:"Kora'nın mini oyunlarına ve oyun etkinliklerine buradan geçersin.",where:"Alt menü / sol menü · Oyunlar",tip:"Mevcut prototipte oyun alanı arayüzü ve hafıza oyunu bulunur."},
-{icon:"⌁",floatA:"Kora Life",floatB:"Şehir",title:"Yaşam",desc:"Serbest dolaşım, evler, araçlar ve meslekler gibi Kora Life deneyiminin merkezi burası olacak.",where:"Alt menü / sol menü · Yaşam",tip:"Şu an Yaşam bölümü taslak arayüzdür; tam 3D dünya henüz geliştirilmedi."},
-{icon:"◉",floatA:"Avatar",floatB:"Ayarlar",title:"Profil",desc:"Avatarını, kişisel bilgilerini ve gizlilik tercihlerini profilinden yönetirsin.",where:"Üst bölüm / menü · Profil",tip:"Profil görünürlüğü ve hesap ayarları bu bölümde toplanır."}
-];let tourStep=0;
-function renderTour(){const s=tourSlides[tourStep];$("#tourIcon").textContent=s.icon;$("#tourFloatA").textContent=s.floatA;$("#tourFloatB").textContent=s.floatB;$("#tourTitle").textContent=s.title;$("#tourDescription").textContent=s.desc;$("#tourWhere").textContent=s.where;$("#tourTip").textContent=s.tip;$("#tourCount").textContent=String(tourStep+1).padStart(2,"0")+" / 07";$("#tourKicker").textContent="KORA'YI TANI · "+String(tourStep+1).padStart(2,"0");document.querySelectorAll("#tourProgress i").forEach((d,i)=>d.classList.toggle("active",i===tourStep));$("#tourBack").style.visibility=tourStep===0?"hidden":"visible";$("#tourNext").innerHTML=tourStep===tourSlides.length-1?'Kora\'ya başla <span>↗</span>':'Sonraki <span>↗</span>'}
+{icon:"⌕",floatA:"Paylaşımlar",floatB:"Hikâyeler",title:"Keşfet",desc:"Kora'daki gönderileri ve hikâyeleri tek bir akışta takip et.",where:"Kora sosyal alanı · Keşfet",tip:"Yeni paylaşımları ve arkadaşlarının hikâyelerini buradan görürsün."},
+{icon:"✉",floatA:"Mesajlar",floatB:"Aramalar",title:"Sohbet",desc:"Arkadaşlarınla birebir veya grup sohbetlerinde bağlantıda kal.",where:"Alt menü · Sohbet",tip:"Son konuşmaların giriş yaptığında doğrudan açılır."},
+{icon:"♧",floatA:"Kişiler",floatB:"İstekler",title:"Arkadaşlar",desc:"Kullanıcı adıyla arkadaş bul, istek gönder ve gelen istekleri yönet.",where:"Alt menü · Arkadaşlar",tip:"Arkadaşlık onaylandığında sohbet başlatabilirsin."},
+{icon:"▧",floatA:"Fotoğraf",floatB:"Video",title:"Hikâyeler",desc:"Fotoğraf, video veya kısa durum paylaş; tepkileri ve görüntüleyenleri gör.",where:"Sosyal akış · Hikâyeler",tip:"Hikâyeler 24 saat sonra sona erer."},
+{icon:"◉",floatA:"Profil",floatB:"Gizlilik",title:"Profil ve ayarlar",desc:"Profil fotoğrafını, kişisel bilgilerini, gizlilik tercihlerini ve hesaplarını yönet.",where:"Menü · Profil ve Ayarlar",tip:"Mavi tik işlemleri yalnızca yetkili yönetici tarafından yapılabilir."}
+]let tourStep=0;
+function renderTour(){const s=tourSlides[tourStep];$("#tourIcon").textContent=s.icon;$("#tourFloatA").textContent=s.floatA;$("#tourFloatB").textContent=s.floatB;$("#tourTitle").textContent=s.title;$("#tourDescription").textContent=s.desc;$("#tourWhere").textContent=s.where;$("#tourTip").textContent=s.tip;$("#tourCount").textContent=String(tourStep+1).padStart(2,"0")+" / "+String(tourSlides.length).padStart(2,"0");$("#tourKicker").textContent="KORA'YI TANI · "+String(tourStep+1).padStart(2,"0");document.querySelectorAll("#tourProgress i").forEach((d,i)=>d.classList.toggle("active",i===tourStep));$("#tourBack").style.visibility=tourStep===0?"hidden":"visible";$("#tourNext").innerHTML=tourStep===tourSlides.length-1?'Kora\'ya başla <span>↗</span>':'Sonraki <span>↗</span>'}
 function startProductTour(){$("#onboarding").classList.add("hidden");$("#auth").classList.add("hidden");$("#app").classList.add("hidden");$("#productTour").classList.remove("hidden");tourStep=0;renderTour()}
 function finishProductTour(){enterApp()}
 $("#tourNext").onclick=()=>{if(tourStep<tourSlides.length-1){tourStep++;renderTour()}else{finishProductTour()}};
