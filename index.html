@@ -1147,7 +1147,7 @@ const themeButton=document.createElement("button");themeButton.className="ghost 
  const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(_){return {}}};
  let data=read();
  data.sent=Array.isArray(data.sent)?data.sent:[];
- data.notifications=[]; data.sent=[];
+ data.notifications=Array.isArray(data.notifications)?data.notifications:[];
  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(data))}catch(_){const note=document.querySelector(".prototype-note");if(note)note.textContent="Cihaz depolaması kullanılamıyor; bazı sosyal değişiklikler saklanamayabilir."}};
  const $=id=>document.getElementById(id);
  const escapeText=value=>String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
